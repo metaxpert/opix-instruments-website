@@ -52,10 +52,10 @@ Nothing here has been changed._
   faithfully; which number is right needs the instrument measured):
   SL-6117 32 cm (13"), FR-238-1 13 cm (5 ¾"), FR-281-1 12 cm (3 ¾"),
   FR-291-1 15 cm (5"), AF-0201 25 cm (10 ¼"), AF-0216 14.5 cm (4 ¾"),
-  AF-0368 18 cm (9 ¾"), TR-05-183/184 31 cm (21 ¼"), TR-05-194 22 cm (8"),
+  AF-0368 18 cm (9 ¾"), ~~TR-05-183/184 31 cm (21 ¼")~~ (fixed 14 Nov: 12 ¼"), TR-05-194 22 cm (8"),
   TR-05-195 36 cm (8 ¼"), TR-05-198 36 cm (12 ¼"), OR-07-809 2.5 cm (8 ½"),
-  CV-09-277 25 cm (10 ¾"), CV-09-304/305 12.5 cm (15"), NS-10-123..126
-  40–70 cm all (11 ¾"), SI-14-174 23 cm (8"), SI-14-175 14 cm (5"),
+  CV-09-277 25 cm (10 ¾"), ~~CV-09-304/305 12.5 cm (15")~~ (fixed: 5"), ~~NS-10-123..126
+  40–70 cm all (11 ¾")~~ (fixed: 15 ¾–27 ½"), SI-14-174 23 cm (8"), SI-14-175 14 cm (5"),
   GY-16-218 26 cm (9 ½"), RH-19-280/281 9 cm (7 ½"), OM-20-157 10 cm (4 ¾"),
   and OR 11-01-0377, 0446, 0603–0605, 0609, 0850.
 - **786-16741 "Key Rings / Nasal Specula".** The PDF prints this number; it
@@ -271,3 +271,113 @@ Every set line now carries a catalogue number. Catalogue total 9,991.
   are printed only in the Procedure Sets catalogue.
 - OR-08-425 assumes the spare blades (pack of 3) are for the Satterlee saw.
 - The 171 `*` lines: confirm against the instruments actually packed.
+
+## 14 Nov 2026 — Full-site discrepancy audit (branch audit/2026-11-full)
+
+Audited the live working tree as served (snapshot commit first), every
+product, page, PDF index, certificate, set and the UK matrix. Every round
+rebuilt with `node tools/regen.js`; audit, verify, idempotency, render and
+57/57 tests pass; all 4,156 sitemap page and image URLs return 200 locally.
+
+**Fixed**
+- Spelling, 375 products / 103 words: surgeon names (Langebeck,
+  Lengenbeck → Langenbeck; Setterlee → Satterlee; Keonig/Koing → Koenig;
+  Cottie → Cottle; Teonnis → Toennis; Holsher → Holscher; Tranier →
+  Tarnier; Greefe → Graefe; Yasargin → Yasargil; Wyile → Wylie; Partcsh →
+  Partsch; Smilile → Smillie; DeBekay → DeBakey; Vollamr → Vollmar;
+  Zeollner → Zoellner; Kartz → Kratz; Carfoord → Crafoord; Carmlt →
+  Carmalt; Gergory → Gregory; Bozemann → Bozeman; O'Shaugnessy;
+  Adlerkreutz; Heygroves → Hey-Groves; MeGiamry → McGlamry; Darraeh →
+  Darrach; Babinsky → Babinski; Heger-Olson → Olsen-Hegar; Garret →
+  Garrett …) and words (Eelvator ×36, Respatory ×98 → Raspatory,
+  Leminectomy ×66, Bone Temper ×15 → Tamper, Sraight, Lcok, Leur, eeth,
+  Lenght, Circlage, Virectomy, Entropian, Edentolous, Saftey, Completer …).
+  Category label Anuscope → Anoscope (URL kept).
+- Categories, 327 products re-filed. The import gave each item its page
+  header, so the first items of a new category stayed in the previous one
+  (Pinard stethoscopes under Percussion Hammers, four obstetrical forceps
+  under Pelvimeter, nine bone tampers under Bone Rasps, ten Flieringa rings
+  under Eye Speculum, twelve Simon curettes under Suction Curettes …).
+  New category pages: af-approximators, bs-tendon-strippers,
+  dg-stethoscopes, ob-obstetrical-forceps, og-scleral-fixation-ring,
+  ot-tympanum-needles, rh-rhinoplastic-knives. Dropped below 6 items and
+  became anchors on their section page (URLs now 404): af-tangential-forceps,
+  af-vessel-clips, bs-bone-rasps, ga-rectal-spreaders, gy-uterine-sounds,
+  ns-clips-and-applying-forceps, ob-pelvimeter, og-depressors,
+  om-finger-protectors, om-tongue-holding-forceps, ot-ear-hooklet.
+- Names: 93 scissors carried the page sub-heading ("Micro Scissors") with the
+  pattern name in the description; dental 786-624..627 are mirror heads,
+  not handles; 786-639..652 explorers and 786-660..668 perio probes were
+  "Endodontic Instruments" (matches the UK matrix now).
+- Sizes: 8 physically impossible inch figures (Gigli saws NS-10-123..126,
+  CV-09-304/305, TR-05-183/184 — the cm figure fits the instrument and
+  its siblings; the PDFs still print the old inch value); 95 ASCII
+  fractions ("6 1/4\"", "6-1/4\"") → "6 ¼\"".
+- Copy vs data: section meta descriptions carried frozen counts (TS 187 vs
+  194, SS 782 vs 785, DN 1,559 vs 1,570 …) — now the live count. DG copy
+  sold laryngeal mirrors, tongue depressors and spatulas (none in DG); TN
+  copy sold Boyle-Davis gags and adenoid curettes (those are in OM and RH);
+  patterns absent from their section removed from copy (Finochietto in RT,
+  Andrews in TS, Kerrison and Gigli in BS, Colibri in OG, Kerrison in OR,
+  "seekers" in PB).
+- Small: titles cut to "| Opix Instrument" / "| Opi"; home cards "1119";
+  "1 groups"; "OPIX" → "Opix" in sales copy; inquiry/enquiry on Contact;
+  README counts.
+- Checked and consistent: emails, the three phones and WhatsApp
+  (site.js, config, footer, JSON-LD), the address (matches all certificates),
+  ISO IC-MD-2610227 (InterCert, 21 Oct 2026–20 Oct 2027), CE
+  SCS/EC/2025050102 (SCS, 10 May 2026–9 May 2027), SCCI A-82677 (to 31 Mar
+  2027), no trace of the old SCS/QMS number; downloads index pages/MB match
+  all 30 PDFs; every set catalogue number (695 lines, ranges expanded)
+  exists; UK matrix ranges all exist; copyright 2026.
+
+### Needs your decision
+- **"FDA registered / FDA establishment registration"** appears on every page
+  (footer badge, tools/seo/chrome.js; hero and Organization description,
+  tools/seo/build.js:232 and :537; FAQ). No FDA document is on the server.
+  Keep only if you hold a current registration (and consider showing the
+  number); otherwise it must come out.
+- **Electrosurgical catalogue** (downloads/opix-electrosurgical-catalogue-es.pdf,
+  `ES` in downloads/_index.json): electrosurgical generators (ESU-300-T,
+  ESU-200-P, a 400 W vessel-sealing unit) are active devices, outside both the
+  CE scope (Class I, non-active) and the ISO scope (non-active instruments),
+  and are not in the product data; the page around them says "ISO 13485 ·
+  CE". Also the "portable" 200 W unit is listed larger and heavier (5 kg)
+  than the standard 300 W unit (4 kg).
+- **667 product photos are crops of the PDF's grey section tab**, not the
+  instrument (e.g. NS-10-466, FR-346-2, TL-21-177; 30/30 of a random sample
+  confirmed). List: data/photo-section-tab-crops.txt. Re-crop from the
+  source PDFs, or show the placeholder instead.
+- **SIMAP** certificate (B 1870961) expired 31 Mar 2026; the "SIMAP member"
+  badge is still on 345 pages. (The certificate also prints "263-9" for
+  263-G.)
+- **"EST." with no year** in the home hero ("SIALKOT · PAKISTAN · EST.
+  MANUFACTURER & EXPORTER"); the schema says founded 2009
+  (tools/seo/config.js `founded`). Confirm the year, or drop "EST.".
+- **Quote turnaround**: "within 24 hours" (inquiry drawer, home "Why buyers")
+  vs "within one working day" (FAQ, catalogue hub).
+- **SU copy** promises "diamond-dust" jaw faces; no diamond-jaw needle holder
+  is in SU.
+- **404 groups of identical name/description/size under different numbers**
+  (DN 246, BS 140, NS 117, CV 69 …; e.g. SL-6070..6079 Dieffenbach knife,
+  SS-401-3 = SS-409-1). Probably variants told apart only by the photo;
+  needs the PDF to add the distinguishing detail or remove a duplicate.
+- **Spellings not certain**: Loure (OR-07-349) vs Loute (11-01-0426) wire
+  tightener; Hartmann-Hoffmar (OT-18-217); Drof cannula (OP-11-319); Lowa
+  (Iowa?) tenaculum (GY-16-226); Heiming (UR-15-110/111); Mac millan
+  (786-305..307).
+- **More small inch mismatches** (0.3–0.5"), as printed: AF-0545, SF-1-107,
+  OR-08-203, OR-08-276, 11-01-0417, 0419, 0571, 0879 (12 cm "4 1/3\"");
+  OR-07-809 mallet 2.5 cm (8 ½\").
+- **Category questions left alone**: BS "Osteotomes" holds ~40 bone gouges
+  (OR-07-732..771); OM "Disimpaction Forceps" holds zygoma elevators and a
+  bone hook; OM-20-172..174 Henahan retractors sit under Tongue Holding
+  Forceps; in DN, item names and categories disagree in blocks (Plastic
+  Filling Instruments holds "Amalgam Carvers", Amalgam Carvers holds
+  "Operative Instruments", Bone Curettes holds "Periodontia Instruments").
+- **Terminology**: "catalog" (nav, headings, URLs) and "catalogue" (body)
+  are mixed on nearly every page; pick one. The procedure sets (and their
+  PDF) say "Gynaecological"; product names say "Haemostatic", sections say
+  "Hemostatic".
+- **The 11 removed category URLs** now 404. If they matter, redirect each to
+  its section page (nginx or Cloudflare); not done here.
