@@ -87,7 +87,7 @@ const SAMPLE = [
   ['catalog-af-bile-duct-clamps.html', 'catalog'], ['catalog-bs-hand-drills.html', 'catalog'],
 ];
 
-(async () => {
+if (JSDOM) (async () => {
   for (const [f, active] of SAMPLE) {
     if (!fs.existsSync(path.join(ROOT, f))) { note(f, 'sample page missing'); continue; }
     const dom = new JSDOM(fs.readFileSync(path.join(ROOT, f), 'utf8'),

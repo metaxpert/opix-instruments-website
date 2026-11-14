@@ -101,7 +101,7 @@ const html = `<!DOCTYPE html>
   <button class="cartbtn" id="cartOpen">Inquiry <span class="count" id="cartCount">0</span></button>
 </div></header>
 <div class="pagehead railpad"><div class="ph">
-  <div class="crumb"><a href="index.html">Home</a> / <b>Shop by Specialty</b></div>
+  <div class="crumb"><a href="/">Home</a> / <b>Shop by Specialty</b></div>
   <h1>Shop by Specialty</h1>
 </div></div>
 <main class="railpad">

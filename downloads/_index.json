@@ -201,5 +201,12 @@
   "file": "downloads/opix-procedure-sets-catalogue.pdf",
   "pages": 72,
   "mb": 3.0
+ },
+ {
+  "code": "ES",
+  "title": "Electrosurgical Instruments",
+  "file": "downloads/opix-electrosurgical-catalogue-es.pdf",
+  "pages": 12,
+  "mb": 0.8
  }
 ]

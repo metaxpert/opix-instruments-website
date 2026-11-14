@@ -56,6 +56,7 @@ const ICONS = {
   bandage: '<rect x="3.5" y="3.5" width="17" height="17" rx="8.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.4"/>',
   syringe: '<path d="M14 4l6 6M17.5 6.5 8 16l-4 1 1-4 9.5-9.5M6.5 15.5 8.5 17.5"/>',
   // Perforated sterilization tray, for the cross-cutting procedure-sets catalogue.
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
   tray: '<path d="M3 8.5h18V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M6.5 8.5V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2.5"/><path d="M7 12.5h10"/><path d="M7 16h6"/>',
 };
 const ICON_FOR = {
@@ -64,7 +65,7 @@ const ICON_FOR = {
   TS: 'syringe', BS: 'bone', CV: 'heart', NS: 'brain', OG: 'eye', TR: 'airway',
   DM: 'droplet', GA: 'stomach', LG: 'liver', GY: 'speculum', OB: 'baby',
   OT: 'ear', RH: 'nose', OM: 'tooth', TN: 'throat', PD: 'foot', DN: 'tooth',
-  OR: 'bone', ST: 'tray',
+  OR: 'bone', ST: 'tray', ES: 'bolt',
 };
 function iconSvg(code) {
   const inner = ICONS[ICON_FOR[code]] || ICONS.probe;

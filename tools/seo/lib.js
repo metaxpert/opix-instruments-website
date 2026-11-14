@@ -17,7 +17,14 @@ const attr = s => esc(s).replace(/\s+/g, ' ').trim();
 /* Slugs become permanent URLs, so cap them on a word boundary. A hard
    .slice(60) produced "…all-made-of-stainless-st", which is the kind of thing
    nobody fixes later because the URL is already indexed. */
+// Category labels whose spelling was corrected after their URL was indexed.
+// The page keeps its old URL; only the visible text changes.
+const LEGACY_SLUG = {
+  'Ophthalmology Instruments': 'opthalmology-instruments',
+  'Pliers – Benders – Rod Instruments': 'pliers-benders-rod-insruments',
+};
 const slug = s => {
+  if (LEGACY_SLUG[s]) return LEGACY_SLUG[s];
   const full = String(s).toLowerCase()
     .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   if (full.length <= 60) return full;

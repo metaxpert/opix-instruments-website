@@ -11,7 +11,7 @@ const { SECTIONS } = require(path.join(ROOT, 'data', 'products.js'));
 const built = manifest.filter(m => SECTIONS[m.code] && SECTIONS[m.code].items.length);
 
 const NAV = [
-  ['index.html',      'Home',            'home'],
+  ['',                'Home',            'home'],
   ['catalog-sl.html', 'Catalog',         'catalog'],
   ['specialties.html','Specialties',     'specialties'],
   ['downloads.html',  'Downloads',       'downloads'],
