@@ -288,7 +288,7 @@ const SECTION_SEO = {
     h1: "Gynecology Instruments",
     title: "Gynecology Instruments Manufacturer & Supplier | Opix",
     desc: "339 gynecological instruments — Cusco and Graves specula, uterine sounds, tenaculum forceps, Sims curettes, dilators. ISO 13485 exporter. Get a quote.",
-    intro: "The complete gynaecological examination and minor-procedure range: Cusco, Graves and Sims vaginal specula in graded sizes, Hegar and Pratt dilators, uterine sounds, Schroeder and Duplay tenaculum forceps, Sims and Novak curettes, and biopsy and polypus forceps. Specula are finished to a mirror polish inside the blade for patient comfort.",
+    intro: "The complete gynecological examination and minor-procedure range: Cusco, Graves and Sims vaginal specula in graded sizes, Hegar and Pratt dilators, uterine sounds, Schroeder and Duplay tenaculum forceps, Sims and Novak curettes, and biopsy and polypus forceps. Specula are finished to a mirror polish inside the blade for patient comfort.",
     terms: ["vaginal speculum manufacturer", "Cusco speculum supplier", "Hegar dilator exporter", "uterine curette wholesale", "tenaculum forceps supplier", "gynecology instrument set manufacturer"],
   },
   OB: {
