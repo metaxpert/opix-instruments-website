@@ -15,7 +15,7 @@ Content changes need no deploy step — nginx serves the working tree, so a
 ## Structure
 - `index.html` `catalog.html` `about.html` `contact.html` — hand-written pages
 - `catalog-<code>.html`  — 28 section pages, GENERATED, products pre-rendered
-- `catalog-<code>-<cat>.html` — 286 category landing pages, GENERATED
+- `catalog-<code>-<cat>.html` — 287 category landing pages, GENERATED
 - `data/products.js`     — ALL product data; one SECTIONS entry per catalog.
   Build input only — it is no longer sent to browsers and nginx 404s `/data/`.
 - `assets/img/products/` — product photos named `<SKU>.jpg`
@@ -47,7 +47,7 @@ The catalogue PDFs are page images, so `tools/ocr_catalogs.py` adds an invisible
 OCR text layer to every page. The pages render pixel-for-pixel as before, but
 Ctrl+F works in any PDF reader, and every catalogue number printed in a PDF
 becomes a link to that product's card on the website. OCR'd catalogue numbers
-are checked against the 9,720 known SKUs in `data/products.js`, and common
+are checked against the 9,991 known SKUs in `data/products.js`, and common
 misreads (`S5-414-1` → `SS-414-1`) are corrected before they go into the text layer.
 
 ```
@@ -78,7 +78,7 @@ The OCR engine runs in its own venv: `python3 -m venv ~/.local/opix-ocr &&
 
 ## Catalog status
 All 26 Surgical sections plus the Dental and Orthopedic catalogs are live —
-28 sections, ~9,720 products. Section codes:
+28 sections, 9,991 products. Section codes:
 SL SS FR AF CS RT PB DG TS SU DR BS CV NS OG TR DM GA LG GY OB OT RH OM TN PD DN OR.
 `tools/manifest.json` is the source of truth for code → title/blurb/PDF.
 

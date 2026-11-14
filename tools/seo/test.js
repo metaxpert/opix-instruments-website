@@ -76,7 +76,8 @@ async function load(file) {
   console.log('\n\x1b[1mcategory page — standalone landing page\x1b[0m');
   {
     const w = await load('catalog-af-bile-duct-clamps.html'), d = w.document;
-    ok(d.querySelectorAll('.card').length === 14, 'category page renders its 14 products');
+    const BD = require(path.join(__dirname, '..', '..', 'data', 'products.js')).SECTIONS.AF.items.filter(p => p[4] === 'bile_duct_clamps').length;
+    ok(d.querySelectorAll('.card').length === BD, `category page renders its ${BD} products`);
     ok(d.querySelectorAll('h1').length === 1, 'exactly one H1');
     ok(/Bile Duct Clamps/.test(d.querySelector('h1').textContent), 'H1 carries the category keyword');
     ok(d.querySelectorAll('.cats a.cat').length > 1, 'sibling categories are real crawlable links');
