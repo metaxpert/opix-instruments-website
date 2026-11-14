@@ -63,7 +63,7 @@ function statBar(set) {
   const s = set.stats || {};
   const cells = [
     [set.total, 'instruments'],
-    [set.groups.length, 'instrument groups'],
+    [set.groups.length, set.groups.length === 1 ? 'instrument group' : 'instrument groups'],
     [s.references, 'catalog references'],
     [s.sections, 'catalog sections'],
   ].filter(([n]) => n);
@@ -132,8 +132,8 @@ function buildSet(set, others) {
     `${set.name} | Opix`,
   ], 62);
   const desc = fit([
-    `${set.name}: ${set.total} instruments in ${set.groups.length} groups for ${proc}, kitted in a sterilization tray with contents card. ISO 13485 manufacturer — request a quotation.`,
-    `${set.name}: ${set.total} instruments in ${set.groups.length} groups for ${proc}, kitted in a sterilization tray. ISO 13485 manufacturer — request a quotation.`,
+    `${set.name}: ${set.total} instruments in ${set.groups.length} ${set.groups.length === 1 ? 'group' : 'groups'} for ${proc}, kitted in a sterilization tray with contents card. ISO 13485 manufacturer — request a quotation.`,
+    `${set.name}: ${set.total} instruments in ${set.groups.length} ${set.groups.length === 1 ? 'group' : 'groups'} for ${proc}, kitted in a sterilization tray. ISO 13485 manufacturer — request a quotation.`,
     `${set.name}: ${set.total} instruments for ${proc}, kitted in a sterilization tray. ISO 13485 manufacturer — request a quotation.`,
     `${set.name}: ${set.total} instruments for ${proc}. ISO 13485 manufacturer — request a quotation.`,
   ], 160);
@@ -199,7 +199,7 @@ function buildIndex() {
         <span class="setcode">${L.esc(s.code)}</span>
         <b>${L.esc(s.name)}</b>
         <span class="setproc">${L.esc(s.procedure)}</span>
-        <span class="setmeta">${s.total} instruments · ${s.groups.length} groups</span>
+        <span class="setmeta">${s.total} instruments · ${s.groups.length} ${s.groups.length === 1 ? 'group' : 'groups'}</span>
       </a>`).join('\n');
 
   const head = L.buildHead({

@@ -7885,7 +7885,7 @@ const SECTIONS = {
 ["TL-21-128","Wire Loop for Tonsil Snare","Pack of 100","Ø 50.0 mm","tonsil_instruments"],
 ["TL-21-129","Snare Wire","Pack of 100","Ø 0.3 mm","tonsil_instruments"],
 ["TL-21-130","Tydings Tonsil Snare","With 1 Straight Tip","N/A","tonsil_instruments"],
-["TL-21-131","Sluder-Ballenger Tonsillectome Completer","With 3 Tips","N/A","tonsil_instruments"],
+["TL-21-131","Sluder-Ballenger Tonsillectome Complete","With 3 Tips","N/A","tonsil_instruments"],
 ["TL-21-132","Sluder-Ballenger Tonsillectome Handle Only","","N/A","tonsil_instruments"],
 ["TL-21-133","Sluder-Ballenger Tonsillectome Tip","","N/A, Fig. 1","tonsil_instruments"],
 ["TL-21-134","Sluder-Ballenger Tonsillectome Tip","","N/A, Fig. 2","tonsil_instruments"],

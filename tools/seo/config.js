@@ -207,29 +207,29 @@ const SECTION_SEO = {
   RT: {
     h1: "Surgical Retractors — Self-Retaining & Hand-Held",
     title: "Surgical Retractor Manufacturer & Exporter | Opix Instruments",
-    desc: "654 retractors — Weitlaner, Balfour, Finochietto, Deaver, Richardson, Langenbeck and Senn patterns, hooks. ISO 13485 supplier. Request a quote.",
-    intro: "Opix retractors span the hand-held range — Langenbeck, Richardson, Deaver, Volkmann, Senn-Miller and US Army patterns — and the self-retaining designs that hold the field alone: Weitlaner, Gelpi, Balfour abdominal and Finochietto rib spreaders. Blades are polished to a satin finish that cuts glare under operating lights without harbouring bioburden.",
+    desc: "654 retractors — Weitlaner, Balfour, Gelpi, Deaver, Richardson, Langenbeck and Senn patterns, hooks. ISO 13485 supplier. Request a quote.",
+    intro: "Opix retractors span the hand-held range — Langenbeck, Richardson, Deaver, Volkmann, Senn-Miller and US Army patterns — and the self-retaining designs that hold the field alone: Weitlaner and Gelpi wound retractors and Balfour abdominal retractors. Blades are polished to a satin finish that cuts glare under operating lights without harbouring bioburden.",
     terms: ["Weitlaner retractor supplier", "Balfour abdominal retractor", "Finochietto rib spreader manufacturer", "Deaver retractor wholesale", "Langenbeck retractor exporter", "skin hook supplier", "self retaining retractor manufacturer"],
   },
   PB: {
     h1: "Probes, Directors & Cotton Applicators",
     title: "Surgical Probes & Applicators Supplier | Opix Instruments",
-    desc: "Surgical probes, grooved directors, seekers and cotton applicators in malleable and rigid patterns. ISO 13485 manufacturer, Sialkot. Request a quote.",
-    intro: "Grooved directors, malleable probes, lacrimal and fistula probes, seekers and threaded cotton applicators — the fine ancillary instruments that complete a general surgery or ENT set. Manufactured in the same stainless grades as the primary instruments so a full set sterilises and ages uniformly.",
+    desc: "Surgical probes, grooved directors, fistula probes, varix strippers and cotton applicators. ISO 13485 manufacturer, Sialkot. Request a quote.",
+    intro: "Grooved directors, malleable probes, lacrimal and fistula probes, varix and ring strippers and threaded cotton applicators — the fine ancillary instruments that complete a general surgery or ENT set. Manufactured in the same stainless grades as the primary instruments so a full set sterilises and ages uniformly.",
     terms: ["grooved director supplier", "surgical probe manufacturer", "cotton applicator exporter", "lacrimal probe wholesale", "malleable probe supplier"],
   },
   DG: {
-    h1: "Diagnostic Instruments & Tongue Depressors",
+    h1: "Diagnostic Instruments — Hammers, Stethoscopes & Calipers",
     title: "Diagnostic Instruments Manufacturer | Opix Instruments",
-    desc: "Diagnostic sets, laryngeal mirrors, tongue depressors, spatulas and examination instruments. ISO 13485 manufacturer and exporter. Request bulk pricing.",
-    intro: "Examination-room instruments built to the same tolerances as the operating-room range: laryngeal mirrors in graded diameters, Brunings and Tobold tongue depressors, spatulas and the small diagnostic sets that clinics buy in quantity. Stocked patterns suit both hospital procurement and distributor catalogue lines.",
-    terms: ["tongue depressor manufacturer", "laryngeal mirror supplier", "diagnostic instrument set exporter", "medical spatula wholesale"],
+    desc: "Percussion hammers, stethoscopes, head mirrors and lights, ENT diagnostic sets, calipers and rulers. ISO 13485 manufacturer. Request bulk pricing.",
+    intro: "Examination-room instruments built to the same tolerances as the operating-room range: Taylor, Buck, Dejerine and Babinski percussion hammers, Pinard and Duplex stethoscopes, Ziegler head mirrors and Clar head lights, otoscope and ophthalmoscope diagnostic sets, and Castroviejo, Boley and Townley calipers. Stocked patterns suit both hospital procurement and distributor catalogue lines.",
+    terms: ["percussion hammer manufacturer", "Pinard stethoscope supplier", "diagnostic instrument set exporter", "surgical caliper wholesale"],
   },
   TS: {
     h1: "Trocars, Cannulas & Suction Tubes",
     title: "Trocar & Suction Tube Manufacturer | Opix Instruments",
-    desc: "187 trocars, cannulas and suction tubes — Yankauer, Frazier, Poole and Andrews patterns, reusable stainless. ISO 13485 exporter. Request a quote.",
-    intro: "Reusable suction and drainage instrumentation: Yankauer, Frazier, Poole and Andrews suction tubes with matched connectors, plus abdominal and thoracic trocars with their cannulas. Lumens are electro-polished end to end so cleaning validation passes and residue does not bake on during autoclaving.",
+    desc: "187 trocars, cannulas and suction tubes — Yankauer, Frazier and Poole patterns, reusable stainless. ISO 13485 exporter. Request a quote.",
+    intro: "Reusable suction and drainage instrumentation: Yankauer, Frazier and Poole suction tubes with matched connectors, plus abdominal and thoracic trocars with their cannulas. Lumens are electro-polished end to end so cleaning validation passes and residue does not bake on during autoclaving.",
     terms: ["Yankauer suction tube supplier", "Frazier suction manufacturer", "trocar and cannula exporter", "Poole suction tube wholesale", "reusable suction tube supplier"],
   },
   SU: {
@@ -252,8 +252,8 @@ const SECTION_SEO = {
   BS: {
     h1: "Bone Surgery Instruments — Rongeurs, Chisels & Saws",
     title: "Bone Surgery Instruments Manufacturer | Opix Instruments",
-    desc: "1,115 bone surgery instruments — Kerrison and Luer rongeurs, bone cutters, chisels, gouges, osteotomes, curettes, saws. ISO 13485 exporter. Get a quote.",
-    intro: "The largest single line in the Opix catalogue. Kerrison and Luer-Stille rongeurs across every bite width and angle, Liston and Ruskin bone cutters, Lambotte and Smith-Petersen osteotomes, gouges, mallets, Volkmann curettes, periosteal elevators and Gigli and amputation saws. Cutting edges are heat-treated to a hardness that holds through repeated resharpening.",
+    desc: "1,115 bone surgery instruments — Luer and Stille rongeurs, bone cutters, chisels, gouges, osteotomes, curettes, saws. ISO 13485 exporter. Get a quote.",
+    intro: "The largest single line in the Opix catalogue. Luer, Stille-Luer and Ruskin rongeurs across every bite width and angle, Liston and Ruskin bone cutters, Lambotte and Smith-Petersen osteotomes, gouges, mallets, Volkmann curettes, periosteal elevators, and amputation and finger-ring saws. Cutting edges are heat-treated to a hardness that holds through repeated resharpening.",
     terms: ["Kerrison rongeur manufacturer", "Luer bone rongeur supplier", "bone cutting forceps exporter", "osteotome manufacturer", "Volkmann curette wholesale", "periosteal elevator supplier", "amputation saw manufacturer"],
   },
   CV: {
@@ -273,8 +273,8 @@ const SECTION_SEO = {
   OG: {
     h1: "Ophthalmic Surgery Instruments",
     title: "Ophthalmic Surgery Instruments Manufacturer | Opix",
-    desc: "426 ophthalmic and micro-eye instruments — Castroviejo, Barraquer and Colibri patterns, lid specula, chalazion forceps. ISO 13485 exporter. Get a quote.",
-    intro: "Micro-ophthalmic instrumentation manufactured under magnification: Castroviejo calipers and needle holders, Barraquer and Lieberman lid specula, Colibri and capsulorhexis forceps, chalazion clamps and curettes, muscle hooks, lacrimal cannulas and the corneal and cataract sets. Tips are measured against gauge before release.",
+    desc: "426 ophthalmic and micro-eye instruments — Castroviejo, Barraquer and Sinskey patterns, lid specula, chalazion forceps. ISO 13485 exporter. Get a quote.",
+    intro: "Micro-ophthalmic instrumentation manufactured under magnification: Castroviejo calipers and needle holders, Barraquer and Lieberman lid specula, Sinskey lens hooks, capsulorrhexis markers, chalazion clamps and curettes, muscle hooks, lacrimal cannulas and the corneal and cataract sets. Tips are measured against gauge before release.",
     terms: ["ophthalmic instruments manufacturer", "Castroviejo forceps supplier", "eye speculum exporter", "chalazion forceps wholesale", "capsulorhexis forceps supplier", "cataract instrument set manufacturer"],
   },
   GA: {
@@ -341,11 +341,11 @@ const SECTION_SEO = {
     terms: ["gall stone forceps supplier", "Randall forceps manufacturer", "bile duct dilator exporter", "Desjardins forceps wholesale", "biliary instrument supplier"],
   },
   TN: {
-    h1: "Tonsillectomy & Adenoid Instruments",
+    h1: "Tonsillectomy & Laryngeal Instruments",
     title: "Tonsillectomy Instruments Manufacturer | Opix Instruments",
-    desc: "134 tonsil and adenoid instruments — Boyle-Davis mouth gags, tonsil snares, Barnhill and St. Clair curettes. ISO 13485 exporter. Get a quote.",
-    intro: "The complete tonsillectomy and adenoidectomy set: Boyle-Davis and Davis-Meyer mouth gags with tongue blades, Ballenger and Tydings tonsil snares with wire, Barnhill and St. Clair-Thompson adenoid curettes, tonsil-holding forceps and pillar retractors.",
-    terms: ["tonsillectomy set supplier", "Boyle Davis mouth gag manufacturer", "adenoid curette exporter", "tonsil snare wholesale", "tonsil forceps supplier"],
+    desc: "156 tonsil and laryngeal instruments — tonsil snares, tonsillectomes, laryngeal mirrors, Chevalier-Jackson forceps. ISO 13485 exporter. Get a quote.",
+    intro: "Tonsillectomy and laryngology instrumentation: tonsil dissectors, elevators and retractors, tonsil grasping forceps and punches, tonsil snares with wire, Sluder-Ballenger tonsillectomes, laryngeal mirrors, and long Chevalier-Jackson and broncho-esophagoscopy grasping, biopsy and punch forceps for endoscopic work. Mouth gags and adenoid curettes are listed in the Oral & Maxillofacial and Rhinology sections.",
+    terms: ["tonsillectomy instrument supplier", "tonsil snare manufacturer", "laryngeal forceps exporter", "Chevalier-Jackson forceps wholesale", "tonsil forceps supplier"],
   },
   PD: {
     h1: "Podiatry & Nail Instruments",
@@ -365,7 +365,7 @@ const SECTION_SEO = {
     h1: "Orthopedic Surgery Instruments",
     title: "Orthopedic Instruments Manufacturer & Exporter | Opix",
     desc: "762 orthopedic instruments — bone rongeurs, osteotomes, chisels, curettes, elevators, drills, saws, spinal sets. ISO 13485 supplier. Get a quote.",
-    intro: "Trauma, arthroplasty and spinal instrumentation: Stille-Luer and Kerrison rongeurs, Lambotte and Smith-Petersen osteotomes and chisels, bone curettes and gouges, Hohmann and Bennett retractors, bone-holding and reduction forceps, hand drills, reamers and amputation saws. Supplied loose or assembled to a customer's set list.",
+    intro: "Trauma, arthroplasty and spinal instrumentation: Luer, Stille and Jansen rongeurs, Lambotte and Smith-Petersen osteotomes and chisels, bone curettes and gouges, Hohmann and Bennett retractors, bone-holding and reduction forceps, hand drills, reamers and amputation saws. Supplied loose or assembled to a customer's set list.",
     terms: ["orthopedic instruments manufacturer", "bone rongeur supplier", "Hohmann retractor exporter", "bone holding forceps wholesale", "orthopedic surgical set supplier", "spinal instrument manufacturer", "trauma instrument set exporter"],
   },
 };

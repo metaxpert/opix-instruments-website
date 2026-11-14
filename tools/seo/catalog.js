@@ -223,7 +223,10 @@ function buildSection(code) {
   const grid = items.map((p, i) => '      ' + L.cardHTML(p, man.title, i)).join('\n');
 
   const head = L.buildHead({
-    url, title: seo.title, desc: seo.desc, ogType: 'website',
+    // A count written into the copy goes stale with the next product added
+    // (the TS description said 187 while the page listed 194), so a leading
+    // number is always replaced with the live count.
+    url, title: seo.title, desc: seo.desc.replace(/^\d[\d,]*(?= )/, items.length.toLocaleString('en-US')), ogType: 'website',
     schema: [
       L.breadcrumbSchema(crumbItems),
       L.collectionSchema({ url, name: seo.h1, desc: seo.intro, count: items.length }),

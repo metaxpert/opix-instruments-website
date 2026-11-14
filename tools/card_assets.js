@@ -82,7 +82,7 @@ function sectionCard(code, m, SECTIONS, indent = '    ') {
   const thumb = img
     ? `<div class="scthumb">${logo}<img src="${img}" alt="${esc(m.title)} instruments" loading="lazy" onerror="this.remove()"></div>`
     : `<div class="scthumb scthumb--noimg">${logo}</div>`;
-  return `${indent}<a class="seccard" href="catalog-${code.toLowerCase()}.html">${thumb}<span class="sc-code">${code}</span><h3>${esc(m.title)}</h3><p>${n} items — ${esc(m.desc)}</p></a>`;
+  return `${indent}<a class="seccard" href="catalog-${code.toLowerCase()}.html">${thumb}<span class="sc-code">${code}</span><h3>${esc(m.title)}</h3><p>${n.toLocaleString("en-US")} items — ${esc(m.desc)}</p></a>`;
 }
 
 module.exports = { REP, repImage, ICONS, ICON_FOR, iconSvg, sectionCard };
