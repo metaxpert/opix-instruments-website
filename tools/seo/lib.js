@@ -22,6 +22,7 @@ const attr = s => esc(s).replace(/\s+/g, ' ').trim();
 const LEGACY_SLUG = {
   'Ophthalmology Instruments': 'opthalmology-instruments',
   'Pliers – Benders – Rod Instruments': 'pliers-benders-rod-insruments',
+  'Anoscope': 'anuscope',
 };
 const slug = s => {
   if (LEGACY_SLUG[s]) return LEGACY_SLUG[s];
