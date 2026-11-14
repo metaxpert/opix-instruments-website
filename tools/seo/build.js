@@ -76,7 +76,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '' }) {
     region('OVERLAY', C.overlays(false)));
 
   h = h.replace(/<script src="data\/products\.js"><\/script>\s*<script src="assets\/js\/site\.js"><\/script>/,
-                `<script src="/assets/js/site.js?v=3" defer></script>${extraScripts}`);
+                `<script src="/assets/js/site.js?v=5" defer></script>${extraScripts}`);
 
   if (!/<main[^>]*id="main"/.test(h)) h = h.replace(/<main /, '<main id="main" ');
   return h;
@@ -325,7 +325,7 @@ ${rows}
 ${C.overlays(false)}
 ${C.sectionIndex()}
 ${C.footer()}
-<script src="/assets/js/site.js?v=3" defer></script>
+<script src="/assets/js/site.js?v=5" defer></script>
 </body>
 </html>
 `);
@@ -555,7 +555,7 @@ function main() {
     url: '/contact.html',
     title: 'Contact Opix Instruments — Request a Quotation | Sialkot',
     desc: 'Request a quotation for surgical, dental or orthopedic instruments. Email or WhatsApp Opix Instruments, Sialkot, Pakistan. Formal quote within one working day.',
-    extraScripts: '\n<script src="/assets/js/contact.js?v=1" defer></script>',
+    extraScripts: '\n<script src="/assets/js/contact.js?v=2" defer></script>',
     schema: [
       L.breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Contact / RFQ' }]),
       { "@context": "https://schema.org", "@type": "ContactPage",
@@ -645,7 +645,7 @@ function main() {
       .replace(/<div class="pagehead railpad">/g, '<div class="pagehead railpad" role="region" aria-label="Page heading">')
       .replace(/<section class="hero railpad">/g, '<section class="hero railpad" aria-label="Introduction">')
       .replace(/<div class="settable"><table>/g, '<div class="settable" tabindex="0" role="region" aria-label="Instrument list"><table>')
-      .replace(/\/assets\/js\/site\.js\?v=3"/g, '/assets/js/site.js?v=4"');
+      .replace(/\/assets\/js\/site\.js\?v=[34]"/g, '/assets/js/site.js?v=5"');
     // Several tables on one page need distinct names: use each one's heading.
     let lastH = '';
     const h2 = h1.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<div class="settable" tabindex="0" role="region" aria-label="[^"]*">/g, (m, head) => {

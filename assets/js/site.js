@@ -118,6 +118,50 @@
       if (!Object.keys(cart).length) return toast("Add items first");
       window.open("https://wa.me/" + OPIX.wa + "?text=" + encodeURIComponent(rfqText()), "_blank", "noopener");
     };
+    wireRfqForm();
+  }
+
+  /* ---------- RFQ form: straight into Opix's order system ----------
+     Posts to /api/inquiry on this site; nginx forwards it to FactoryFlow with
+     the server-side key. Email and WhatsApp stay as the fallback. */
+  function wireRfqForm() {
+    var form = $("rfqForm"); if (!form) return;
+    var msg = $("rfqMsg"), btn = $("sendRfq");
+    try {
+      var saved = JSON.parse(store.getItem("opixContact") || "{}") || {};
+      ["name", "company", "email", "country", "phone"].forEach(function (k) { if (saved[k] && form.elements[k]) form.elements[k].value = saved[k]; });
+    } catch (e) {}
+    function say(text, ok) { msg.textContent = text; msg.className = "rfqmsg " + (ok ? "ok" : "err"); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var keys = Object.keys(cart);
+      if (!keys.length) return say("Add instruments from the catalogue first.", false);
+      var f = form.elements, bad = null;
+      [f.name, f.email].forEach(function (el) { el.removeAttribute("aria-invalid"); });
+      if (f.name.value.trim().length < 2) bad = f.name;
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) bad = f.email;
+      if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); return say(bad === f.name ? "Please enter your name." : "Please enter a valid email address.", false); }
+      var body = {
+        kind: "rfq", name: f.name.value, company: f.company.value, email: f.email.value, country: f.country.value,
+        phone: f.phone.value, message: f.message.value, website: f.website.value, page: location.pathname,
+        items: keys.map(function (s) { return { sku: s, name: cart[s].name || "", size: cart[s].size || "", qty: cart[s].qty }; })
+      };
+      if (!window.fetch) return say("Your browser cannot send this form. Please use Email or WhatsApp below.", false);
+      btn.disabled = true; say("Sending…", true);
+      window.fetch("/api/inquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { return { status: r.status, j: j }; }); })
+        .then(function (res) {
+          btn.disabled = false;
+          if (res.j && res.j.ok) {
+            try { store.setItem("opixContact", JSON.stringify({ name: body.name, company: body.company, email: body.email, country: body.country, phone: body.phone })); } catch (e) {}
+            cart = {}; saveCart(); renderDrawer(); f.message.value = "";
+            say("Thank you — your RFQ has reached our sales team. Reference " + res.j.reference + ". We reply with a quotation within 24 hours.", true);
+          } else {
+            say(((res.j && res.j.error) || "Sending failed.") + " You can also send it by Email or WhatsApp below.", false);
+          }
+        })
+        .catch(function () { btn.disabled = false; say("Could not connect. Please send it by Email or WhatsApp below.", false); });
+    });
   }
 
   /* ---------- catalogue grid: filter the pre-rendered cards ---------- */

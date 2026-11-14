@@ -34,7 +34,7 @@
 
 <link rel="preload" href="/assets/fonts/archivo-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=24">
+<link rel="stylesheet" href="/assets/css/site.css?v=25">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.opixinst.com/"},{"@type":"ListItem","position":2,"name":"Catalog","item":"https://www.opixinst.com/catalog.html"},{"@type":"ListItem","position":3,"name":"OG — Ophthalmic Surgery","item":"https://www.opixinst.com/catalog-og.html"},{"@type":"ListItem","position":4,"name":"Corneal Knives"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://www.opixinst.com/catalog-og-corneal-knives.html#page","url":"https://www.opixinst.com/catalog-og-corneal-knives.html","name":"Corneal Knives — Ophthalmic Surgery","description":"Browse 6 corneal knives instruments with full catalogue numbers and working lengths. Available loose, in sets, or under your own brand as a private-label programme.","isPartOf":{"@type":"WebSite","@id":"https://www.opixinst.com/#website","url":"https://www.opixinst.com/"},"publisher":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":6}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Corneal Knives","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Corneal Dissector, Angled, Straight Blade, 12 cm (4 ¾\")","sku":"OP-11-175","mpn":"OP-11-175","brand":{"@type":"Brand","name":"Opix Instruments"},"manufacturer":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"category":"Corneal Knives","url":"https://www.opixinst.com/catalog-og-corneal-knives.html#OP-11-175","image":"https://www.opixinst.com/assets/img/products/OP-11-175.jpg"}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Corneal Dissector, Angled, Curved Blade, 12 cm (4 ¾\")","sku":"OP-11-176","mpn":"OP-11-176","brand":{"@type":"Brand","name":"Opix Instruments"},"manufacturer":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"category":"Corneal Knives","url":"https://www.opixinst.com/catalog-og-corneal-knives.html#OP-11-176","image":"https://www.opixinst.com/assets/img/products/OP-11-176.jpg"}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Gill Corneal Knife, Curved Cutting Edge, Straight, 12.5 cm (5\")","sku":"OP-11-177","mpn":"OP-11-177","brand":{"@type":"Brand","name":"Opix Instruments"},"manufacturer":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"category":"Corneal Knives","url":"https://www.opixinst.com/catalog-og-corneal-knives.html#OP-11-177","image":"https://www.opixinst.com/assets/img/products/OP-11-177.jpg"}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Gill Corneal Knife, Curved Cutting Edge, Light Curved, 12.5 cm (5\")","sku":"OP-11-178","mpn":"OP-11-178","brand":{"@type":"Brand","name":"Opix Instruments"},"manufacturer":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"category":"Corneal Knives","url":"https://www.opixinst.com/catalog-og-corneal-knives.html#OP-11-178","image":"https://www.opixinst.com/assets/img/products/OP-11-178.jpg"}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Fukasaku Hockey Knife, Sharp Front Edge, Semi Sharp Bottom Edge, 12 cm (4 ¾\"), 3 mm, 6 mm","sku":"OP-11-179","mpn":"OP-11-179","brand":{"@type":"Brand","name":"Opix Instruments"},"manufacturer":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"category":"Corneal Knives","url":"https://www.opixinst.com/catalog-og-corneal-knives.html#OP-11-179","image":"https://www.opixinst.com/assets/img/products/OP-11-179.jpg"}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Crescent Knife Handle, Reusable, 12 cm (4 ¾\")","sku":"OP-11-535","mpn":"OP-11-535","brand":{"@type":"Brand","name":"Opix Instruments"},"manufacturer":{"@type":"Organization","@id":"https://www.opixinst.com/#organization","name":"Opix Instruments","url":"https://www.opixinst.com/"},"category":"Corneal Knives","url":"https://www.opixinst.com/catalog-og-corneal-knives.html#OP-11-535"}}]}</script>
@@ -85,8 +85,24 @@
   <div class="dhead"><h2>Your Inquiry</h2><button id="cartClose" type="button" aria-label="Close">&times;</button></div>
   <div class="ditems" id="ditems"></div>
   <div class="dfoot">
-    <button class="send email" id="sendEmail" type="button">Send RFQ by Email</button>
-    <button class="send wa" id="sendWa" type="button">Send RFQ on WhatsApp</button>
+    <form class="rfq" id="rfqForm" novalidate>
+      <div class="rfqgrid">
+        <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Company<input name="company" autocomplete="organization" maxlength="160"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Country<input name="country" autocomplete="country-name" maxlength="80"></label>
+        <label class="wide">Phone / WhatsApp <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label class="wide">Notes <span class="opt">(optional)</span><textarea name="message" rows="2" maxlength="4000" placeholder="Target market, packing, delivery date…"></textarea></label>
+      </div>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="send ff" id="sendRfq" type="submit">Send RFQ to Opix</button>
+      <div class="rfqmsg" id="rfqMsg" role="status" aria-live="polite"></div>
+    </form>
+    <div class="dalt">or send it yourself</div>
+    <div class="daltbtns">
+      <button class="send email" id="sendEmail" type="button">Email</button>
+      <button class="send wa" id="sendWa" type="button">WhatsApp</button>
+    </div>
     <div class="dnote">No prices shown online — our team replies with a formal quotation within 24 hours.</div>
   </div>
 </aside>
@@ -122,6 +138,6 @@
     <a href="tel:+971557129906">+971 55 712 9906 <span class="ftel">UAE</span></a>
     <a href="https://wa.me/923316189184" rel="noopener">WhatsApp Business</a></div>
 </div><ul class="marks compact" aria-label="Compliance and membership"><li class="mark mark-ce"><span class="markglyph"><svg class="cemark" viewBox="0 0 68 44" fill="none" stroke="currentColor" stroke-width="7.7" aria-hidden="true"><path d="M27.1 8.66A15.4 15.4 0 0 0 4 22A15.4 15.4 0 0 0 27.1 35.34"/><path d="M60.1 8.66A15.4 15.4 0 0 0 37 22A15.4 15.4 0 0 0 60.1 35.34"/><path d="M37 22H62"/></svg></span><span class="marklabel"><b>CE marked</b></span></li><li class="mark mark-iso"><span class="markglyph"><span class="marktype">13485</span></span><span class="marklabel"><b>ISO 13485:2016</b></span></li><li class="mark mark-fda"><span class="markglyph"><span class="marktype">FDA</span></span><span class="marklabel"><b>FDA registered</b></span></li><li class="mark mark-simap"><span class="markglyph"><span class="marktype">SIMAP</span></span><span class="marklabel"><b>SIMAP member</b></span></li></ul><div class="fbot">© 2026 Opix Instruments — Crafted with Precision. All catalog numbers and specifications subject to change.</div></footer>
-<script src="/assets/js/site.js?v=4" defer></script>
+<script src="/assets/js/site.js?v=5" defer></script>
 </body>
 </html>

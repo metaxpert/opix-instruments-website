@@ -60,6 +60,24 @@ async function load(file) {
     ok(JSON.parse(w.localStorage.getItem('opixCart'))[sku].qty === 20, '+ adds 10');
     d.querySelector('#ditems .rm').click();
     ok(d.getElementById('cartCount').textContent === '0', 'remove clears the cart');
+
+    // RFQ form → /api/inquiry (FactoryFlow), cart cleared on success.
+    btn.click();
+    let sent = null;
+    w.fetch = (url, opts) => { sent = { url, body: JSON.parse(opts.body) }; return Promise.resolve({ status: 200, json: () => Promise.resolve({ ok: true, reference: 'WEB-261114-TEST' }) }); };
+    const form = d.getElementById('rfqForm');
+    ok(!!form, 'RFQ form is in the drawer');
+    form.elements.name.value = 'Jane Smith'; form.elements.email.value = 'bad';
+    form.dispatchEvent(new w.Event('submit', { cancelable: true }));
+    ok(sent === null && /valid email/.test(d.getElementById('rfqMsg').textContent), 'invalid email is caught before sending');
+    form.elements.email.value = 'jane@example.org'; form.elements.company.value = 'MedSupply';
+    form.dispatchEvent(new w.Event('submit', { cancelable: true }));
+    await wait(50);
+    ok(sent && sent.url === '/api/inquiry', 'posts same-origin to /api/inquiry');
+    ok(sent && sent.body.items.length === 1 && sent.body.items[0].sku === sku && sent.body.items[0].qty === 10, 'sends the cart lines');
+    ok(/WEB-261114-TEST/.test(d.getElementById('rfqMsg').textContent), 'shows the reference');
+    ok(d.getElementById('cartCount').textContent === '0', 'cart cleared after a successful RFQ');
+    ok(JSON.parse(w.localStorage.getItem('opixContact')).email === 'jane@example.org', 'contact details remembered for next time');
   }
 
   console.log(`\n\x1b[1mcatalog-dn.html — largest section (${DN_FMT} products)\x1b[0m`);

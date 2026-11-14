@@ -123,8 +123,24 @@ function overlays(withZoom = true) {
   <div class="dhead"><h2>Your Inquiry</h2><button id="cartClose" type="button" aria-label="Close">&times;</button></div>
   <div class="ditems" id="ditems"></div>
   <div class="dfoot">
-    <button class="send email" id="sendEmail" type="button">Send RFQ by Email</button>
-    <button class="send wa" id="sendWa" type="button">Send RFQ on WhatsApp</button>
+    <form class="rfq" id="rfqForm" novalidate>
+      <div class="rfqgrid">
+        <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Company<input name="company" autocomplete="organization" maxlength="160"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Country<input name="country" autocomplete="country-name" maxlength="80"></label>
+        <label class="wide">Phone / WhatsApp <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label class="wide">Notes <span class="opt">(optional)</span><textarea name="message" rows="2" maxlength="4000" placeholder="Target market, packing, delivery date…"></textarea></label>
+      </div>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="send ff" id="sendRfq" type="submit">Send RFQ to Opix</button>
+      <div class="rfqmsg" id="rfqMsg" role="status" aria-live="polite"></div>
+    </form>
+    <div class="dalt">or send it yourself</div>
+    <div class="daltbtns">
+      <button class="send email" id="sendEmail" type="button">Email</button>
+      <button class="send wa" id="sendWa" type="button">WhatsApp</button>
+    </div>
     <div class="dnote">No prices shown online — our team replies with a formal quotation within 24 hours.</div>
   </div>
 </aside>
