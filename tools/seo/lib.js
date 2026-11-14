@@ -23,6 +23,8 @@ const LEGACY_SLUG = {
   'Ophthalmology Instruments': 'opthalmology-instruments',
   'Pliers – Benders – Rod Instruments': 'pliers-benders-rod-insruments',
   'Anoscope': 'anuscope',
+  'Towel Clamps & Sterilizing Forceps': 'towel-clamps-sterilizing-forceps-for-sterile-instruments',
+  'Vise Grips – Nose Pliers – Slap Hammers': 'vise-grips-nose-pliers-slap-hammers-all-made-of-stainless',
 };
 const slug = s => {
   if (LEGACY_SLUG[s]) return LEGACY_SLUG[s];

@@ -276,11 +276,15 @@ function buildCategory(code, catKey, label) {
     `${label} — ${man.title} | Opix`,
     `${label} for ${man.title} | Opix`,
     `${code} ${label} — ${man.title}`,
+    `${label} | Opix`,
   ] : [
     `${label} — Manufacturer & Supplier | Opix Instruments`,
     `${label} Manufacturer & Supplier | Opix`,
     `${label} — ${man.title} | Opix`,
     `${label} | Opix Instruments`,
+    // Without this a long label fell through to the slice below, which cut
+    // the brand to "| Opix Instrument".
+    `${label} | Opix`,
   ];
   const title = variants.find(t => t.length <= 62) || variants[variants.length - 1].slice(0, 62);
 
