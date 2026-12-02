@@ -303,7 +303,7 @@ function buildHead(spec) {
   for (const f of (spec.fonts || ['archivo-700', 'inter-400']))
     L.push(`<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`);
   if (spec.preloadImg) L.push(`<link rel="preload" as="image" href="${spec.preloadImg}" fetchpriority="high">`);
-  L.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${spec.cssVer || 25}">`);
+  L.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${spec.cssVer || 26}">`);
   if (spec.extra) L.push(spec.extra);
   for (const s of (spec.schema || [])) L.push(jsonld(s));
   return L.join('\n');
@@ -361,6 +361,9 @@ function cardHTML(p, sectionTitle, i = Infinity) {
     + (pdfHref(sku) ? `<a class="pdfbtn" href="${pdfHref(sku)}" title="Open the PDF catalogue at page ${pdfIndex()[sku][1]} with ${attr(sku)} highlighted">`
         + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="12" y="17.5" text-anchor="middle" font-size="6.2" font-weight="700" font-family="Arial,sans-serif" fill="currentColor">PDF</text></svg>`
         + `<span>View in catalogue</span><b>p.${pdfIndex()[sku][1]}</b></a>` : '')
+    // Barcode (Code 128 of the REF) and QR code, drawn on demand by site.js.
+    + `<button class="bcbtn" type="button" title="Barcode &amp; QR code for ${attr(sku)}" aria-label="Barcode and QR code for ${attr(sku)}">`
+        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M6 5v14M9 5v14M13 5v14M15 5v14M18 5v14M21 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 5v14M13 5v14M18 5v14" stroke="currentColor" stroke-width="2.6"/></svg><span>Barcode</span></button>`
     + `</div></div>`
     + `<button class="addbtn" type="button" data-sku="${attr(sku)}" data-name="${attr(full)}" data-size="${attr(s)}">Add to Inquiry</button>`
     + `</article>`;

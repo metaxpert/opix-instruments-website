@@ -221,6 +221,8 @@
         saveCart(); renderDrawer();
         return;
       }
+      var bc = e.target.closest(".bcbtn");
+      if (bc) { openBarcode(bc.closest(".card")); return; }
       var img = e.target.closest(".thumb img");
       if (img) {
         var card = img.closest(".card");
@@ -236,6 +238,89 @@
     var z = $("zoom");
     if (z) z.onclick = function () { z.classList.remove("open"); };
   }
+
+  /* ---------- barcode & QR code per product ----------
+     Code 128 of the catalogue number (REF) and a QR to /udi/c/<REF>, which
+     always forwards to the product's current page. The barcode library (~1 MB)
+     loads only when someone opens this, and only once. */
+  var bwipLoad = null;
+  function loadBwip() {
+    if (window.bwipjs) return Promise.resolve();
+    if (!bwipLoad) bwipLoad = new Promise(function (ok, bad) {
+      var s = document.createElement("script");
+      s.src = "/assets/vendor/bwip-js/bwip-js.min.js?v=1";
+      s.onload = ok; s.onerror = function () { bwipLoad = null; bad(new Error("load")); };
+      document.head.appendChild(s);
+    });
+    return bwipLoad;
+  }
+  function bcDialog() {
+    var d = $("bcdlg");
+    if (d) return d;
+    d = document.createElement("div");
+    d.className = "bcdlg"; d.id = "bcdlg";
+    d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "bct");
+    d.innerHTML = '<div class="bcin"><button class="bcx" type="button" aria-label="Close">&times;</button>' +
+      '<div class="bct" id="bct"></div><div class="bcs" id="bcs"></div>' +
+      '<div class="bcrow"><figure><div class="bcimg" id="bc1"></div><figcaption>Barcode · Code 128 (REF)</figcaption>' +
+      '<div class="bcdl"><button type="button" data-dl="1" data-f="png">PNG</button><button type="button" data-dl="1" data-f="svg">SVG</button></div></figure>' +
+      '<figure><div class="bcimg qr" id="bc2"></div><figcaption>QR code · product page</figcaption>' +
+      '<div class="bcdl"><button type="button" data-dl="2" data-f="png">PNG</button><button type="button" data-dl="2" data-f="svg">SVG</button></div></figure></div>' +
+      '<p class="bcn" id="bcn"></p></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      if (e.target === d || e.target.closest(".bcx")) return closeBarcode();
+      var b = e.target.closest("[data-dl]");
+      if (b) downloadCode(+b.dataset.dl, b.dataset.f);
+    });
+    return d;
+  }
+  var bcCur = null, bcLast = null;
+  function bcOpts(n, sku) {
+    return n === 1
+      ? { bcid: "code128", text: sku, includetext: true, textsize: 9, height: 12, paddingwidth: 10, paddingheight: 2 }
+      : { bcid: "qrcode", text: "https://www.opixinst.com/udi/c/" + encodeURIComponent(sku), eclevel: "M", padding: 4 };
+  }
+  function openBarcode(card) {
+    if (!card) return;
+    var sku = card.id, b = card.querySelector(".addbtn"), d = bcDialog();
+    bcCur = sku; bcLast = document.activeElement;
+    $("bct").textContent = b ? b.dataset.name : sku;
+    $("bcs").textContent = "REF " + sku + (b && b.dataset.size ? " · " + b.dataset.size : "");
+    $("bcn").textContent = "Free to use on your own labels, shelf tags and price lists. The QR code opens this product on opixinst.com.";
+    $("bc1").innerHTML = $("bc2").innerHTML = '<span class="bcload">Loading…</span>';
+    d.classList.add("open");
+    d.querySelector(".bcx").focus();
+    loadBwip().then(function () {
+      if (bcCur !== sku) return;
+      try {
+        $("bc1").innerHTML = window.bwipjs.toSVG(bcOpts(1, sku));
+        $("bc2").innerHTML = window.bwipjs.toSVG(bcOpts(2, sku));
+      } catch (err) { $("bc1").textContent = "Could not draw the barcode."; }
+    }, function () { $("bc1").textContent = $("bc2").textContent = "Could not load the barcode tool. Please try again."; });
+  }
+  function closeBarcode() {
+    var d = $("bcdlg"); if (!d) return;
+    d.classList.remove("open"); bcCur = null;
+    if (bcLast && bcLast.focus) bcLast.focus();
+  }
+  function saveBlob(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function downloadCode(n, fmt) {
+    if (!bcCur || !window.bwipjs) return;
+    var sku = bcCur, name = "OPIX_" + sku.replace(/[^A-Za-z0-9._-]/g, "_") + (n === 1 ? "_barcode." : "_qr.") + fmt;
+    if (fmt === "svg") return saveBlob(new Blob([window.bwipjs.toSVG(bcOpts(n, sku))], { type: "image/svg+xml" }), name);
+    var c = document.createElement("canvas"), o = bcOpts(n, sku);
+    o.scale = n === 1 ? 4 : 10; // ~300 dpi-ready PNGs
+    o.backgroundcolor = "FFFFFF";
+    try { window.bwipjs.toCanvas(c, o); } catch (e) { return; }
+    c.toBlob(function (bl) { if (bl) saveBlob(bl, name); }, "image/png");
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBarcode(); });
 
   /* ---------- floating WhatsApp button ---------- */
   function wireWhatsApp() {
