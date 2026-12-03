@@ -841,3 +841,7 @@ footer{background:#0B2A45;border-top:1px solid rgba(255,255,255,.08);margin-top:
 .bcload{font-size:13px;color:#5B6B7A}
 .bcn{font-size:12.5px;color:#5B6B7A;margin:14px 0 0;line-height:1.5}
 @media(max-width:560px){.bcrow{grid-template-columns:1fr}.bcin{padding:22px 16px 16px}}
+.tdsbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 8px;border:1px solid #C7D3DE;border-radius:8px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.tdsbtn svg{width:18px;height:18px;flex:0 0 auto}
+.tdsbtn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:640px){.tdsbtn{height:36px;position:relative}.tdsbtn::after{content:"";position:absolute;inset:-4px}}
