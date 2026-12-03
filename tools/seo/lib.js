@@ -364,6 +364,11 @@ function cardHTML(p, sectionTitle, i = Infinity) {
     // Technical data sheet, served by the UDI backend.
     + `<a class="tdsbtn" href="/udi/tds/${attr(sku)}" title="Technical data sheet for ${attr(sku)}">`
         + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Data sheet</span></a>`
+    // Product-specific instructions for use (UDI backend picks the reader's language).
+    // Single-use blades and electrical devices keep their own maker's IFU.
+    + (/scalpel blade|blades?\b.*pack|battery|head ?light|otoscope|ophthalmoscope|diagnostic set|manometer|tourniquet|sharpening stone/i.test(`${name} ${d}`) && !/handle|holder/i.test(`${name} ${d}`) ? ''
+      : `<a class="tdsbtn" href="/udi/ifu/item/${attr(sku)}" title="Instructions for use for ${attr(sku)}">`
+        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5z M16 8v.01 M16 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>IFU</span></a>`)
     // Barcode (Code 128 of the REF) and QR code, drawn on demand by site.js.
     + `<button class="bcbtn" type="button" title="Barcode &amp; QR code for ${attr(sku)}" aria-label="Barcode and QR code for ${attr(sku)}">`
         + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M6 5v14M9 5v14M13 5v14M15 5v14M18 5v14M21 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 5v14M13 5v14M18 5v14" stroke="currentColor" stroke-width="2.6"/></svg><span>Barcode</span></button>`
