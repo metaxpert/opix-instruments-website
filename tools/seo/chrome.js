@@ -30,6 +30,7 @@ function header(active) {
   <button class="mobmenu" id="mobmenu" aria-label="Menu" aria-expanded="false">&#9776;</button>
   <nav class="main" aria-label="Main">${links}</nav>
   <a class="scanbtn" href="/udi/scan" title="Scan a product label (QR, DataMatrix or barcode)" aria-label="Scan product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>Scan product</span></a>
+  <a class="scanbtn ifubtn" href="/udi/ifu" title="Instructions for use: safe use, cleaning and sterilisation, in 13 languages" aria-label="Instructions for use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Instructions for use</span></a>
   <button class="cartbtn" id="cartOpen" type="button">Inquiry <span class="count" id="cartCount">0</span></button>
 </div></header>`;
 }
@@ -100,7 +101,10 @@ function footer() {
     <a href="/downloads.html">Download PDF catalogs</a>
     <a href="/distributors.html">Become a distributor</a>
     <a href="/about.html#oem">OEM &amp; private label</a>
-    <a href="/specialties.html">Shop by specialty</a>
+    <a href="/specialties.html">Shop by specialty</a></div>
+  <div><h3>Use &amp; care</h3>
+    <a href="/udi/ifu">Instructions for use (IFU)</a>
+    <a href="/#care">Caring for your instruments</a>
     <a href="/udi/scan">Scan / verify a product</a>
     <a href="/udi/products">UDI product register</a></div>
   <div><h3>Contact</h3>

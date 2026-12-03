@@ -845,3 +845,28 @@ footer{background:#0B2A45;border-top:1px solid rgba(255,255,255,.08);margin-top:
 .tdsbtn svg{width:18px;height:18px;flex:0 0 auto}
 .tdsbtn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 @media(max-width:640px){.tdsbtn{height:36px;position:relative}.tdsbtn::after{content:"";position:absolute;inset:-4px}}
+
+/* Instructions for use: header button and "Use with care" home section */
+.ifubtn{border-color:#E6D3AE;background:#FFFBF2}
+.ifubtn:hover{background:#FFF3DC;border-color:#C9A15A;color:var(--ink)}
+@media(max-width:1100px){.scanbtn.ifubtn{margin-left:0}}
+.care{background:linear-gradient(180deg,#FFFBF2,#FFFFFF)}
+.caregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:6px 0 26px}
+.carecard{background:#fff;border:1px solid #EADFC8;border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.carecard b{font-size:15px;color:var(--ink)}
+.carecard span{font-size:13.5px;line-height:1.5;color:var(--mist)}
+.carecta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.carecta .pri{display:inline-flex;align-items:center;padding:13px 22px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600}
+.carecta .pri:hover{background:var(--blue)}
+.careform{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.careform label{font-weight:600;color:var(--ink);font-size:14px}
+.careform input{height:44px;min-width:260px;padding:0 12px;border:1px solid #C7D3DE;border-radius:10px;font:inherit;font-size:14px;text-transform:uppercase}
+.careform input::placeholder{text-transform:none}
+.careform button{height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+.careform button:hover{background:var(--ink);color:#fff}
+.carelang{margin-top:16px;font-size:12.5px;color:var(--mist)}
+@media(max-width:560px){.careform input{min-width:0;flex:1 1 100%}.careform button{flex:1 1 100%}}
+/* Full "Instructions for use" label only where the header has room; "IFU" below. */
+@media(max-width:1599px){.ifubtn span{font-size:0}.ifubtn span::after{content:"IFU";font-size:13.5px;letter-spacing:.04em}}
+@media(max-width:1365px){.ifubtn{padding:8px 9px}.ifubtn span{display:none}}
+@media(max-width:1100px){.ifubtn span{display:inline}}
