@@ -281,7 +281,7 @@ function buildCatalogHub() {
       .map(([label]) => `<a href="/catalog-${m.code.toLowerCase()}-${L.slug(label)}.html">${L.esc(label)}</a>`)
       .join(' · ');
     return `  <section class="sect" style="padding:20px 0;border-bottom:1px solid var(--line)"><div class="wrap">
-    <h2 style="font-size:19px"><a href="/catalog-${m.code.toLowerCase()}.html">${m.code} — ${L.esc(seo.h1 || m.title)}</a></h2>
+    <h2 style="font-size:19px"><a href="/catalog-${m.code.toLowerCase()}.html"><span class="seccode sm">${m.code}</span> ${L.esc(seo.h1 || m.title)}</a></h2>
     <p class="sub" style="margin-bottom:8px">${sec.items.length.toLocaleString()} catalogue numbers · ${L.esc(m.desc)}</p>
     ${cats ? `<p style="font-size:13px;color:var(--mist)">${cats}</p>` : ''}
   </div></section>`;

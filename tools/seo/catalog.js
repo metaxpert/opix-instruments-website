@@ -106,7 +106,7 @@ function relatedTerms(terms) {
 }
 
 /* ---------- page shell ---------- */
-function shell({ head, crumb, h1, aside, intro, searchHint, resultTitle, count, grid,
+function shell({ head, crumb, h1, code, aside, intro, searchHint, resultTitle, count, grid,
                  terms, related, anchors }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -117,7 +117,7 @@ ${head}
 ${header('catalog')}
 <div class="pagehead railpad"><div class="ph">
   <nav class="crumb" aria-label="Breadcrumb">${crumb}</nav>
-  <h1>${h1}</h1>
+  <div class="h1row"><span class="seccode" title="Catalogue section ${code}">${code}</span><h1>${h1}</h1></div>
 </div></div>
 <main class="railpad" id="main"><div class="catmain">
   ${aside}
@@ -235,7 +235,7 @@ function buildSection(code) {
   });
 
   return shell({
-    head, crumb, h1: L.esc(seo.h1),
+    head, crumb, h1: L.esc(seo.h1), code,
     aside: catNav(code, items, sec.cats, null),
     intro,
     searchHint: `${items[0][1]}, ${items[0][0]}`,
@@ -321,7 +321,7 @@ function buildCategory(code, catKey, label) {
     file,
     html: shell({
       head, crumb,
-      h1: L.esc(heading),
+      h1: L.esc(heading), code,
       aside: catNav(code, sec.items, sec.cats, catKey),
       intro,
       searchHint: `${items[0][1]}, ${items[0][0]}`,
