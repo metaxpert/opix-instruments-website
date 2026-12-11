@@ -144,7 +144,7 @@ ${(SITE.phones || [{ label: '', number: SITE.phone }]).map(p =>
    product grid to zoom, so the other pages do not carry markup nothing uses. */
 function overlays(withZoom = true) {
   const zoom = withZoom
-    ? `<div class="zoom" id="zoom"><div class="zin"><img id="zimg" alt=""><div class="zt" id="zt"></div><div class="zs" id="zs"></div></div></div>\n`
+    ? `<div class="zoom" id="zoom"><div class="zin"><div class="zstage"><button class="znav zprev" id="zprev" type="button" aria-label="Previous photo">&#8249;</button><img id="zimg" alt=""><button class="znav znext" id="znext" type="button" aria-label="Next photo">&#8250;</button></div><div class="zthumbs" id="zthumbs"></div><div class="zt" id="zt"></div><div class="zs" id="zs"></div></div></div>\n`
     : '';
   return `${zoom}<div class="ovl" id="ovl"></div>
 <aside class="drawer" id="drawer" aria-label="Inquiry cart">

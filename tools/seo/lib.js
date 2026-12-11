@@ -303,7 +303,7 @@ function buildHead(spec) {
   for (const f of (spec.fonts || ['archivo-700', 'inter-400']))
     L.push(`<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`);
   if (spec.preloadImg) L.push(`<link rel="preload" as="image" href="${spec.preloadImg}" fetchpriority="high">`);
-  L.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${spec.cssVer || 32}">`);
+  L.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${spec.cssVer || 33}">`);
   if (spec.extra) L.push(spec.extra);
   for (const s of (spec.schema || [])) L.push(jsonld(s));
   return L.join('\n');
@@ -324,6 +324,17 @@ const pdfHref = (sku) => {
   const at = pdfIndex()[sku];
   return at ? `/catalog-viewer.html?q=${encodeURIComponent(sku)}&amp;c=${at[0].toLowerCase()}&amp;p=${at[1]}` : null;
 };
+
+/* Extra product photos (gallery), written by UDI Master on publish:
+   data/gallery.json = { SKU: [[w, h], …] } for /assets/img/products/more/SKU-2.jpg, -3 … */
+let GALLERY;
+function gallery() {
+  if (GALLERY === undefined) {
+    const f = path.join(ROOT, 'data', 'gallery.json');
+    GALLERY = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  }
+  return GALLERY;
+}
 
 function cardHTML(p, sectionTitle, i = Infinity) {
   const [sku, name, desc, size] = p;
@@ -346,8 +357,10 @@ function cardHTML(p, sectionTitle, i = Infinity) {
     const load = i < 4
       ? 'loading="eager" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : '')
       : 'loading="lazy" decoding="async"';
+    const g = (gallery()[sku] || []).length;
     thumb = `<div class="thumb"><img src="/assets/img/products/${sku}.jpg" alt="${attr(alt)}"`
-          + ` width="${w}" height="${h}" ${load} data-z="${sku}"></div>`;
+          + ` width="${w}" height="${h}" ${load} data-z="${sku}"${g ? ` data-g="${g}"` : ''}>`
+          + (g ? `<span class="gcount" aria-label="${g + 1} photos">+${g}</span>` : '') + `</div>`;
   } else {
     thumb = `<div class="thumb nophoto" aria-hidden="true"></div>`;
   }
@@ -391,7 +404,7 @@ function hasRegion(html, name) {
 
 module.exports = {
   orgRef, siteRef,
-  ROOT, esc, attr, slug, abs, clampDesc, dims, hasImage, listPages,
+  ROOT, esc, attr, slug, abs, clampDesc, dims, hasImage, gallery, listPages,
   jsonld, ORG_ID, SITE_ID, orgSchema, websiteSchema, breadcrumbSchema,
   collectionSchema, productListSchema, faqSchema,
   buildHead, cardHTML, replaceRegion, hasRegion, pdfIndex,

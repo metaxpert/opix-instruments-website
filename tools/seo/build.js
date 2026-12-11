@@ -76,7 +76,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '' }) {
     region('OVERLAY', C.overlays(false)));
 
   h = h.replace(/<script src="data\/products\.js"><\/script>\s*<script src="assets\/js\/site\.js"><\/script>/,
-                `<script src="/assets/js/site.js?v=7" defer></script>${extraScripts}`);
+                `<script src="/assets/js/site.js?v=8" defer></script>${extraScripts}`);
 
   if (!/<main[^>]*id="main"/.test(h)) h = h.replace(/<main /, '<main id="main" ');
   return h;
@@ -325,7 +325,7 @@ ${rows}
 ${C.overlays(false)}
 ${C.sectionIndex()}
 ${C.footer()}
-<script src="/assets/js/site.js?v=7" defer></script>
+<script src="/assets/js/site.js?v=8" defer></script>
 </body>
 </html>
 `);
@@ -650,7 +650,7 @@ function main() {
       .replace(/<div class="pagehead railpad">/g, '<div class="pagehead railpad" role="region" aria-label="Page heading">')
       .replace(/<section class="hero railpad">/g, '<section class="hero railpad" aria-label="Introduction">')
       .replace(/<div class="settable"><table>/g, '<div class="settable" tabindex="0" role="region" aria-label="Instrument list"><table>')
-      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=7"');
+      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=8"');
     // Several tables on one page need distinct names: use each one's heading.
     let lastH = '';
     const h2 = h1.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<div class="settable" tabindex="0" role="region" aria-label="[^"]*">/g, (m, head) => {

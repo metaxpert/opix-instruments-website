@@ -918,3 +918,16 @@ html.gsopen{overflow:hidden}
    the scanner is icon-only (its title still says what it does). */
 .scanbtn:not(.ifubtn) span{display:none}
 .scanbtn:not(.ifubtn){padding:8px 9px}
+
+/* product photo gallery */
+.thumb{position:relative}
+.gcount{position:absolute;right:6px;bottom:6px;background:rgba(14,61,99,.86);color:#fff;font:600 11px/1 'JetBrains Mono',monospace;padding:4px 6px;border-radius:5px;cursor:zoom-in}
+.zoom .zstage{position:relative;display:flex;align-items:center;justify-content:center}
+.znav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);color:var(--ink);font-size:26px;line-height:36px;cursor:pointer;box-shadow:0 2px 8px rgba(14,61,99,.15)}
+.znav:hover{border-color:var(--blue);color:var(--blue)}
+.zprev{left:-6px}.znext{right:-6px}
+.zthumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.zthumbs:empty{display:none}
+.zthumbs button{width:64px;height:44px;border:1.5px solid var(--line);border-radius:7px;background:#fff;padding:2px;cursor:pointer}
+.zthumbs button img{width:100%;height:100%;object-fit:contain;max-height:none}
+.zthumbs button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}

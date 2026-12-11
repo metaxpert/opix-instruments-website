@@ -208,6 +208,17 @@
     if (q) more.innerHTML = "Search all products for “" + esc(q) + "” →";
   }
 
+  /* photo viewer: main photo plus the product's extra photos */
+  var Z = { urls: [], i: 0, alt: "" };
+  function zshow() {
+    var im = $("zimg"), many = Z.urls.length > 1;
+    im.src = Z.urls[Z.i]; im.alt = Z.alt + (many ? " (photo " + (Z.i + 1) + " of " + Z.urls.length + ")" : "");
+    $("zprev").hidden = $("znext").hidden = !many;
+    var ts = $("zthumbs").querySelectorAll("button");
+    for (var k = 0; k < ts.length; k++) ts[k].classList.toggle("on", k === Z.i);
+  }
+  function zstep(d) { if (Z.urls.length < 2) return; Z.i = (Z.i + d + Z.urls.length) % Z.urls.length; zshow(); }
+
   function wireCatalog() {
     grid = $("grid"); if (!grid) return;
     cards = grid.querySelectorAll(".card");
@@ -237,20 +248,34 @@
       }
       var bc = e.target.closest(".bcbtn");
       if (bc) { openBarcode(bc.closest(".card")); return; }
-      var img = e.target.closest(".thumb img");
+      var img = e.target.closest(".thumb img") || (e.target.closest(".gcount") && e.target.closest(".thumb").querySelector("img"));
       if (img) {
         var card = img.closest(".card");
         var b = card.querySelector(".addbtn");
-        $("zimg").src = img.src;
-        $("zimg").alt = img.alt;
+        var n = +(img.dataset.g || 0), urls = [img.src];
+        for (var k = 2; k <= n + 1; k++) urls.push("/assets/img/products/more/" + encodeURIComponent(card.id) + "-" + k + ".jpg");
+        Z.urls = urls; Z.alt = img.alt; Z.i = 0;
+        $("zthumbs").innerHTML = urls.length > 1 ? urls.map(function (u, j) { return '<button type="button" data-zi="' + j + '" aria-label="Photo ' + (j + 1) + '"><img src="' + u + '" alt="" loading="lazy"></button>'; }).join("") : "";
+        zshow();
         $("zt").textContent = b ? b.dataset.name : "";
-        $("zs").textContent = card.id + (b && b.dataset.size ? " · " + b.dataset.size : "");
+        $("zs").textContent = card.id + (b && b.dataset.size ? " · " + b.dataset.size : "") + (urls.length > 1 ? " · " + urls.length + " photos" : "");
         $("zoom").classList.add("open");
       }
     });
 
     var z = $("zoom");
-    if (z) z.onclick = function () { z.classList.remove("open"); };
+    if (z) z.onclick = function (e) {
+      if (e.target.closest("#zprev")) return zstep(-1);
+      if (e.target.closest("#znext")) return zstep(1);
+      var t = e.target.closest("[data-zi]");
+      if (t) { Z.i = +t.dataset.zi; return zshow(); }
+      if (e.target.closest(".zstage img") && Z.urls.length > 1) return zstep(1);
+      z.classList.remove("open");
+    };
+    document.addEventListener("keydown", function (e) {
+      if (!z || !z.classList.contains("open")) return;
+      if (e.key === "ArrowRight") zstep(1); else if (e.key === "ArrowLeft") zstep(-1); else if (e.key === "Escape") z.classList.remove("open");
+    });
   }
 
   /* ---------- barcode & QR code per product ----------
