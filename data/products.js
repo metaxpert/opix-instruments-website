@@ -1543,6 +1543,7 @@ const SECTIONS = {
 ["FR-049-3","TC DeBakey Atrauma Forceps","","24.5 cm (9 ¾\"), 2.0 mm","tissue"],
 ["FR-400-1","Cushing Dressing Forceps","Bayonet, Serrated","18 cm (7\")","dissecting"],
 ["FR-401-1","Cushing Tissue Forceps","Bayonet, 1 × 2 Teeth","18 cm (7\")","tissue"],
+["FR-401-2","Anatomic Forceps","Standard Straight","14 cm","tissue"]
     ]
   },
   "AF": {
@@ -9724,7 +9725,8 @@ const SECTIONS = {
       rod_benders:"Rod Benders",
       carbide_inserted_wire_pin_cutting_pliers:"Carbide Inserted Wire – Pin Cutting Pliers",
       carbide_inserted_surgical_scissors:"Carbide Inserted Surgical Scissors",
-      instruments_for_truamatology:"Instruments For Traumatology"
+      instruments_for_truamatology:"Instruments For Traumatology",
+      orthopedic_instruments:"Orthopedic Instruments"
     },
     items: [
 ["11-01-0300","Lorenz Bandage Scissors","Heavy Pattern","23 cm / 9\"","orthopedic_dressing_plaster_instruments"],
@@ -10316,7 +10318,7 @@ const SECTIONS = {
 ["11-01-0843","Distracting Forceps","Long Ratchet / Spiral Spring; For Screws and Rods","23 cm / 9\"","compressors"],
 ["11-01-0844","Compressing Forceps","Adjustable Locking; For Screws and Rods","28 cm / 11\"","compressors"],
 ["11-01-0845","Distracting Forceps","Leaf Spring | For Screws and Rods","25.5 cm / 10\"","compressors"],
-["11-01-0846","Distractor","Leaf Spring | For Screws and Rods","25.5 cm / 10\"","compressors"],
+["11-01-0846","Bone Distractor","Leaf Spring | For Screws and Rods","25.5 cm / 10\"","compressors"],
 ["11-01-0847","Compression Forceps","Leaf Spring / Long Ratchet; For Screws and Rods","28 cm / 11\"","compressors"],
 ["11-01-0848","Jet Wire Twisting Device","10mm Tip","28 cm / 11\"","compressors"],
 ["11-01-0849","French Style Rod Bender","Roller Type; For Small / Medium / Large Bends","28 cm / 11\"","rod_benders"],
@@ -10434,7 +10436,7 @@ const SECTIONS = {
 ["11-01-0951","Protection Sleeve 11.0/8.0","for percutaneous insertion of 7.0mm cannulated screws","N/A","instruments_for_truamatology"],
 ["11-01-0952","Holding Sleeve","Length 80mm, for 2.7 to 4.0mm screws","N/A","instruments_for_truamatology"],
 ["11-01-0953","Holding Sleeve for length 80mm for 2.7mm screws and 3.5mm cannulated screws","","N/A","instruments_for_truamatology"],
-["11-01-0954","Holding Sleeve, large, length 120mm","","N/A","instruments_for_truamatology"],
+["11-01-0954","Screw Holding Forcep","","N/A","instruments_for_truamatology"],
 ["11-01-0955","Screw Forceps, self-holding","Length 8Smm, to take screws out of the screw racks","N/A","instruments_for_truamatology"],
 ["11-01-0956","Drill Sleeve, pointed","","N/A","instruments_for_truamatology"],
 ["11-01-0957","Bending Iron LC-DCP/DCP","Length 250mm, for small and broad LC-DCP, DCP Slit widths 5 and 7mm, required in pairs","N/A","instruments_for_truamatology"],
@@ -10490,7 +10492,17 @@ const SECTIONS = {
 ["11-01-1007","Chisel, flat, 20 mm wide","Length 140 mm","N/A","instruments_for_truamatology"],
 ["11-01-1008","Chisel, flat, curved, 8 mm wide","Length 140 mm","N/A","instruments_for_truamatology"],
 ["11-01-1009","Bone File","Double Ended","23 cm (9\")","bone_rasps"],
-["11-01-1010","Cushing Bone Awl","","20 cm (7 ¾\")","bone_tampers_impactors"]
+["11-01-1010","Cushing Bone Awl","","20 cm (7 ¾\")","bone_tampers_impactors"],
+["11-01-1011","Cerclage Wire","","","orthopedic_instruments"],
+["11-01-1012","Wire Tensioner","","","orthopedic_instruments"],
+["11-01-1013","Fermoral Extractor","","","orthopedic_instruments"],
+["11-01-1014","Plate Remover","","","orthopedic_instruments"],
+["11-01-1015","Guide Wire","","","orthopedic_instruments"],
+["OPIX-BSR-SET-01","Broken Screw Removal Set (53 Pcs)","","","orthopedic_instruments"],
+["OPIX-USR-SET-01","Universal Screw Removal Set","","","orthopedic_instruments"],
+["OPIX-INR-SET-01","Intramedullary Nail Remover Set","","","orthopedic_instruments"],
+["OPIX-OIR-SET-01","Orthopedic Implant Removal Set","","","orthopedic_instruments"],
+["OPIX-OPR-SET-01","Orthopedic Plate Removal Set","","","orthopedic_instruments"]
     ]
   }
 };
