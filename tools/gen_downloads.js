@@ -44,7 +44,7 @@ const html = `<!DOCTYPE html>
 <body>
 <div class="rail" aria-hidden="true"><div class="ticks"></div><div class="mm">MILLIMETERS</div></div>
 <header class="railpad"><div class="hwrap">
-  <a class="brand" href="index.html"><img class="bmark" src="assets/img/brand/opix-mark.png" alt="Opix Instruments" width="34" height="30"><b>OPIX</b><span>INSTRUMENTS</span></a>
+  <a class="brand" href="index.html"><img class="blogo" src="assets/img/brand/opix-lockup.png" alt="Opix Instruments" width="149" height="46"></a>
   <button class="mobmenu" id="mobmenu" aria-label="Menu">☰</button>
   <nav class="main"><a href="index.html" class="">Home</a><a href="catalog-sl.html" class="">Catalog</a><a href="specialties.html" class="">Specialties</a><a href="downloads.html" class="on">Downloads</a><a href="about.html" class="">About &amp; Quality</a><a href="contact.html" class="">Contact / RFQ</a></nav>
   <button class="cartbtn" id="cartOpen">Inquiry <span class="count" id="cartCount">0</span></button>
