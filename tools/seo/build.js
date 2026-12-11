@@ -76,7 +76,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '' }) {
     region('OVERLAY', C.overlays(false)));
 
   h = h.replace(/<script src="data\/products\.js"><\/script>\s*<script src="assets\/js\/site\.js"><\/script>/,
-                `<script src="/assets/js/site.js?v=6" defer></script>${extraScripts}`);
+                `<script src="/assets/js/site.js?v=7" defer></script>${extraScripts}`);
 
   if (!/<main[^>]*id="main"/.test(h)) h = h.replace(/<main /, '<main id="main" ');
   return h;
@@ -325,7 +325,7 @@ ${rows}
 ${C.overlays(false)}
 ${C.sectionIndex()}
 ${C.footer()}
-<script src="/assets/js/site.js?v=6" defer></script>
+<script src="/assets/js/site.js?v=7" defer></script>
 </body>
 </html>
 `);
@@ -498,6 +498,11 @@ function main() {
     for (const d of DOWNLOADS) {
       const re = new RegExp(`(href="/?${d.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<span class="dlmeta">)[^<]*`);
       h = h.replace(re, `$1${d.pages} pages · ${d.mb} MB · PDF, searchable`);
+      const sc = (d.file.match(/opix-([a-z]{2})-/) || [])[1];
+      if (sc && SECTIONS[sc.toUpperCase()]) {
+        const re2 = new RegExp(`(href="/?${d.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<span class="dltext"><b>)(?:<span class="seccode sm">[A-Z]{2}</span> )?`);
+        h = h.replace(re2, `$1<span class="seccode sm">${sc.toUpperCase()}</span> `);
+      }
     }
     return h;
   });
@@ -645,7 +650,7 @@ function main() {
       .replace(/<div class="pagehead railpad">/g, '<div class="pagehead railpad" role="region" aria-label="Page heading">')
       .replace(/<section class="hero railpad">/g, '<section class="hero railpad" aria-label="Introduction">')
       .replace(/<div class="settable"><table>/g, '<div class="settable" tabindex="0" role="region" aria-label="Instrument list"><table>')
-      .replace(/\/assets\/js\/site\.js\?v=[345]"/g, '/assets/js/site.js?v=6"');
+      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=7"');
     // Several tables on one page need distinct names: use each one's heading.
     let lastH = '';
     const h2 = h1.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<div class="settable" tabindex="0" role="region" aria-label="[^"]*">/g, (m, head) => {
@@ -654,6 +659,10 @@ function main() {
     });
     if (h2 !== h0) fs.writeFileSync(p, h2);
   }
+
+  // Site-wide search index (see chrome.js searchIndex).
+  fs.mkdirSync(path.join(ROOT, 'assets', 'search'), { recursive: true });
+  write('assets/search/index.json', C.searchIndex().json);
 
   console.log(`SEO build complete
   ${sections} section pages   (${TOTAL.toLocaleString()} products pre-rendered into HTML)

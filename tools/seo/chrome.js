@@ -1,14 +1,37 @@
 /* Shared page chrome: header, footer, section index. Generated into every
    page so internal linking is identical sitewide and stays in one place. */
 const path = require('path');
-const { SITE, SECTION_SEO } = require('./config.js');
-const { esc, attr } = require('./lib.js');
+const { SITE, SECTION_SEO, CATEGORY_MIN_ITEMS } = require('./config.js');
+const { esc, attr, slug, hasImage } = require('./lib.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const manifest = require(path.join(ROOT, 'tools', 'manifest.json'));
 const { SECTIONS } = require(path.join(ROOT, 'data', 'products.js'));
 
 const built = manifest.filter(m => SECTIONS[m.code] && SECTIONS[m.code].items.length);
+
+/* Site-wide product search: one compact index of every product, fetched only
+   when someone opens the search. Item: [ref, name, pattern, size, section,
+   category key, has photo (1/0)]. cats: [label, page] — page is the category
+   page when one is built, otherwise the section page. */
+let _search = null;
+function searchIndex() {
+  if (_search) return _search;
+  const secs = {}, items = [];
+  for (const m of built) {
+    const sec = SECTIONS[m.code], low = m.code.toLowerCase();
+    const n = {};
+    for (const p of sec.items) n[p[4]] = (n[p[4]] || 0) + 1;
+    const cats = {};
+    for (const [k, label] of Object.entries(sec.cats || {}))
+      cats[k] = [label, (n[k] || 0) >= CATEGORY_MIN_ITEMS ? `/catalog-${low}-${slug(label)}.html` : `/catalog-${low}.html`];
+    secs[m.code] = { t: sec.title, u: `/catalog-${low}.html`, c: cats };
+    for (const p of sec.items) items.push([p[0], p[1], p[2] || '', p[3] || '', m.code, p[4] || '', hasImage(p[0]) ? 1 : 0]);
+  }
+  const json = JSON.stringify({ secs, items });
+  const ver = require('crypto').createHash('sha1').update(json).digest('hex').slice(0, 10);
+  return (_search = { json, ver, count: items.length });
+}
 
 const NAV = [
   ['',                'Home',            'home'],
@@ -29,9 +52,10 @@ function header(active) {
   <a class="brand" href="/" title="${attr(SITE.name)} — home"><img class="blogo" src="/assets/img/brand/opix-lockup.png" alt="Opix Instruments" width="149" height="46"></a>
   <button class="mobmenu" id="mobmenu" aria-label="Menu" aria-expanded="false">&#9776;</button>
   <nav class="main" aria-label="Main">${links}</nav>
+  <button class="scanbtn srchbtn" id="srchOpen" type="button" data-index="/assets/search/index.json?v=${searchIndex().ver}" title="Search all ${searchIndex().count.toLocaleString('en-US')} instruments (press /)" aria-label="Search all products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
   <a class="scanbtn" href="/udi/scan" title="Scan a product label (QR, DataMatrix or barcode)" aria-label="Scan product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>Scan product</span></a>
   <a class="scanbtn ifubtn" href="/udi/ifu" title="Instructions for use: safe use, cleaning and sterilisation, in 13 languages" aria-label="Instructions for use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Instructions for use</span></a>
-  <button class="cartbtn" id="cartOpen" type="button">Inquiry <span class="count" id="cartCount">0</span></button>
+  <button class="cartbtn" id="cartOpen" type="button" aria-label="Inquiry"><span class="ctx">Inquiry</span> <span class="count" id="cartCount">0</span></button>
 </div></header>`;
 }
 
@@ -151,4 +175,4 @@ function overlays(withZoom = true) {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
-module.exports = { header, footer, marks, sectionIndex, overlays, built, manifest, SECTIONS, NAV };
+module.exports = { searchIndex, header, footer, marks, sectionIndex, overlays, built, manifest, SECTIONS, NAV };

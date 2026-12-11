@@ -179,9 +179,11 @@
 
   function filter(q) {
     q = q.trim().toLowerCase();
+    var words = q.split(/\s+/).filter(Boolean);
     var shown = 0;
     for (var i = 0; i < cards.length; i++) {
-      var hit = !q || cards[i].dataset.s.indexOf(q) !== -1;
+      var hay = cards[i].dataset.s, hit = true;
+      for (var w = 0; w < words.length && hit; w++) hit = hay.indexOf(words[w]) !== -1;
       cards[i].hidden = !hit;
       if (hit) shown++;
     }
@@ -195,6 +197,15 @@
       grid.appendChild(empty);
     }
     if (empty) empty.hidden = shown > 0;
+    var more = document.getElementById("allHits");
+    if (!more) {
+      more = document.createElement("button");
+      more.id = "allHits"; more.type = "button"; more.className = "allhits";
+      more.onclick = function () { var qi = $("q"); openSearch(qi ? qi.value : ""); };
+      grid.parentNode.insertBefore(more, grid.nextSibling);
+    }
+    more.hidden = !q;
+    if (q) more.innerHTML = "Search all products for “" + esc(q) + "” →";
   }
 
   function wireCatalog() {
@@ -209,6 +220,9 @@
       q.addEventListener("input", function () {
         clearTimeout(t);
         t = setTimeout(function () { filter(q.value); }, 120);
+      });
+      q.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !grid.querySelector(".card:not([hidden])")) { e.preventDefault(); openSearch(q.value); }
       });
     }
 
@@ -339,8 +353,127 @@
     document.body.appendChild(wrap);
   }
 
+
+  /* ---------- site-wide product search ----------
+     Every product (≈10,000) from /assets/search/index.json, loaded the first
+     time the search opens. Words match anywhere in REF, name, pattern, size,
+     section and category; an exact or leading REF match ranks first. */
+  var SX = { data: null, loading: null, q: "", sec: "", shown: 60, hits: [] };
+  function loadIndex() {
+    if (SX.data) return Promise.resolve(SX.data);
+    if (!SX.loading) {
+      var b = $("srchOpen"), url = (b && b.dataset.index) || "/assets/search/index.json";
+      SX.loading = window.fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        d.hay = d.items.map(function (p) {
+          var s = d.secs[p[4]] || { t: "", c: {} }, c = s.c[p[5]];
+          return (p[0] + " " + p[1] + " " + p[2] + " " + p[3] + " " + p[4] + " " + s.t + " " + (c ? c[0] : "")).toLowerCase();
+        });
+        SX.data = d; return d;
+      }).catch(function (e) { SX.loading = null; throw e; });
+    }
+    return SX.loading;
+  }
+  function searchUI() {
+    var o = $("gsrch");
+    if (o) return o;
+    o = document.createElement("div");
+    o.id = "gsrch"; o.className = "gsrch"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Search all products");
+    o.innerHTML = '<div class="gsbox"><div class="gshead">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+      + '<input id="gsq" type="search" autocomplete="off" placeholder="Search all instruments — name, catalogue number or size" aria-label="Search all instruments">'
+      + '<button type="button" class="gsx" id="gsx" aria-label="Close search">Esc</button></div>'
+      + '<div class="gsbar"><select id="gssec" aria-label="Section"><option value="">All sections</option></select><span id="gsn" class="gsn"></span></div>'
+      + '<div class="gsres" id="gsres"></div></div>';
+    document.body.appendChild(o);
+    o.addEventListener("click", function (e) {
+      if (e.target === o) return closeSearch();
+      var add = e.target.closest(".gsadd");
+      if (add) {
+        var sku = add.dataset.sku;
+        if (cart[sku]) { delete cart[sku]; toast("Removed from inquiry"); }
+        else { cart[sku] = { qty: 10, name: add.dataset.name || sku, size: add.dataset.size || "" }; toast("Added to inquiry"); }
+        saveCart(); renderDrawer(); syncButtons(); paint(); return;
+      }
+      if (e.target.closest("#gsmore")) { SX.shown += 60; paint(); }
+    });
+    $("gsx").onclick = closeSearch;
+    var t;
+    $("gsq").addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { SX.q = $("gsq").value; run(); }, 90); });
+    $("gssec").onchange = function () { SX.sec = this.value; run(); };
+    return o;
+  }
+  function run() {
+    var d = SX.data; if (!d) return;
+    var q = SX.q.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), hits = [];
+    if (words.length || SX.sec) {
+      for (var i = 0; i < d.items.length; i++) {
+        var p = d.items[i];
+        if (SX.sec && p[4] !== SX.sec) continue;
+        var h = d.hay[i], ok = true;
+        for (var w = 0; w < words.length && ok; w++) ok = h.indexOf(words[w]) !== -1;
+        if (!ok) continue;
+        var ref = p[0].toLowerCase(), nm = p[1].toLowerCase(), score = 3;
+        if (q && ref === q) score = 0; else if (q && ref.indexOf(q) === 0) score = 1; else if (words[0] && nm.indexOf(words[0]) === 0) score = 2;
+        hits.push([score, i]);
+      }
+      hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    }
+    SX.hits = hits; SX.shown = 60; paint();
+  }
+  function paint() {
+    var d = SX.data, box = $("gsres"), n = $("gsn");
+    if (!d) { box.innerHTML = '<div class="gsempty">Loading the catalogue…</div>'; return; }
+    if (!SX.q.trim() && !SX.sec) {
+      n.textContent = d.items.length.toLocaleString("en-US") + " instruments";
+      box.innerHTML = '<div class="gsempty">Type a name (e.g. <b>mayo scissors</b>), a catalogue number (e.g. <b>FR-401</b>) or a size (e.g. <b>14 cm</b>), or pick a section.</div>';
+      return;
+    }
+    n.textContent = SX.hits.length.toLocaleString("en-US") + " result" + (SX.hits.length !== 1 ? "s" : "");
+    if (!SX.hits.length) { box.innerHTML = '<div class="gsempty"><b>No matching instruments.</b> Try fewer words, another spelling or a catalogue number.</div>'; return; }
+    var html = SX.hits.slice(0, SX.shown).map(function (h) {
+      var p = d.items[h[1]], s = d.secs[p[4]], c = s.c[p[5]], url = (c ? c[1] : s.u) + "#" + encodeURIComponent(p[0]), inC = !!cart[p[0]];
+      return '<div class="gsrow">'
+        + '<a class="gsimg" href="' + url + '">' + (p[6] ? '<img src="/assets/img/products/' + esc(p[0]) + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '</a>'
+        + '<a class="gsmain" href="' + url + '"><span class="gsl1"><span class="seccode sm">' + esc(p[4]) + '</span><b>' + esc(p[1]) + '</b></span>'
+        + '<span class="gsl2">' + esc([p[2], p[3]].filter(function (x) { return x && x !== "N/A"; }).join(" · ")) + '</span>'
+        + '<span class="gsl3"><span class="gsref">' + esc(p[0]) + '</span> · ' + esc(s.t) + (c ? ' › ' + esc(c[0]) : '') + '</span></a>'
+        + '<button type="button" class="gsadd' + (inC ? ' in' : '') + '" data-sku="' + esc(p[0]) + '" data-name="' + esc(p[1] + (p[2] ? ", " + p[2] : "")) + '" data-size="' + esc(p[3]) + '">' + (inC ? '✓ In inquiry' : 'Add to inquiry') + '</button></div>';
+    }).join("");
+    if (SX.hits.length > SX.shown) html += '<button type="button" class="gsmore" id="gsmore">Show more (' + (SX.hits.length - SX.shown).toLocaleString("en-US") + ' more)</button>';
+    box.innerHTML = html;
+  }
+  function openSearch(q, sec) {
+    var o = searchUI();
+    o.classList.add("open"); document.documentElement.classList.add("gsopen");
+    var inp = $("gsq");
+    if (typeof q === "string") inp.value = q;
+    SX.q = inp.value; if (typeof sec === "string") SX.sec = sec;
+    paint();
+    setTimeout(function () { inp.focus(); inp.select(); }, 30);
+    loadIndex().then(function (d) {
+      var sel = $("gssec");
+      if (sel.options.length < 2) Object.keys(d.secs).forEach(function (k) { var op = document.createElement("option"); op.value = k; op.textContent = k + " · " + d.secs[k].t; sel.appendChild(op); });
+      sel.value = SX.sec; run();
+    }).catch(function () { $("gsres").innerHTML = '<div class="gsempty">Search could not load. Please check your connection and try again.</div>'; });
+  }
+  function closeSearch() {
+    var o = $("gsrch"); if (!o) return;
+    o.classList.remove("open"); document.documentElement.classList.remove("gsopen");
+  }
+  function wireSearch() {
+    var b = $("srchOpen");
+    if (b) b.onclick = function () { openSearch(); };
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target.tagName || "").toLowerCase();
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && tag !== "input" && tag !== "textarea" && tag !== "select") { e.preventDefault(); openSearch(); }
+      else if (e.key === "Escape" && $("gsrch") && $("gsrch").classList.contains("open")) closeSearch();
+    });
+    var m = /[?&]search=([^&]*)/.exec(location.search);
+    if (m) openSearch(decodeURIComponent(m[1].replace(/\+/g, " ")));
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    renderCount(); wireDrawer(); wireCatalog(); wireWhatsApp();
+    renderCount(); wireDrawer(); wireCatalog(); wireWhatsApp(); wireSearch();
     var mm = $("mobmenu");
     if (mm) mm.onclick = function () {
       var nav = document.querySelector("nav.main");
