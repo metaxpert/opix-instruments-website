@@ -55,9 +55,9 @@ for (const [d, fl] of descs) if (fl.length > 1) problems.push(`duplicate descrip
 const linked = new Set();
 for (const f of pages) {
   const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  for (const m of h.matchAll(/href="\/?((?:sets\/)?[a-z0-9][a-z0-9-]*\.html)(?:#[^"]*)?"/g)) linked.add(m[1]);
-  // A directory link is a link to its index page.
-  for (const m of h.matchAll(/href="\/(sets)\/"/g)) linked.add(m[1] + '/index.html');
+  for (const m of h.matchAll(/href="\/?((?:sets\/|[a-z]{2}\/)?[a-z0-9][a-z0-9-]*\.html)(?:#[^"]*)?"/g)) linked.add(m[1]);
+  // A directory link is a link to its index page (/sets/, and /ru/, /ar/ … language homes).
+  for (const m of h.matchAll(/href="\/(sets|[a-z]{2})\/"/g)) linked.add(m[1] + '/index.html');
 }
 const orphans = pages.filter(p => !linked.has(p) && p !== 'index.html' && p !== '404.html');
 if (orphans.length) problems.push(`${orphans.length} orphan pages: ${orphans.slice(0, 6).join(', ')}`);
@@ -84,7 +84,8 @@ if (missing.length) problems.push(`${missing.length} pages absent from sitemap: 
    by merging the categories, then rebuild. */
 const warnings = [];
 {
-  const norm = t => t.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s(?=[a-z]|$)/g, '');
+  // Letters of any script, so Arabic or Cyrillic titles are not all reduced to "opix".
+  const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').replace(/s(?=[a-z]|$)/g, '');
   const groups = new Map();
   for (const [t, fl] of titles) {
     const k = norm(t);

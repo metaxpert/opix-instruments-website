@@ -7,6 +7,32 @@
 (function () {
   "use strict";
 
+  /* Interface text. Translated pages (/ru/, /ar/ …) set window.OPIX_T before
+     this script; English is the fallback. LP is the language URL prefix. */
+  var TX = window.OPIX_T || {};
+  var EN = { add: "Add to Inquiry", in_inquiry: "✓ In Inquiry", added: "Added to inquiry", removed: "Removed from inquiry",
+    items: "{n} ITEMS", item: "1 ITEM", results_for: "Results for “{q}”", no_match: "No matching instruments",
+    no_match_hint: "Try a different spelling, or search by catalog number.", search_all_for: "Search all products for “{q}” →",
+    gs_placeholder: "Search all instruments — name, catalogue number or size", gs_all_sections: "All sections",
+    gs_count: "{n} instruments", gs_results: "{n} results", gs_result: "1 result",
+    gs_hint: "Type a name (e.g. <b>mayo scissors</b>), a catalogue number (e.g. <b>FR-401</b>) or a size (e.g. <b>14 cm</b>), or pick a section.",
+    gs_none: "<b>No matching instruments.</b> Try fewer words, another spelling or a catalogue number.",
+    gs_more: "Show more ({n} more)", gs_loading: "Loading the catalogue…", gs_error: "Search could not load. Please check your connection and try again.",
+    gs_add: "Add to inquiry", gs_in: "✓ In inquiry", close: "Close", photos_n: "{n} photos",
+    empty_cart: "Add instruments from the catalogue first.", need_name: "Please enter your name.",
+    need_email: "Please enter a valid email address.", sending: "Sending…",
+    sent: "Thank you — your RFQ has reached our sales team. Reference {ref}. We reply with a quotation within 24 hours.",
+    send_failed: "Sending failed. You can also send it by Email or WhatsApp below.",
+    no_connect: "Could not connect. Please send it by Email or WhatsApp below.", search: "Search" };
+  function T(k, v) {
+    var t = TX[k] || EN[k] || k;
+    return t.replace(/\{(\w+)\}/g, function (m, x) { return v && v[x] != null ? v[x] : m; });
+  }
+  var LANG = document.documentElement.lang || "en";
+  var LP = (location.pathname.match(/^\/(ru|ar|es|pt|de|fr|tr)\//) || [])[1];
+  LP = LP ? "/" + LP : "";
+  var NF = function (n) { try { return n.toLocaleString(LANG === "en" ? "en-US" : LANG); } catch (e) { return String(n); } };
+
   var OPIX = {
     email: "info@opixinst.com",
     wa: "923316189184",            // WhatsApp Business number, country code, no +
@@ -135,19 +161,19 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var keys = Object.keys(cart);
-      if (!keys.length) return say("Add instruments from the catalogue first.", false);
+      if (!keys.length) return say(T("empty_cart"), false);
       var f = form.elements, bad = null;
       [f.name, f.email].forEach(function (el) { el.removeAttribute("aria-invalid"); });
       if (f.name.value.trim().length < 2) bad = f.name;
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) bad = f.email;
-      if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); return say(bad === f.name ? "Please enter your name." : "Please enter a valid email address.", false); }
+      if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); return say(bad === f.name ? T("need_name") : T("need_email"), false); }
       var body = {
         kind: "rfq", name: f.name.value, company: f.company.value, email: f.email.value, country: f.country.value,
         phone: f.phone.value, message: f.message.value, website: f.website.value, page: location.pathname,
         items: keys.map(function (s) { return { sku: s, name: cart[s].name || "", size: cart[s].size || "", qty: cart[s].qty }; })
       };
       if (!window.fetch) return say("Your browser cannot send this form. Please use Email or WhatsApp below.", false);
-      btn.disabled = true; say("Sending…", true);
+      btn.disabled = true; say(T("sending"), true);
       window.fetch("/api/inquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { return { status: r.status, j: j }; }); })
         .then(function (res) {
@@ -155,12 +181,12 @@
           if (res.j && res.j.ok) {
             try { store.setItem("opixContact", JSON.stringify({ name: body.name, company: body.company, email: body.email, country: body.country, phone: body.phone })); } catch (e) {}
             cart = {}; saveCart(); renderDrawer(); f.message.value = "";
-            say("Thank you — your RFQ has reached our sales team. Reference " + res.j.reference + ". We reply with a quotation within 24 hours.", true);
+            say(T("sent", { ref: res.j.reference }), true);
           } else {
-            say(((res.j && res.j.error) || "Sending failed.") + " You can also send it by Email or WhatsApp below.", false);
+            say((res.j && res.j.error ? res.j.error + " " : "") + T("send_failed"), false);
           }
         })
-        .catch(function () { btn.disabled = false; say("Could not connect. Please send it by Email or WhatsApp below.", false); });
+        .catch(function () { btn.disabled = false; say(T("no_connect"), false); });
     });
   }
 
@@ -173,7 +199,7 @@
       var b = cards[i].querySelector(".addbtn"); if (!b) continue;
       var inCart = !!cart[b.dataset.sku];
       b.classList.toggle("in", inCart);
-      b.textContent = inCart ? "✓ In Inquiry" : "Add to Inquiry";
+      b.textContent = inCart ? T("in_inquiry") : T("add");
     }
   }
 
@@ -187,13 +213,13 @@
       cards[i].hidden = !hit;
       if (hit) shown++;
     }
-    if (metaEl) metaEl.textContent = shown + " ITEM" + (shown !== 1 ? "S" : "");
-    if (titleEl) titleEl.textContent = q ? 'Results for “' + q + '”' : baseTitle;
+    if (metaEl) metaEl.textContent = shown === 1 ? T("item") : T("items", { n: shown });
+    if (titleEl) titleEl.textContent = q ? T("results_for", { q: q }) : baseTitle;
     var empty = document.getElementById("noHits");
     if (!shown && !empty) {
       empty = document.createElement("div");
       empty.id = "noHits"; empty.className = "empty";
-      empty.innerHTML = "<b>No matching instruments</b>Try a different spelling, or search by catalog number.";
+      empty.innerHTML = "<b>" + esc(T("no_match")) + "</b>" + esc(T("no_match_hint"));
       grid.appendChild(empty);
     }
     if (empty) empty.hidden = shown > 0;
@@ -205,7 +231,7 @@
       grid.parentNode.insertBefore(more, grid.nextSibling);
     }
     more.hidden = !q;
-    if (q) more.innerHTML = "Search all products for “" + esc(q) + "” →";
+    if (q) more.textContent = T("search_all_for", { q: q });
   }
 
   /* photo viewer: main photo plus the product's extra photos */
@@ -241,8 +267,8 @@
       var btn = e.target.closest(".addbtn");
       if (btn) {
         var sku = btn.dataset.sku;
-        if (cart[sku]) { delete cart[sku]; toast("Removed from inquiry"); }
-        else { cart[sku] = { qty: 10, name: btn.dataset.name || sku, size: btn.dataset.size || "" }; toast("Added to inquiry"); }
+        if (cart[sku]) { delete cart[sku]; toast(T("removed")); }
+        else { cart[sku] = { qty: 10, name: btn.dataset.name || sku, size: btn.dataset.size || "" }; toast(T("added")); }
         saveCart(); renderDrawer();
         return;
       }
@@ -402,12 +428,12 @@
     var o = $("gsrch");
     if (o) return o;
     o = document.createElement("div");
-    o.id = "gsrch"; o.className = "gsrch"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Search all products");
+    o.id = "gsrch"; o.className = "gsrch"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", T("gs_placeholder"));
     o.innerHTML = '<div class="gsbox"><div class="gshead">'
       + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-      + '<input id="gsq" type="search" autocomplete="off" placeholder="Search all instruments — name, catalogue number or size" aria-label="Search all instruments">'
-      + '<button type="button" class="gsx" id="gsx" aria-label="Close search">Esc</button></div>'
-      + '<div class="gsbar"><select id="gssec" aria-label="Section"><option value="">All sections</option></select><span id="gsn" class="gsn"></span></div>'
+      + '<input id="gsq" type="search" autocomplete="off" placeholder="' + esc(T("gs_placeholder")) + '" aria-label="' + esc(T("gs_placeholder")) + '">'
+      + '<button type="button" class="gsx" id="gsx" aria-label="' + esc(T("close")) + '">Esc</button></div>'
+      + '<div class="gsbar"><select id="gssec" aria-label="Section"><option value="">' + esc(T("gs_all_sections")) + '</option></select><span id="gsn" class="gsn"></span></div>'
       + '<div class="gsres" id="gsres"></div></div>';
     document.body.appendChild(o);
     o.addEventListener("click", function (e) {
@@ -415,8 +441,8 @@
       var add = e.target.closest(".gsadd");
       if (add) {
         var sku = add.dataset.sku;
-        if (cart[sku]) { delete cart[sku]; toast("Removed from inquiry"); }
-        else { cart[sku] = { qty: 10, name: add.dataset.name || sku, size: add.dataset.size || "" }; toast("Added to inquiry"); }
+        if (cart[sku]) { delete cart[sku]; toast(T("removed")); }
+        else { cart[sku] = { qty: 10, name: add.dataset.name || sku, size: add.dataset.size || "" }; toast(T("added")); }
         saveCart(); renderDrawer(); syncButtons(); paint(); return;
       }
       if (e.target.closest("#gsmore")) { SX.shown += 60; paint(); }
@@ -447,24 +473,24 @@
   }
   function paint() {
     var d = SX.data, box = $("gsres"), n = $("gsn");
-    if (!d) { box.innerHTML = '<div class="gsempty">Loading the catalogue…</div>'; return; }
+    if (!d) { box.innerHTML = '<div class="gsempty">' + esc(T("gs_loading")) + '</div>'; return; }
     if (!SX.q.trim() && !SX.sec) {
-      n.textContent = d.items.length.toLocaleString("en-US") + " instruments";
-      box.innerHTML = '<div class="gsempty">Type a name (e.g. <b>mayo scissors</b>), a catalogue number (e.g. <b>FR-401</b>) or a size (e.g. <b>14 cm</b>), or pick a section.</div>';
+      n.textContent = T("gs_count", { n: NF(d.items.length) });
+      box.innerHTML = '<div class="gsempty">' + T("gs_hint") + '</div>';
       return;
     }
-    n.textContent = SX.hits.length.toLocaleString("en-US") + " result" + (SX.hits.length !== 1 ? "s" : "");
-    if (!SX.hits.length) { box.innerHTML = '<div class="gsempty"><b>No matching instruments.</b> Try fewer words, another spelling or a catalogue number.</div>'; return; }
+    n.textContent = SX.hits.length === 1 ? T("gs_result") : T("gs_results", { n: NF(SX.hits.length) });
+    if (!SX.hits.length) { box.innerHTML = '<div class="gsempty">' + T("gs_none") + '</div>'; return; }
     var html = SX.hits.slice(0, SX.shown).map(function (h) {
-      var p = d.items[h[1]], s = d.secs[p[4]], c = s.c[p[5]], url = (c ? c[1] : s.u) + "#" + encodeURIComponent(p[0]), inC = !!cart[p[0]];
+      var p = d.items[h[1]], s = d.secs[p[4]], c = s.c[p[5]], url = LP + (c ? c[1] : s.u) + "#" + encodeURIComponent(p[0]), inC = !!cart[p[0]];
       return '<div class="gsrow">'
         + '<a class="gsimg" href="' + url + '">' + (p[6] ? '<img src="/assets/img/products/' + esc(p[0]) + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '</a>'
         + '<a class="gsmain" href="' + url + '"><span class="gsl1"><span class="seccode sm">' + esc(p[4]) + '</span><b>' + esc(p[1]) + '</b></span>'
         + '<span class="gsl2">' + esc([p[2], p[3]].filter(function (x) { return x && x !== "N/A"; }).join(" · ")) + '</span>'
         + '<span class="gsl3"><span class="gsref">' + esc(p[0]) + '</span> · ' + esc(s.t) + (c ? ' › ' + esc(c[0]) : '') + '</span></a>'
-        + '<button type="button" class="gsadd' + (inC ? ' in' : '') + '" data-sku="' + esc(p[0]) + '" data-name="' + esc(p[1] + (p[2] ? ", " + p[2] : "")) + '" data-size="' + esc(p[3]) + '">' + (inC ? '✓ In inquiry' : 'Add to inquiry') + '</button></div>';
+        + '<button type="button" class="gsadd' + (inC ? ' in' : '') + '" data-sku="' + esc(p[0]) + '" data-name="' + esc(p[1] + (p[2] ? ", " + p[2] : "")) + '" data-size="' + esc(p[3]) + '">' + (inC ? esc(T("gs_in")) : esc(T("gs_add"))) + '</button></div>';
     }).join("");
-    if (SX.hits.length > SX.shown) html += '<button type="button" class="gsmore" id="gsmore">Show more (' + (SX.hits.length - SX.shown).toLocaleString("en-US") + ' more)</button>';
+    if (SX.hits.length > SX.shown) html += '<button type="button" class="gsmore" id="gsmore">' + esc(T("gs_more", { n: NF(SX.hits.length - SX.shown) })) + '</button>';
     box.innerHTML = html;
   }
   function openSearch(q, sec) {
@@ -479,7 +505,7 @@
       var sel = $("gssec");
       if (sel.options.length < 2) Object.keys(d.secs).forEach(function (k) { var op = document.createElement("option"); op.value = k; op.textContent = k + " · " + d.secs[k].t; sel.appendChild(op); });
       sel.value = SX.sec; run();
-    }).catch(function () { $("gsres").innerHTML = '<div class="gsempty">Search could not load. Please check your connection and try again.</div>'; });
+    }).catch(function () { $("gsres").innerHTML = '<div class="gsempty">' + esc(T("gs_error")) + '</div>'; });
   }
   function closeSearch() {
     var o = $("gsrch"); if (!o) return;

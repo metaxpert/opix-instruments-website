@@ -26,5 +26,6 @@
  {"num":25, "code":"TN", "pdf":"25.tonsillectomy.pdf",              "title":"Tonsillectomy",               "desc":"tonsil & laryngeal instruments, snares, broncho-esophagoscopy forceps"},
  {"num":26, "code":"PD", "pdf":"26.podiatry instruments.pdf",       "title":"Podiatry",                    "desc":"podiatry & nail instruments"},
  {"num":27, "code":"DN", "pdf":"Dental_Catalog_Full_AddPage.pdf",    "title":"Dental Instruments",          "desc":"extracting forceps, elevators, scalers, mirrors, impression trays & full dental range"},
- {"num":28, "code":"OR", "pdf":"surgicose-basic-orthopedic.pdf",      "title":"Orthopedic Instruments",      "desc":"bone rongeurs, chisels, osteotomes, curettes, elevators, drills, saws, spinal & trauma instruments"}
+ {"num":28, "code":"OR", "pdf":"surgicose-basic-orthopedic.pdf",      "title":"Orthopedic Instruments",      "desc":"bone rongeurs, chisels, osteotomes, curettes, elevators, drills, saws, spinal & trauma instruments"},
+ {"num":29, "code":"ES", "pdf":"opix-electrosurgical-catalogue-es.pdf", "title":"Electrosurgical Instruments", "desc":"electrosurgical units, pencils, electrodes, return plates & bipolar forceps"}
 ]

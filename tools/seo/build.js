@@ -12,6 +12,8 @@ const catalog = require('./catalog.js');
 const { DOWNLOADS } = require('./downloads.js');
 const sets = require('./sets.js');
 const distributors = require('./distributors.js');
+const I = require('./i18n.js');
+const langpages = require('./langpages.js');
 
 const ROOT = L.ROOT;
 const { SECTIONS, built, manifest } = C;
@@ -44,7 +46,7 @@ function marketList() {
    first run), so the result is the same no matter how many times it runs. */
 const region = (name, body) => `<!--SEO:${name}-->${body}<!--/SEO:${name}-->`;
 
-function rewrite(file, { head, active, extraScripts = '', mainAppend = '' }) {
+function rewrite(file, { head, active, extraScripts = '', mainAppend = '', langFile = null }) {
   let h = read(file);
 
   h = h.replace(/<head>[\s\S]*?<\/head>/, '<head>\n' + head + '\n</head>');
@@ -57,7 +59,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '' }) {
   // Section index + footer — marked region, or the original bare <footer>.
   h = h.replace(
     /<!--SEO:FOOT-->[\s\S]*?<!--\/SEO:FOOT-->|<footer class="railpad">[\s\S]*?<\/footer>/,
-    region('FOOT', C.sectionIndex() + '\n' + C.footer()));
+    region('FOOT', (langFile != null ? C.langBar('en', langFile) + '\n' : '') + C.sectionIndex() + '\n' + C.footer()));
 
   // Extra page content appended inside <main>. The optional group is what makes
   // this a replace rather than an append.
@@ -76,7 +78,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '' }) {
     region('OVERLAY', C.overlays(false)));
 
   h = h.replace(/<script src="data\/products\.js"><\/script>\s*<script src="assets\/js\/site\.js"><\/script>/,
-                `<script src="/assets/js/site.js?v=8" defer></script>${extraScripts}`);
+                `<script src="/assets/js/site.js?v=9" defer></script>${extraScripts}`);
 
   if (!/<main[^>]*id="main"/.test(h)) h = h.replace(/<main /, '<main id="main" ');
   return h;
@@ -200,7 +202,7 @@ ${faqHTML()}`;
 function buildIndex() {
   const url = '/';
   const head = L.buildHead({
-    url,
+    url, alternates: langpages.alts(''),
     fonts: ['archivo-800', 'inter-400'],   // the hero <h1> is Archivo 800
     title: 'Surgical Instruments Manufacturer & Exporter | Opix',
     desc: `ISO 13485, CE marked and FDA registered manufacturer of ${TOTAL.toLocaleString()} surgical, dental and orthopedic instruments in Sialkot, Pakistan. OEM and bulk export.`,
@@ -222,7 +224,7 @@ function buildIndex() {
     ],
   });
 
-  let h = rewrite('index.html', { head, active: 'home', mainAppend: indexSections() });
+  let h = rewrite('index.html', { head, active: 'home', mainAppend: indexSections(), langFile: '' });
 
   // Keyword-bearing but still human H1, and a lead paragraph that names the
   // four buyer types the site sells to.
@@ -288,7 +290,7 @@ function buildCatalogHub() {
   }).join('\n');
 
   const head = L.buildHead({
-    url,
+    url, alternates: langpages.alts('catalog.html'),
     title: 'Surgical Instruments Catalog — 28 Sections | Opix Instruments',
     desc: `Full Opix Instruments catalog: ${TOTAL.toLocaleString()} surgical, dental and orthopedic instruments across ${built.length} sections with catalogue numbers, sizes and photos. Request a quote.`,
     schema: [
@@ -323,9 +325,10 @@ ${C.header('catalog')}
 ${rows}
 </main>
 ${C.overlays(false)}
+${C.langBar('en', 'catalog.html')}
 ${C.sectionIndex()}
 ${C.footer()}
-<script src="/assets/js/site.js?v=8" defer></script>
+<script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>
 `);
@@ -350,7 +353,7 @@ function lastmodStamps(pages, today) {
 
   const next = {};
   for (const p of pages) {
-    const file = p.url === '/' ? 'index.html' : p.url.replace(/^\//, '');
+    const file = p.url.endsWith('/') ? p.url.slice(1) + 'index.html' : p.url.replace(/^\//, '');
     let hash = null;
     try {
       hash = crypto.createHash('sha1')
@@ -381,14 +384,18 @@ ${list.map(p => {
 `;
 
   const core = pages.filter(p => p.group === 'core');
-  const cat = pages.filter(p => p.group !== 'core');
+  const cat = pages.filter(p => p.group !== 'core' && !p.group.startsWith('lang-'));
   const parts = chunk(cat, 200);
+  const langs = [...new Set(pages.filter(p => p.group.startsWith('lang-')).map(p => p.group.slice(5)))];
 
   write('sitemap-pages.xml', urlset(core));
   parts.forEach((p, i) => write(`sitemap-catalog-${i + 1}.xml`, urlset(p)));
+  for (const f of fs.readdirSync(ROOT)) if (/^sitemap-[a-z]{2}\.xml$/.test(f) && !langs.includes(f.slice(8, 10))) fs.unlinkSync(path.join(ROOT, f));
+  const lgroups = langs.map(l => pages.filter(p => p.group === 'lang-' + l));
+  langs.forEach((l, i) => write(`sitemap-${l}.xml`, urlset(lgroups[i])));
 
-  const files = ['sitemap-pages.xml', ...parts.map((_, i) => `sitemap-catalog-${i + 1}.xml`)];
-  const groups = [core, ...parts];
+  const files = ['sitemap-pages.xml', ...parts.map((_, i) => `sitemap-catalog-${i + 1}.xml`), ...langs.map(l => `sitemap-${l}.xml`)];
+  const groups = [core, ...parts, ...lgroups];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${files.map((f, i) => `  <sitemap><loc>${L.abs('/' + f)}</loc><lastmod>${newest(groups[i])}</lastmod></sitemap>`).join('\n')}
@@ -498,7 +505,7 @@ function main() {
     for (const d of DOWNLOADS) {
       const re = new RegExp(`(href="/?${d.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<span class="dlmeta">)[^<]*`);
       h = h.replace(re, `$1${d.pages} pages · ${d.mb} MB · PDF, searchable`);
-      const sc = (d.file.match(/opix-([a-z]{2})-/) || [])[1];
+      const sc = d.code || (d.file.match(/opix-([a-z]{2})-/) || [])[1];
       if (sc && SECTIONS[sc.toUpperCase()]) {
         const re2 = new RegExp(`(href="/?${d.file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?<span class="dltext"><b>)(?:<span class="seccode sm">[A-Z]{2}</span> )?`);
         h = h.replace(re2, `$1<span class="seccode sm">${sc.toUpperCase()}</span> `);
@@ -596,6 +603,11 @@ function main() {
 
   // Catalogue + category pages (this is what pre-renders the 9,720 products).
   const written = catalog.generate();
+  const langWritten = [], langCore = [];
+  for (const lg of I.langs().filter(l => l !== 'en')) {
+    langCore.push(...langpages.generate(lg));
+    langWritten.push(...catalog.generate(lg));
+  }
 
   // Procedure-set pages. The Procedure Sets PDF links to every one of these by
   // name, so they have to exist before the catalogue reaches another buyer.
@@ -634,6 +646,11 @@ function main() {
     push('/' + w.file, w.kind === 'section' ? '0.9' : '0.8', 'monthly', 'catalog', imgs);
   }
 
+  // Language versions: same priorities as English, one sitemap group per
+  // language so Search Console reports coverage per market.
+  for (const u of langCore) push(u, u.endsWith('/') ? '0.9' : '0.8', 'weekly', 'lang-' + u.split('/')[1]);
+  for (const w of langWritten) push('/' + w.file, w.kind === 'section' ? '0.8' : '0.7', 'monthly', 'lang-' + w.lang);
+
   const sm = sitemaps(pages);
   robots();
   webmanifest();
@@ -650,7 +667,7 @@ function main() {
       .replace(/<div class="pagehead railpad">/g, '<div class="pagehead railpad" role="region" aria-label="Page heading">')
       .replace(/<section class="hero railpad">/g, '<section class="hero railpad" aria-label="Introduction">')
       .replace(/<div class="settable"><table>/g, '<div class="settable" tabindex="0" role="region" aria-label="Instrument list"><table>')
-      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=8"');
+      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=9"');
     // Several tables on one page need distinct names: use each one's heading.
     let lastH = '';
     const h2 = h1.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<div class="settable" tabindex="0" role="region" aria-label="[^"]*">/g, (m, head) => {

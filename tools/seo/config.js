@@ -368,6 +368,13 @@ const SECTION_SEO = {
     intro: "Trauma, arthroplasty and spinal instrumentation: Luer, Stille and Jansen rongeurs, Lambotte and Smith-Petersen osteotomes and chisels, bone curettes and gouges, Hohmann and Bennett retractors, bone-holding and reduction forceps, hand drills, reamers and amputation saws. Supplied loose or assembled to a customer's set list.",
     terms: ["orthopedic instruments manufacturer", "bone rongeur supplier", "Hohmann retractor exporter", "bone holding forceps wholesale", "orthopedic surgical set supplier", "spinal instrument manufacturer", "trauma instrument set exporter"],
   },
+  ES: {
+    h1: "Electrosurgical Instruments",
+    title: "Electrosurgical Instruments Manufacturer & Exporter | Opix",
+    desc: "Electrosurgical units, pencils, electrodes, patient return plates and bipolar forceps. ISO 13485 manufacturer and exporter. Request a quote.",
+    intro: "The complete electrosurgery programme: monopolar and bipolar electrosurgical units, hand-control pencils, footswitches and adapter cables, needle, blade, ball and loop electrodes, laparoscopic electrodes, patient return plates, and bipolar forceps in Adson, jeweller, bayonet and non-stick patterns. Supplied loose, in sets or under your own brand.",
+    terms: ["electrosurgical unit manufacturer", "bipolar forceps supplier", "electrosurgical pencil exporter", "electrosurgical electrodes wholesale", "patient return electrode supplier"],
+  },
 };
 
 /* Category-level copy templates. Category pages get their headline data from

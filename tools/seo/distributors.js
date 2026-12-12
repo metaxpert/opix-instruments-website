@@ -139,7 +139,7 @@ ${header('distributors')}
 <main class="railpad" id="main"><div class="wrap">
   <section class="sect">
     <div class="seo-intro">
-      <p>We appoint distributors market by market for the full Opix range — ${TOTAL_ITEMS.toLocaleString('en-US')} catalogue references across ${Object.keys(SECTIONS_ALL).length} sections, 20 ready-kitted procedure sets, and private-label programmes under your own brand. You hold the customer relationship and the market registration; we manufacture, document and ship.</p>
+      <p>We appoint distributors market by market for the full Opix range — ${TOTAL_ITEMS.toLocaleString('en-US')} catalogue references across ${Object.values(SECTIONS_ALL).filter(s => s.items.length).length} sections, 20 ready-kitted procedure sets, and private-label programmes under your own brand. You hold the customer relationship and the market registration; we manufacture, document and ship.</p>
       <p>This page sets out what a distributorship covers, what your market requires of each side before the first order can move, and how an appointment actually proceeds. Territory, term, targets and exclusivity are negotiated per market — nothing here presumes them.</p>
     </div>
 
@@ -183,7 +183,7 @@ ${steps}
 ${overlays(false)}
 ${sectionIndex()}
 ${footer()}
-<script src="/assets/js/site.js?v=8" defer></script>
+<script src="/assets/js/site.js?v=9" defer></script>
 </body>
 </html>
 `);

@@ -3,6 +3,7 @@
 const path = require('path');
 const { SITE, SECTION_SEO, CATEGORY_MIN_ITEMS } = require('./config.js');
 const { esc, attr, slug, hasImage } = require('./lib.js');
+const I = require('./i18n.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const manifest = require(path.join(ROOT, 'tools', 'manifest.json'));
@@ -34,41 +35,60 @@ function searchIndex() {
 }
 
 const NAV = [
-  ['',                'Home',            'home'],
-  ['catalog-sl.html', 'Catalog',         'catalog'],
-  ['specialties.html','Specialties',     'specialties'],
-  ['downloads.html',  'Downloads',       'downloads'],
-  ['distributors.html','Distributors',   'distributors'],
-  ['about.html',      'About &amp; Quality', 'about'],
-  ['contact.html',    'Contact / RFQ',   'contact'],
+  ['',                'Home',            'home',         'nav_home'],
+  ['catalog-sl.html', 'Catalog',         'catalog',      'nav_catalog'],
+  ['specialties.html','Specialties',     'specialties',  'nav_specialties'],
+  ['downloads.html',  'Downloads',       'downloads',    'nav_downloads'],
+  ['distributors.html','Distributors',   'distributors', 'nav_distributors'],
+  ['about.html',      'About &amp; Quality', 'about',    'nav_about'],
+  ['contact.html',    'Contact / RFQ',   'contact',      'nav_contact'],
 ];
+/* Pages that exist in every language; the rest of the site stays English. */
+const LOCAL = { home: '', catalog: 'catalog.html' };
 
-function header(active) {
-  const links = NAV.map(([href, label, key]) =>
-    `<a href="/${href}"${key === active ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
-  return `<a class="skip" href="#main">Skip to content</a>
+function header(active, lang = 'en') {
+  const P = I.prefix(lang), T = k => esc(I.t(lang, k));
+  const links = NAV.map(([href, label, key, tk]) => {
+    const h = lang === 'en' ? `/${href}` : (key in LOCAL ? `${P}/${LOCAL[key]}` : `/${href}`);
+    return `<a href="${h}"${key === active ? ' class="on" aria-current="page"' : ''}>${lang === 'en' ? label : T(tk)}</a>`;
+  }).join('');
+  const n = searchIndex().count.toLocaleString(lang === 'en' ? 'en-US' : lang);
+  return `<a class="skip" href="#main">${T('skip')}</a>
 <div class="rail" aria-hidden="true"><div class="ticks"></div><div class="mm">MILLIMETERS</div></div>
 <header class="railpad"><div class="hwrap">
-  <a class="brand" href="/" title="${attr(SITE.name)} — home"><img class="blogo" src="/assets/img/brand/opix-lockup.png" alt="Opix Instruments" width="149" height="46"></a>
-  <button class="mobmenu" id="mobmenu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="${P}/" title="${attr(SITE.name)}"><img class="blogo" src="/assets/img/brand/opix-lockup.png" alt="Opix Instruments" width="149" height="46"></a>
+  <button class="mobmenu" id="mobmenu" aria-label="${attr(I.t(lang, 'menu'))}" aria-expanded="false">&#9776;</button>
   <nav class="main" aria-label="Main">${links}</nav>
-  <button class="scanbtn srchbtn" id="srchOpen" type="button" data-index="/assets/search/index.json?v=${searchIndex().ver}" title="Search all ${searchIndex().count.toLocaleString('en-US')} instruments (press /)" aria-label="Search all products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
-  <a class="scanbtn" href="/udi/scan" title="Scan a product label (QR, DataMatrix or barcode)" aria-label="Scan product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>Scan product</span></a>
-  <a class="scanbtn ifubtn" href="/udi/ifu" title="Instructions for use: safe use, cleaning and sterilisation, in 13 languages" aria-label="Instructions for use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>Instructions for use</span></a>
-  <button class="cartbtn" id="cartOpen" type="button" aria-label="Inquiry"><span class="ctx">Inquiry</span> <span class="count" id="cartCount">0</span></button>
+  <button class="scanbtn srchbtn" id="srchOpen" type="button" data-index="/assets/search/index.json?v=${searchIndex().ver}" title="${attr(I.t(lang, 'search_title', { n }))}" aria-label="${attr(I.t(lang, 'search_aria'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>${T('search')}</span></button>
+  <a class="scanbtn" href="/udi/scan" title="${attr(I.t(lang, 'scan_title'))}" aria-label="${attr(I.t(lang, 'scan'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg><span>${T('scan')}</span></a>
+  <a class="scanbtn ifubtn" href="/udi/ifu${lang === 'en' ? '' : '/ifu-01/' + lang}" title="${attr(I.t(lang, 'ifu_title'))}" aria-label="${attr(I.t(lang, 'ifu'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span>${T('ifu')}</span></a>
+  <button class="cartbtn" id="cartOpen" type="button" aria-label="${attr(I.t(lang, 'inquiry'))}"><span class="ctx">${T('inquiry')}</span> <span class="count" id="cartCount">0</span></button>
 </div></header>`;
+}
+
+/* Language switcher: plain links to the same page in each language, so
+   crawlers find every version and buyers can switch. `file` is the page's
+   name within a language root (e.g. "catalog-fr.html", "" for home). */
+function langBar(lang = 'en', file = '') {
+  const ls = I.langs();
+  if (ls.length < 2 || file == null) return '';
+  const links = ls.map(l => {
+    const m = I.meta(l);
+    return `<a href="${I.prefix(l)}/${file}" hreflang="${m.hreflang}" lang="${m.hreflang}"${l === lang ? ' class="on" aria-current="true"' : ''}>${esc(m.name)}</a>`;
+  }).join('');
+  return `<nav class="langbar railpad" aria-label="${attr(I.t(lang, 'language'))}"><div class="lbwrap"><span>${esc(I.t(lang, 'language'))}:</span>${links}</div></nav>`;
 }
 
 /* Every page links to every catalogue section — this is what keeps all 28
    sections (and through them the 286 category pages) at crawl depth 1. */
-function sectionIndex() {
+function sectionIndex(lang = 'en') {
   const items = built.map(m => {
-    const seo = SECTION_SEO[m.code] || {};
+    const st = I.section(lang, m.code, m);
     const n = SECTIONS[m.code].items.length;
-    return `<li><a href="/catalog-${m.code.toLowerCase()}.html" title="${attr(seo.h1 || m.title)} — ${n} products"><b>${m.code}</b>${esc(m.title)}</a></li>`;
+    return `<li><a href="${I.prefix(lang)}/catalog-${m.code.toLowerCase()}.html" title="${attr(st.h1)} — ${attr(I.t(lang, 'n_products', { n }))}"><b>${m.code}</b>${esc(st.title)}</a></li>`;
   }).join('');
-  return `<nav class="secindex railpad" aria-label="All catalogue sections"><div class="siwrap">
-  <h2>All instrument categories</h2>
+  return `<nav class="secindex railpad" aria-label="${attr(I.t(lang, 'all_sections_h'))}"><div class="siwrap">
+  <h2>${esc(I.t(lang, 'all_sections_h'))}</h2>
   <ul>${items}</ul>
 </div></nav>`;
 }
@@ -106,73 +126,74 @@ function marks(variant = 'full') {
   return `<ul class="marks${variant === 'compact' ? ' compact' : ''}" aria-label="Compliance and membership">${items}</ul>`;
 }
 
-function footer() {
-  const year = 2026;
+function footer(lang = 'en') {
+  const year = 2026, P = I.prefix(lang), T = k => esc(I.t(lang, k));
+  const sec = c => esc(lang === 'en' ? ({ SS: 'Surgical scissors', AF: 'Artery & hemostatic forceps', BS: 'Bone surgery instruments', DN: 'Dental instruments', OR: 'Orthopedic instruments' })[c]
+    : I.section(lang, c, built.find(m => m.code === c) || { title: c, desc: '' }).title);
   return `<footer class="railpad"><div class="fwrap">
   <div><h3>${esc(SITE.name)}</h3>
-    <a href="/about.html">Surgical, dental &amp; orthopedic instruments</a>
+    <a href="/about.html">${T('f_tag')}</a>
     <a href="/about.html">${esc(SITE.street)}, ${esc(SITE.locality)} ${esc(SITE.postal)}, ${esc(SITE.countryName)}</a>
-    <a href="/about.html">ISO 13485 · CE · FDA registered</a></div>
-  <div><h3>Top sections</h3>
-    <a href="/catalog-ss.html">Surgical scissors</a>
-    <a href="/catalog-af.html">Artery &amp; hemostatic forceps</a>
-    <a href="/catalog-bs.html">Bone surgery instruments</a>
-    <a href="/catalog-dn.html">Dental instruments</a>
-    <a href="/catalog-or.html">Orthopedic instruments</a>
+    <a href="/about.html">${T('f_cert')}</a></div>
+  <div><h3>${T('f_h_top')}</h3>
+${['SS', 'AF', 'BS', 'DN', 'OR'].map(c => `    <a href="${P}/catalog-${c.toLowerCase()}.html">${sec(c)}</a>`).join('\n')}
     <a href="/sets/">Procedure sets</a></div>
-  <div><h3>Buyers</h3>
-    <a href="/contact.html">Request a quotation</a>
-    <a href="/downloads.html">Download PDF catalogs</a>
-    <a href="/distributors.html">Become a distributor</a>
-    <a href="/about.html#oem">OEM &amp; private label</a>
-    <a href="/specialties.html">Shop by specialty</a></div>
-  <div><h3>Use &amp; care</h3>
-    <a href="/udi/ifu">Instructions for use (IFU)</a>
-    <a href="/#care">Caring for your instruments</a>
-    <a href="/udi/scan">Scan / verify a product</a>
-    <a href="/udi/products">UDI product register</a></div>
-  <div><h3>Contact</h3>
+  <div><h3>${T('f_h_buyers')}</h3>
+    <a href="/contact.html">${T('f_quote')}</a>
+    <a href="/downloads.html">${T('f_pdfs')}</a>
+    <a href="/distributors.html">${T('f_dist')}</a>
+    <a href="/about.html#oem">${T('f_oem')}</a>
+    <a href="/specialties.html">${T('f_spec')}</a></div>
+  <div><h3>${T('f_h_care')}</h3>
+    <a href="/udi/ifu">${T('f_ifu')}</a>
+    <a href="/#care">${T('f_care')}</a>
+    <a href="/udi/scan">${T('f_scan')}</a>
+    <a href="/udi/products">${T('f_udi')}</a></div>
+  <div><h3>${T('f_h_contact')}</h3>
     <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
 ${(SITE.phones || [{ label: '', number: SITE.phone }]).map(p =>
     `    <a href="tel:${esc(p.number.replace(/[^+\d]/g, ''))}">${esc(p.number)}`
     + (p.label ? ` <span class="ftel">${esc(p.label)}</span>` : '') + `</a>`).join('\n')}
-    <a href="https://wa.me/${SITE.whatsapp}" rel="noopener">WhatsApp Business</a></div>
-</div>${marks('compact')}<div class="fbot">© ${year} ${esc(SITE.name)} — ${esc(SITE.tagline)}. All catalog numbers and specifications subject to change.</div></footer>`;
+    <a href="https://wa.me/${SITE.whatsapp}" rel="noopener">${T('f_wa')}</a></div>
+</div>${marks('compact')}<div class="fbot">${lang === 'en'
+    ? `© ${year} ${esc(SITE.name)} — ${esc(SITE.tagline)}. All catalog numbers and specifications subject to change.`
+    : esc(I.t(lang, 'f_bottom', { year, tagline: I.t(lang, 'tagline') }))}</div></footer>`;
 }
 
 /* Inquiry drawer + toast on every page; the zoom overlay only where there is a
    product grid to zoom, so the other pages do not carry markup nothing uses. */
-function overlays(withZoom = true) {
+function overlays(withZoom = true, lang = 'en') {
+  const T = k => esc(I.t(lang, k));
   const zoom = withZoom
     ? `<div class="zoom" id="zoom"><div class="zin"><div class="zstage"><button class="znav zprev" id="zprev" type="button" aria-label="Previous photo">&#8249;</button><img id="zimg" alt=""><button class="znav znext" id="znext" type="button" aria-label="Next photo">&#8250;</button></div><div class="zthumbs" id="zthumbs"></div><div class="zt" id="zt"></div><div class="zs" id="zs"></div></div></div>\n`
     : '';
   return `${zoom}<div class="ovl" id="ovl"></div>
-<aside class="drawer" id="drawer" aria-label="Inquiry cart">
-  <div class="dhead"><h2>Your Inquiry</h2><button id="cartClose" type="button" aria-label="Close">&times;</button></div>
+<aside class="drawer" id="drawer" aria-label="${T('your_inquiry')}">
+  <div class="dhead"><h2>${T('your_inquiry')}</h2><button id="cartClose" type="button" aria-label="${T('close')}">&times;</button></div>
   <div class="ditems" id="ditems"></div>
   <div class="dfoot">
     <form class="rfq" id="rfqForm" novalidate>
       <div class="rfqgrid">
-        <label>Name<input name="name" autocomplete="name" required maxlength="120"></label>
-        <label>Company<input name="company" autocomplete="organization" maxlength="160"></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-        <label>Country<input name="country" autocomplete="country-name" maxlength="80"></label>
-        <label class="wide">Phone / WhatsApp <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-        <label class="wide">Notes <span class="opt">(optional)</span><textarea name="message" rows="2" maxlength="4000" placeholder="Target market, packing, delivery date…"></textarea></label>
+        <label>${T('f_name')}<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>${T('f_company')}<input name="company" autocomplete="organization" maxlength="160"></label>
+        <label>${T('f_email')}<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>${T('f_country')}<input name="country" autocomplete="country-name" maxlength="80"></label>
+        <label class="wide">${T('f_phone')} <span class="opt">${T('optional')}</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label class="wide">${T('f_notes')} <span class="opt">${T('optional')}</span><textarea name="message" rows="2" maxlength="4000" placeholder="${T('notes_ph')}"></textarea></label>
       </div>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="send ff" id="sendRfq" type="submit">Send RFQ to Opix</button>
+      <button class="send ff" id="sendRfq" type="submit">${T('send_rfq')}</button>
       <div class="rfqmsg" id="rfqMsg" role="status" aria-live="polite"></div>
     </form>
-    <div class="dalt">or send it yourself</div>
+    <div class="dalt">${T('or_yourself')}</div>
     <div class="daltbtns">
-      <button class="send email" id="sendEmail" type="button">Email</button>
-      <button class="send wa" id="sendWa" type="button">WhatsApp</button>
+      <button class="send email" id="sendEmail" type="button">${T('email')}</button>
+      <button class="send wa" id="sendWa" type="button">${T('whatsapp')}</button>
     </div>
-    <div class="dnote">No prices shown online — our team replies with a formal quotation within 24 hours.</div>
+    <div class="dnote">${T('dnote')}</div>
   </div>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
-module.exports = { searchIndex, header, footer, marks, sectionIndex, overlays, built, manifest, SECTIONS, NAV };
+module.exports = { searchIndex, langBar, header, footer, marks, sectionIndex, overlays, built, manifest, SECTIONS, NAV };

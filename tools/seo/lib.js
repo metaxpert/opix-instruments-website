@@ -65,9 +65,13 @@ function hasImage(sku) { return Object.prototype.hasOwnProperty.call(dims(), sku
    One lister, used by all four, so a new subdirectory cannot go unwatched. */
 function listPages() {
   const out = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
-  const sub = path.join(ROOT, 'sets');
-  if (fs.existsSync(sub))
-    for (const f of fs.readdirSync(sub)) if (f.endsWith('.html')) out.push('sets/' + f);
+  // sets/ plus one folder per translated language (/ru/, /ar/ …).
+  const subs = ['sets', ...fs.readdirSync(ROOT).filter(d => /^[a-z]{2}$/.test(d) && fs.statSync(path.join(ROOT, d)).isDirectory())];
+  for (const d of subs) {
+    const sub = path.join(ROOT, d);
+    if (fs.existsSync(sub))
+      for (const f of fs.readdirSync(sub)) if (f.endsWith('.html')) out.push(d + '/' + f);
+  }
   return out.sort();
 }
 
@@ -194,7 +198,7 @@ function breadcrumbSchema(items) {
   };
 }
 
-function collectionSchema({ url, name, desc, count }) {
+function collectionSchema({ url, name, desc, count, lang = 'en' }) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -204,7 +208,7 @@ function collectionSchema({ url, name, desc, count }) {
     "description": clampDesc(desc, 300),
     "isPartOf": siteRef(),
     "publisher": orgRef(),
-    "inLanguage": "en",
+    "inLanguage": lang,
     "mainEntity": { "@type": "ItemList", "numberOfItems": count }
   };
 }
@@ -265,6 +269,9 @@ function buildHead(spec) {
   L.push(`<title>${title}</title>`);
   L.push(`<meta name="description" content="${desc}">`);
   L.push(`<link rel="canonical" href="${canon}">`);
+  // hreflang: every language version of this page, plus x-default (English).
+  for (const a of (spec.alternates || [])) L.push(`<link rel="alternate" hreflang="${a.lang}" href="${abs(a.href)}">`);
+  if ((spec.alternates || []).length) L.push(`<link rel="alternate" hreflang="x-default" href="${abs(spec.alternates[0].href)}">`);
   L.push(`<meta name="robots" content="${robots}">`);
   L.push(`<meta name="theme-color" content="${SITE.themeColor}">`);
   L.push(`<meta name="author" content="${attr(SITE.name)}">`);
@@ -284,7 +291,9 @@ function buildHead(spec) {
   L.push(`<meta property="og:description" content="${desc}">`);
   L.push(`<meta property="og:type" content="${spec.ogType || 'website'}">`);
   L.push(`<meta property="og:url" content="${canon}">`);
-  L.push('<meta property="og:locale" content="en_US">');
+  { const I = require('./i18n.js'); const lg = spec.lang || 'en';
+    L.push(`<meta property="og:locale" content="${I.meta(lg).locale}">`);
+    for (const a of (spec.alternates || [])) if (a.lang !== lg) L.push(`<meta property="og:locale:alternate" content="${I.meta(a.lang).locale}">`); }
   L.push(`<meta property="og:image" content="${abs(SITE.ogImage)}">`);
   L.push(`<meta property="og:image:width" content="${SITE.ogImageW}">`);
   L.push(`<meta property="og:image:height" content="${SITE.ogImageH}">`);
@@ -303,7 +312,7 @@ function buildHead(spec) {
   for (const f of (spec.fonts || ['archivo-700', 'inter-400']))
     L.push(`<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`);
   if (spec.preloadImg) L.push(`<link rel="preload" as="image" href="${spec.preloadImg}" fetchpriority="high">`);
-  L.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${spec.cssVer || 33}">`);
+  L.push(`<link rel="stylesheet" href="/assets/css/site.css?v=${spec.cssVer || 34}">`);
   if (spec.extra) L.push(spec.extra);
   for (const s of (spec.schema || [])) L.push(jsonld(s));
   return L.join('\n');
@@ -336,7 +345,8 @@ function gallery() {
   return GALLERY;
 }
 
-function cardHTML(p, sectionTitle, i = Infinity) {
+function cardHTML(p, sectionTitle, i = Infinity, lang = 'en') {
+  const I = require('./i18n.js'), T = (k, v) => I.t(lang, k, v);
   const [sku, name, desc, size] = p;
   const d = desc && desc !== 'N/A' ? desc : '';
   const s = size && size !== 'N/A' ? size : '';
@@ -360,7 +370,7 @@ function cardHTML(p, sectionTitle, i = Infinity) {
     const g = (gallery()[sku] || []).length;
     thumb = `<div class="thumb"><img src="/assets/img/products/${sku}.jpg" alt="${attr(alt)}"`
           + ` width="${w}" height="${h}" ${load} data-z="${sku}"${g ? ` data-g="${g}"` : ''}>`
-          + (g ? `<span class="gcount" aria-label="${g + 1} photos">+${g}</span>` : '') + `</div>`;
+          + (g ? `<span class="gcount" aria-label="${attr(T('photos_n', { n: g + 1 }))}">+${g}</span>` : '') + `</div>`;
   } else {
     thumb = `<div class="thumb nophoto" aria-hidden="true"></div>`;
   }
@@ -371,22 +381,22 @@ function cardHTML(p, sectionTitle, i = Infinity) {
     + (d ? `<p class="desc">${esc(d)}</p>` : '')
     + `<div class="specs"><span class="tag sku">${esc(sku)}</span>`
     + (s ? `<span class="tag">${esc(s)}</span>` : '')
-    + (pdfHref(sku) ? `<a class="pdfbtn" href="${pdfHref(sku)}" title="Open the PDF catalogue at page ${pdfIndex()[sku][1]} with ${attr(sku)} highlighted">`
+    + (pdfHref(sku) ? `<a class="pdfbtn" href="${pdfHref(sku)}" title="${attr(T('pdf_title', { p: pdfIndex()[sku][1], sku }))}">`
         + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><text x="12" y="17.5" text-anchor="middle" font-size="6.2" font-weight="700" font-family="Arial,sans-serif" fill="currentColor">PDF</text></svg>`
-        + `<span>View in catalogue</span><b>p.${pdfIndex()[sku][1]}</b></a>` : '')
+        + `<span>${esc(T('view_catalogue'))}</span><b>p.${pdfIndex()[sku][1]}</b></a>` : '')
     // Technical data sheet, served by the UDI backend.
-    + `<a class="tdsbtn" href="/udi/tds/${attr(sku)}" title="Technical data sheet for ${attr(sku)}">`
-        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Data sheet</span></a>`
+    + `<a class="tdsbtn" href="/udi/tds/${attr(sku)}" title="${attr(T('datasheet_title', { sku }))}">`
+        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>${esc(T('datasheet'))}</span></a>`
     // Product-specific instructions for use (UDI backend picks the reader's language).
     // Single-use blades and electrical devices keep their own maker's IFU.
     + (/scalpel blade|blades?\b.*pack|battery|head ?light|otoscope|ophthalmoscope|diagnostic set|manometer|tourniquet|sharpening stone/i.test(`${name} ${d}`) && !/handle|holder/i.test(`${name} ${d}`) ? ''
-      : `<a class="tdsbtn" href="/udi/ifu/item/${attr(sku)}" title="Instructions for use for ${attr(sku)}">`
-        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5z M16 8v.01 M16 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>IFU</span></a>`)
+      : `<a class="tdsbtn" href="/udi/ifu/item/${attr(sku)}" title="${attr(T('ifu_item_title', { sku }))}">`
+        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5z M16 8v.01 M16 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>${esc(T('ifu_short'))}</span></a>`)
     // Barcode (Code 128 of the REF) and QR code, drawn on demand by site.js.
-    + `<button class="bcbtn" type="button" title="Barcode &amp; QR code for ${attr(sku)}" aria-label="Barcode and QR code for ${attr(sku)}">`
-        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M6 5v14M9 5v14M13 5v14M15 5v14M18 5v14M21 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 5v14M13 5v14M18 5v14" stroke="currentColor" stroke-width="2.6"/></svg><span>Barcode</span></button>`
+    + `<button class="bcbtn" type="button" title="${attr(T('barcode_title', { sku }))}" aria-label="${attr(T('barcode_title', { sku }))}">`
+        + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M6 5v14M9 5v14M13 5v14M15 5v14M18 5v14M21 5v14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 5v14M13 5v14M18 5v14" stroke="currentColor" stroke-width="2.6"/></svg><span>${esc(T('barcode'))}</span></button>`
     + `</div></div>`
-    + `<button class="addbtn" type="button" data-sku="${attr(sku)}" data-name="${attr(full)}" data-size="${attr(s)}">Add to Inquiry</button>`
+    + `<button class="addbtn" type="button" data-sku="${attr(sku)}" data-name="${attr(full)}" data-size="${attr(s)}">${esc(T('add'))}</button>`
     + `</article>`;
 }
 

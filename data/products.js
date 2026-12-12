@@ -10504,6 +10504,19 @@ const SECTIONS = {
 ["OPIX-OIR-SET-01","Orthopedic Implant Removal Set","","","orthopedic_instruments"],
 ["OPIX-OPR-SET-01","Orthopedic Plate Removal Set","","","orthopedic_instruments"]
     ]
+  },
+  "ES": {
+    title: "Electrosurgical Instruments",
+    cats: {
+      units:"Electrosurgical Units",
+      pencils:"Electrosurgical Pencils & Accessories",
+      electrodes:"Electrodes",
+      return_electrodes:"Patient Return Electrodes",
+      bipolar_forceps:"Bipolar Forceps"
+    },
+    items: [
+
+    ]
   }
 };
 if (typeof module !== "undefined") module.exports = { SECTIONS };
