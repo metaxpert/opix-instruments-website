@@ -183,7 +183,7 @@ ${steps}
 ${overlays(false)}
 ${sectionIndex()}
 ${footer()}
-<script src="/assets/js/site.js?v=9" defer></script>
+<script src="/assets/js/site.js?v=10" defer></script>
 </body>
 </html>
 `);

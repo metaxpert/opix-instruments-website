@@ -54,7 +54,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '', langF
   // Header — marked region, or the original rail+header block.
   h = h.replace(
     /<!--SEO:HEADER-->[\s\S]*?<!--\/SEO:HEADER-->|<a class="skip"[\s\S]*?<\/header>|<div class="rail"[\s\S]*?<\/header>/,
-    region('HEADER', C.header(active)));
+    region('HEADER', C.header(active, 'en', langFile)));
 
   // Section index + footer — marked region, or the original bare <footer>.
   h = h.replace(
@@ -78,7 +78,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '', langF
     region('OVERLAY', C.overlays(false)));
 
   h = h.replace(/<script src="data\/products\.js"><\/script>\s*<script src="assets\/js\/site\.js"><\/script>/,
-                `<script src="/assets/js/site.js?v=9" defer></script>${extraScripts}`);
+                `<script src="/assets/js/site.js?v=10" defer></script>${extraScripts}`);
 
   if (!/<main[^>]*id="main"/.test(h)) h = h.replace(/<main /, '<main id="main" ');
   return h;
@@ -309,7 +309,7 @@ function buildCatalogHub() {
 ${head}
 </head>
 <body>
-${C.header('catalog')}
+${C.header('catalog', 'en', 'catalog.html')}
 <div class="pagehead railpad"><div class="ph">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <b>Catalog</b></nav>
   <h1>Surgical Instruments Catalog</h1>
@@ -328,7 +328,7 @@ ${C.overlays(false)}
 ${C.langBar('en', 'catalog.html')}
 ${C.sectionIndex()}
 ${C.footer()}
-<script src="/assets/js/site.js?v=9" defer></script>
+<script src="/assets/js/site.js?v=10" defer></script>
 </body>
 </html>
 `);
@@ -667,7 +667,7 @@ function main() {
       .replace(/<div class="pagehead railpad">/g, '<div class="pagehead railpad" role="region" aria-label="Page heading">')
       .replace(/<section class="hero railpad">/g, '<section class="hero railpad" aria-label="Introduction">')
       .replace(/<div class="settable"><table>/g, '<div class="settable" tabindex="0" role="region" aria-label="Instrument list"><table>')
-      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=9"');
+      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=10"');
     // Several tables on one page need distinct names: use each one's heading.
     let lastH = '';
     const h2 = h1.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<div class="settable" tabindex="0" role="region" aria-label="[^"]*">/g, (m, head) => {

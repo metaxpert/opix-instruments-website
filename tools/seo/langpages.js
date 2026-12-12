@@ -21,13 +21,13 @@ function page(lang, { head, active, file, body, zoom = false }) {
 ${head}
 </head>
 <body>
-${C.header(active, lang)}
+${C.header(active, lang, file)}
 ${body}
 ${C.overlays(zoom, lang)}
 ${C.langBar(lang, file)}
 ${C.sectionIndex(lang)}
 ${C.footer(lang)}
-${I.jsStrings(lang)}<script src="/assets/js/site.js?v=9" defer></script>
+${I.jsStrings(lang)}<script src="/assets/js/site.js?v=10" defer></script>
 </body>
 </html>
 `;

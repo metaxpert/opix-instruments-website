@@ -533,3 +533,44 @@
     };
   });
 })();
+
+/* ---- Language picker + browser-language suggestion ----------------------
+   The picker is a <details>; this only closes it on an outside click or Esc.
+   A visitor whose browser prefers another language we publish sees a one-line
+   offer in that language (never an automatic redirect: crawlers and people who
+   chose a language must land where the link says). Any choice is remembered. */
+(function () {
+  var lsw = document.getElementById('lsw'), bar = document.getElementById('topbar');
+  if (!lsw || !bar) return;
+  document.addEventListener('click', function (e) { if (lsw.open && !lsw.contains(e.target)) lsw.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lsw.open) { lsw.open = false; lsw.querySelector('summary').focus(); }
+  });
+  var KEY = 'opix_lang';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var links = [].slice.call(lsw.querySelectorAll('a[hreflang]'));
+  links.forEach(function (a) { a.addEventListener('click', function () { set(a.getAttribute('hreflang')); }); });
+  var cur = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  if (get()) return;
+  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  var want = null;
+  for (var i = 0; i < prefs.length && !want; i++) {
+    var c = String(prefs[i]).slice(0, 2).toLowerCase();
+    if (c === cur) return;
+    want = links.filter(function (a) { return a.getAttribute('hreflang') === c; })[0] || null;
+  }
+  if (!want) return;
+  var code = want.getAttribute('hreflang'), rtl = want.getAttribute('dir') === 'rtl';
+  var s = document.createElement('div');
+  s.className = 'tbsug'; s.setAttribute('lang', code); s.dir = rtl ? 'rtl' : 'ltr';
+  s.innerHTML = '<span></span><a></a><button type="button">&times;</button>';
+  s.children[0].textContent = want.getAttribute('data-sug');
+  s.children[1].href = want.getAttribute('href');
+  s.children[1].textContent = want.getAttribute('data-go') + (rtl ? ' ←' : ' →');
+  s.children[2].setAttribute('aria-label', (window.OPIX_T || {}).close || 'Close');
+  s.children[1].addEventListener('click', function () { set(code); });
+  s.children[2].addEventListener('click', function () { set(cur); s.remove(); bar.classList.remove('sug'); });
+  bar.querySelector('.tbwrap').insertBefore(s, lsw);
+  bar.classList.add('sug');
+})();

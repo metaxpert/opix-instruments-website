@@ -123,7 +123,7 @@ function shell({ head, crumb, h1, code, aside, intro, searchHint, resultTitle, c
 ${head}
 </head>
 <body>
-${header('catalog', lang)}
+${header('catalog', lang, file)}
 <div class="pagehead railpad"><div class="ph">
   <nav class="crumb" aria-label="Breadcrumb">${crumb}</nav>
   <div class="h1row"><span class="seccode" title="${L.attr(code)}">${code}</span><h1>${h1}</h1></div>
@@ -149,7 +149,7 @@ ${overlays(true, lang)}
 ${langBar(lang, file)}
 ${sectionIndex(lang)}
 ${footer(lang)}
-${I.jsStrings(lang)}<script src="/assets/js/site.js?v=9" defer></script>
+${I.jsStrings(lang)}<script src="/assets/js/site.js?v=10" defer></script>
 </body>
 </html>
 `;

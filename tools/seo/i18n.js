@@ -15,16 +15,43 @@ const { SECTION_SEO, CAT_OPENERS } = require('./config.js');
 
 const DIR = path.join(__dirname, 'i18n');
 
-/* code, hreflang, Open Graph locale, text direction, name in its own language */
+/* code, hreflang, Open Graph locale, text direction, name in its own language,
+   and — each in its own language, since the language picker and the browser-
+   language suggestion show every language to someone who reads only that one —
+   the markets it serves, a one-line slogan, and the suggestion text. */
 const LANG_META = {
-  en: { hreflang: 'en', locale: 'en_US', dir: 'ltr', name: 'English' },
-  ru: { hreflang: 'ru', locale: 'ru_RU', dir: 'ltr', name: 'Русский' },
-  ar: { hreflang: 'ar', locale: 'ar_AR', dir: 'rtl', name: 'العربية' },
-  es: { hreflang: 'es', locale: 'es_ES', dir: 'ltr', name: 'Español' },
-  pt: { hreflang: 'pt', locale: 'pt_BR', dir: 'ltr', name: 'Português' },
-  de: { hreflang: 'de', locale: 'de_DE', dir: 'ltr', name: 'Deutsch' },
-  fr: { hreflang: 'fr', locale: 'fr_FR', dir: 'ltr', name: 'Français' },
-  tr: { hreflang: 'tr', locale: 'tr_TR', dir: 'ltr', name: 'Türkçe' },
+  en: { hreflang: 'en', locale: 'en_US', dir: 'ltr', name: 'English',
+    region: 'Worldwide · USA · UK · Australia',
+    slogan: 'Surgical precision from Sialkot, delivered worldwide.',
+    sug: 'Our website is available in English.', go: 'Continue in English' },
+  ru: { hreflang: 'ru', locale: 'ru_RU', dir: 'ltr', name: 'Русский',
+    region: 'Россия · СНГ · Центральная Азия',
+    slogan: 'Хирургическая точность из Сиалкота для клиник России и СНГ.',
+    sug: 'Наш сайт доступен на русском языке.', go: 'Перейти на русский' },
+  ar: { hreflang: 'ar', locale: 'ar_AR', dir: 'rtl', name: 'العربية',
+    region: 'الشرق الأوسط · الخليج · أفريقيا',
+    slogan: 'دقة جراحية من سيالكوت إلى مستشفيات الخليج والشرق الأوسط.',
+    sug: 'موقعنا متاح باللغة العربية.', go: 'الانتقال إلى العربية' },
+  es: { hreflang: 'es', locale: 'es_ES', dir: 'ltr', name: 'Español',
+    region: 'España · Latinoamérica',
+    slogan: 'Precisión quirúrgica de Sialkot para España y Latinoamérica.',
+    sug: 'Nuestro sitio está disponible en español.', go: 'Ver en español' },
+  pt: { hreflang: 'pt', locale: 'pt_BR', dir: 'ltr', name: 'Português',
+    region: 'Brasil · Portugal · África',
+    slogan: 'Precisão cirúrgica de Sialkot para o Brasil e Portugal.',
+    sug: 'Nosso site está disponível em português.', go: 'Ver em português' },
+  de: { hreflang: 'de', locale: 'de_DE', dir: 'ltr', name: 'Deutsch',
+    region: 'Deutschland · Europa',
+    slogan: 'Chirurgische Präzision aus Sialkot für Deutschland, Österreich und die Schweiz.',
+    sug: 'Unsere Website ist auf Deutsch verfügbar.', go: 'Auf Deutsch ansehen' },
+  fr: { hreflang: 'fr', locale: 'fr_FR', dir: 'ltr', name: 'Français',
+    region: 'France · Europe · Afrique',
+    slogan: 'La précision chirurgicale de Sialkot, pour la France et l’Afrique francophone.',
+    sug: 'Notre site est disponible en français.', go: 'Voir en français' },
+  tr: { hreflang: 'tr', locale: 'tr_TR', dir: 'ltr', name: 'Türkçe',
+    region: 'Türkiye · Orta Asya',
+    slogan: 'Sialkot’tan cerrahi hassasiyet, Türkiye’deki hastaneler için.',
+    sug: 'Web sitemiz Türkçe olarak da mevcut.', go: 'Türkçe görüntüle' },
 };
 const ORDER = ['en', 'ru', 'ar', 'es', 'pt', 'de', 'fr', 'tr'];
 
@@ -164,11 +191,24 @@ const JS_KEYS = ['add', 'in_inquiry', 'added', 'removed', 'items', 'item', 'resu
   'search_all_for', 'gs_placeholder', 'gs_all_sections', 'gs_count', 'gs_results', 'gs_result', 'gs_hint', 'gs_none',
   'gs_more', 'gs_loading', 'gs_error', 'gs_add', 'gs_in', 'close', 'photos_n', 'empty_cart', 'need_name', 'need_email',
   'sending', 'sent', 'send_failed', 'no_connect', 'search'];
+/* The strings site.js needs, as a small external script per language
+   (/assets/js/i18n/<lang>.js). It cannot be inline: the site's Content Security
+   Policy is script-src 'self', which blocks inline scripts. Loaded with defer
+   before site.js, so it runs first. Written once per build, content-hashed. */
+const _jsFile = {};
 function jsStrings(lang) {
   if (lang === 'en') return '';
-  const o = {};
-  for (const k of JS_KEYS) o[k] = t(lang, k);
-  return `<script>window.OPIX_T=${JSON.stringify(o).replace(/</g, '\\u003c')};</script>`;
+  if (!_jsFile[lang]) {
+    const o = {};
+    for (const k of JS_KEYS) o[k] = t(lang, k);
+    const body = `window.OPIX_T=${JSON.stringify(o)};\n`;
+    const dir = path.resolve(__dirname, '..', '..', 'assets', 'js', 'i18n');
+    fs.mkdirSync(dir, { recursive: true });
+    const f = path.join(dir, `${lang}.js`);
+    if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== body) fs.writeFileSync(f, body);
+    _jsFile[lang] = require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10);
+  }
+  return `<script src="/assets/js/i18n/${lang}.js?v=${_jsFile[lang]}" defer></script>`;
 }
 
 /* English source for translators: everything a language file can contain. */

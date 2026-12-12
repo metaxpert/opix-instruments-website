@@ -46,7 +46,30 @@ const NAV = [
 /* Pages that exist in every language; the rest of the site stays English. */
 const LOCAL = { home: '', catalog: 'catalog.html' };
 
-function header(active, lang = 'en') {
+/* Top strip above the header: the visitor's market slogan on the left and the
+   language picker on the right. The picker is a <details> element, so it opens
+   without JavaScript, and its links are plain <a hreflang> links crawlers follow.
+   `file` is the page's name inside a language root when the page exists in
+   every language ("" for home); null sends each language to its home page. */
+const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>';
+function topBar(lang = 'en', file = null) {
+  const ls = I.langs(), cur = I.meta(lang);
+  if (ls.length < 2) return '';
+  const items = ls.map(l => {
+    const m = I.meta(l), on = l === lang;
+    const href = `${I.prefix(l)}/${file == null ? '' : file}`;
+    return `<a href="${href}" hreflang="${m.hreflang}" lang="${m.hreflang}" dir="${m.dir}"${on ? ' class="on" aria-current="true"' : ''} data-sug="${attr(m.sug)}" data-go="${attr(m.go)}">`
+      + `<span class="lscode">${l.toUpperCase()}</span><span class="lstx"><b>${esc(m.name)}</b><small>${esc(m.region)}</small><em>${esc(m.slogan)}</em></span></a>`;
+  }).join('');
+  return `<div class="topbar railpad" id="topbar"><div class="tbwrap">
+  <p class="tbslo"><span class="tbreg">${esc(cur.region)}</span><span class="tbtxt">${esc(cur.slogan)}</span></p>
+  <details class="lsw" id="lsw"><summary aria-label="${attr(I.t(lang, 'language'))}: ${attr(cur.name)}">${GLOBE}<span>${esc(cur.name)}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
+    <div class="lspanel" role="menu"><div class="lshead">${esc(I.t(lang, 'language'))}</div><div class="lsgrid">${items}</div></div>
+  </details>
+</div></div>`;
+}
+
+function header(active, lang = 'en', file = null) {
   const P = I.prefix(lang), T = k => esc(I.t(lang, k));
   const links = NAV.map(([href, label, key, tk]) => {
     const h = lang === 'en' ? `/${href}` : (key in LOCAL ? `${P}/${LOCAL[key]}` : `/${href}`);
@@ -55,6 +78,7 @@ function header(active, lang = 'en') {
   const n = searchIndex().count.toLocaleString(lang === 'en' ? 'en-US' : lang);
   return `<a class="skip" href="#main">${T('skip')}</a>
 <div class="rail" aria-hidden="true"><div class="ticks"></div><div class="mm">MILLIMETERS</div></div>
+${topBar(lang, file)}
 <header class="railpad"><div class="hwrap">
   <a class="brand" href="${P}/" title="${attr(SITE.name)}"><img class="blogo" src="/assets/img/brand/opix-lockup.png" alt="Opix Instruments" width="149" height="46"></a>
   <button class="mobmenu" id="mobmenu" aria-label="${attr(I.t(lang, 'menu'))}" aria-expanded="false">&#9776;</button>
@@ -196,4 +220,4 @@ function overlays(withZoom = true, lang = 'en') {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 }
 
-module.exports = { searchIndex, langBar, header, footer, marks, sectionIndex, overlays, built, manifest, SECTIONS, NAV };
+module.exports = { searchIndex, langBar, topBar, header, footer, marks, sectionIndex, overlays, built, manifest, SECTIONS, NAV };
