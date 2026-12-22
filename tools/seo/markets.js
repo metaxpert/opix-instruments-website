@@ -173,7 +173,7 @@ const MARKET_PAGES = [
       ['Is Opix FDA registered?', 'Yes. Opix Instruments is an FDA-registered establishment. Most hand-held reusable surgical, dental and orthopedic instruments are Class I devices exempt from 510(k).'],
       ['Can you make instruments under our own brand?', 'Yes. We laser-mark your brand and catalogue numbers on the instrument, pack in your artwork and print a UDI on every label, for a single line or a full catalogue.'],
       ['Do your labels carry a UDI?', 'Yes. Our labelling system prints GS1 UDI barcodes and keeps the device identifier data needed for GUDID.'],
-      ['What does a Canadian importer need?', 'An MDEL from Health Canada. Class I instruments need no device licence; labelling must be available in English and French.'],
+      ['What does a Canadian importer need?', 'An MDEL from Health Canada. Class I instruments need no device licence. Labels must be in English or French, and in both for devices sold to the general public; we supply bilingual labels as standard for Canada.'],
       ['What is the minimum order?', 'Most catalogue references start at 10 pieces. Stocked items ship in 2–4 weeks; procedure sets and private-label runs in 6–10 weeks.'],
       ['Do you supply veterinary, podiatry and dental instruments?', 'Yes. Dental, podiatry and dermatology instruments have their own catalogue sections, and the surgical and orthopedic ranges are used in veterinary practice as well.'],
       ['How do we get a quotation?', `Send your list of catalogue numbers and quantities through the contact page or to ${SITE.email}. We reply with a formal quotation within one working day.`],
@@ -233,7 +233,7 @@ ${m.intro.map(p => `      <p>${L.esc(p)}</p>`).join('\n')}
     <div class="trust" style="margin-top:16px">
       ${m.buyers.map(([h, p]) => `<div class="t"><b>${L.esc(h)}</b><span>${L.esc(p)}</span></div>`).join('\n      ')}
     </div>
-    <p class="sub" style="margin-top:14px">Start with the range: ${m.links.map(([f, t]) => `<a href="/${f}" style="color:var(--blue);font-weight:600">${L.esc(t)}</a>`).join(' · ')}.</p>
+    <p class="sub" style="margin-top:14px">Buying from another maker today? <a href="/cross-reference.html" style="color:var(--blue);font-weight:600">Match your current list to Opix references</a>. Start with the range: ${m.links.map(([f, t]) => `<a href="/${f}" style="color:var(--blue);font-weight:600">${L.esc(t)}</a>`).join(' · ')}.</p>
 
     <h2 style="margin-top:38px">The regulatory route</h2>
     <p class="sub">${L.esc(m.routeNote)}</p>
@@ -266,7 +266,7 @@ ${m.faq.map(([q, a]) => `    <details><summary>${L.esc(q)}</summary><p>${L.esc(a
 ${overlays(false)}
 ${sectionIndex()}
 ${footer()}
-<script src="/assets/js/site.js?v=10" defer></script>
+<script src="/assets/js/site.js?v=11" defer></script>
 </body>
 </html>
 `;

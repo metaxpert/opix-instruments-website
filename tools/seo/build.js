@@ -13,6 +13,7 @@ const { DOWNLOADS } = require('./downloads.js');
 const sets = require('./sets.js');
 const distributors = require('./distributors.js');
 const markets = require('./markets.js');
+const xrefpage = require('./xrefpage.js');
 const I = require('./i18n.js');
 const langpages = require('./langpages.js');
 
@@ -79,7 +80,7 @@ function rewrite(file, { head, active, extraScripts = '', mainAppend = '', langF
     region('OVERLAY', C.overlays(false)));
 
   h = h.replace(/<script src="data\/products\.js"><\/script>\s*<script src="assets\/js\/site\.js"><\/script>/,
-                `<script src="/assets/js/site.js?v=10" defer></script>${extraScripts}`);
+                `<script src="/assets/js/site.js?v=11" defer></script>${extraScripts}`);
 
   if (!/<main[^>]*id="main"/.test(h)) h = h.replace(/<main /, '<main id="main" ');
   return h;
@@ -329,7 +330,7 @@ ${C.overlays(false)}
 ${C.langBar('en', 'catalog.html')}
 ${C.sectionIndex()}
 ${C.footer()}
-<script src="/assets/js/site.js?v=10" defer></script>
+<script src="/assets/js/site.js?v=11" defer></script>
 </body>
 </html>
 `);
@@ -452,6 +453,7 @@ function main() {
   buildCatalogHub();
   distributors.generate(write);
   const marketPages = markets.generate(write);
+  xrefpage.generate(write);
 
   buildStatic('specialties.html', 'specialties', {
     url: '/specialties.html',
@@ -625,6 +627,7 @@ function main() {
   push('/contact.html', '0.7', 'yearly', 'core');
   push('/distributors.html', '0.8', 'yearly', 'core');
   for (const u of marketPages) push(u, '0.8', 'monthly', 'core');
+  push('/cross-reference.html', '0.7', 'monthly', 'core');
 
   // The PDFs themselves. Google indexes PDFs and ranks them for the
   // "<specialty> instrument catalogue pdf" queries a buyer actually types;
@@ -670,7 +673,7 @@ function main() {
       .replace(/<div class="pagehead railpad">/g, '<div class="pagehead railpad" role="region" aria-label="Page heading">')
       .replace(/<section class="hero railpad">/g, '<section class="hero railpad" aria-label="Introduction">')
       .replace(/<div class="settable"><table>/g, '<div class="settable" tabindex="0" role="region" aria-label="Instrument list"><table>')
-      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=10"');
+      .replace(/\/assets\/js\/site\.js\?v=\d+"/g, '/assets/js/site.js?v=11"');
     // Several tables on one page need distinct names: use each one's heading.
     let lastH = '';
     const h2 = h1.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<div class="settable" tabindex="0" role="region" aria-label="[^"]*">/g, (m, head) => {

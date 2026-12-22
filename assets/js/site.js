@@ -523,6 +523,21 @@
     if (m) openSearch(decodeURIComponent(m[1].replace(/\+/g, " ")));
   }
 
+  /* For other page scripts (the cross-reference tool): add several lines to
+     the inquiry at once and open the drawer. */
+  window.OpixCart = {
+    add: function (items) {
+      (items || []).forEach(function (it) {
+        if (!it || !it.sku) return;
+        var q = Math.max(1, parseInt(it.qty, 10) || 10);
+        if (cart[it.sku]) cart[it.sku].qty += q;
+        else cart[it.sku] = { qty: q, name: it.name || it.sku, size: it.size || "" };
+      });
+      saveCart(); renderDrawer(); toast(T("added"));
+    },
+    open: function () { var o = $("cartOpen"); if (o) o.click(); },
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
     renderCount(); wireDrawer(); wireCatalog(); wireWhatsApp(); wireSearch();
     var mm = $("mobmenu");

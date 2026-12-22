@@ -149,7 +149,7 @@ ${overlays(true, lang)}
 ${langBar(lang, file)}
 ${sectionIndex(lang)}
 ${footer(lang)}
-${I.jsStrings(lang)}<script src="/assets/js/site.js?v=10" defer></script>
+${I.jsStrings(lang)}<script src="/assets/js/site.js?v=11" defer></script>
 </body>
 </html>
 `;
