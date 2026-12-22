@@ -12,6 +12,7 @@ const catalog = require('./catalog.js');
 const { DOWNLOADS } = require('./downloads.js');
 const sets = require('./sets.js');
 const distributors = require('./distributors.js');
+const markets = require('./markets.js');
 const I = require('./i18n.js');
 const langpages = require('./langpages.js');
 
@@ -450,6 +451,7 @@ function main() {
   buildIndex();
   buildCatalogHub();
   distributors.generate(write);
+  const marketPages = markets.generate(write);
 
   buildStatic('specialties.html', 'specialties', {
     url: '/specialties.html',
@@ -622,6 +624,7 @@ function main() {
   push('/about.html', '0.6', 'yearly', 'core');
   push('/contact.html', '0.7', 'yearly', 'core');
   push('/distributors.html', '0.8', 'yearly', 'core');
+  for (const u of marketPages) push(u, '0.8', 'monthly', 'core');
 
   // The PDFs themselves. Google indexes PDFs and ranks them for the
   // "<specialty> instrument catalogue pdf" queries a buyer actually types;

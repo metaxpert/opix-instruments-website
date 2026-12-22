@@ -166,7 +166,7 @@ ${['SS', 'AF', 'BS', 'DN', 'OR'].map(c => `    <a href="${P}/catalog-${c.toLower
     <a href="/contact.html">${T('f_quote')}</a>
     <a href="/downloads.html">${T('f_pdfs')}</a>
     <a href="/distributors.html">${T('f_dist')}</a>
-    <a href="/about.html#oem">${T('f_oem')}</a>
+${lang === 'en' ? '    <a href="/australia-new-zealand.html">Australia &amp; New Zealand</a>\n' : ''}    <a href="/about.html#oem">${T('f_oem')}</a>
     <a href="/specialties.html">${T('f_spec')}</a></div>
   <div><h3>${T('f_h_care')}</h3>
     <a href="/udi/ifu">${T('f_ifu')}</a>

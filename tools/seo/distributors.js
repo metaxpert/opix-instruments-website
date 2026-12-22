@@ -45,7 +45,7 @@ const MARKETS = [
     maker: 'No device licence is required for Class I devices; the obligation sits with the MDEL holder.',
   },
   {
-    market: 'Australia', law: 'TGA · Therapeutic Goods Act',
+    market: 'Australia', page: '/australia-new-zealand.html', law: 'TGA · Therapeutic Goods Act',
     holder: 'An Australian Sponsor — a local legal entity that submits the ARTG inclusion and carries the responsibility for the device in Australia.',
     maker: 'A Declaration of Conformity supporting the sponsor’s ARTG inclusion. Class I non-sterile, non-measuring devices are self-assessed.',
   },
@@ -99,7 +99,7 @@ function generate(write) {
     + '— the regulatory route, legal documents and appointment process, market by market.';
 
   const rows = MARKETS.map(m => `<tr>
-        <td class="mkt"><b>${L.esc(m.market)}</b><span>${L.esc(m.law)}</span></td>
+        <td class="mkt"><b>${m.page ? `<a href="${m.page}" style="color:inherit">${L.esc(m.market)}</a>` : L.esc(m.market)}</b><span>${L.esc(m.law)}</span></td>
         <td>${L.esc(m.holder)}</td>
         <td>${L.esc(m.maker)}</td>
       </tr>`).join('\n');
