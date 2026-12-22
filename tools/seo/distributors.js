@@ -30,7 +30,7 @@ const MARKETS = [
     maker: 'An EU Authorised Representative designated under Article 11 and named on the labelling, plus a EUDAMED SRN. Reusable surgical instruments are Class Ir, where a notified body assesses the reprocessing aspects.',
   },
   {
-    market: 'United Kingdom', law: 'UK MDR 2002 · MHRA',
+    market: 'United Kingdom', page: '/uk-ireland.html', law: 'UK MDR 2002 · MHRA',
     holder: 'MHRA registration as the importer, and a UK Responsible Person appointed for a manufacturer outside the UK.',
     maker: 'A UK Responsible Person. Great Britain continues to accept CE marked devices under the published transition.',
   },

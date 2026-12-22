@@ -68,6 +68,64 @@ const MARKET_PAGES = [
       ['How do we get a quotation?', `Send your list of catalogue numbers and quantities through the contact page or to ${SITE.email}. We reply with a formal quotation within one working day.`],
     ],
   },
+  {
+    file: 'uk-ireland.html',
+    name: 'UK & Ireland',
+    countries: ['United Kingdom', 'Ireland'],
+    title: 'Surgical Instruments Manufacturer — UK & Ireland Supply | Opix',
+    desc: 'Surgical, dental, orthopedic and podiatry instruments for UK and Irish distributors, private-label brands and NHS / HSE suppliers. ISO 13485, CE.',
+    h1: 'Surgical instrument manufacturer for the UK & Ireland',
+    intro: [
+      `Opix Instruments manufactures ${TOTAL_ITEMS.toLocaleString('en-US')} German-pattern surgical, dental and orthopedic instruments in Sialkot, Pakistan, under an ISO 13485 quality system, CE marked and FDA establishment registered. We supply UK and Irish distributors, wholesalers and private-label brands — directly from the factory, without a trading layer in between.`,
+      'Samples travel by air courier; stock orders by air freight or sea freight to Felixstowe, Southampton, London Gateway, Liverpool and Dublin. Quotations are FOB Karachi or CIF your port, with the commercial invoice, packing list and certificate of origin your customs broker needs.',
+    ],
+    buyers: [
+      ['Medical distributors & wholesalers', 'The full catalogue for hospitals, private surgical centres, GP and community supply, plus documentation packs for partners bidding NHS Supply Chain and HSE tenders.'],
+      ['Private label & OEM brands', 'Your brand laser-marked on the instrument, your packaging and part numbers — for a single line or a complete instrument range.'],
+      ['Dental supply companies', 'Extraction forceps, elevators, scalers, periodontal, restorative and orthodontic instruments, under our name or yours.'],
+      ['Veterinary suppliers', 'Surgical, orthopedic and dental patterns used in small-animal, equine and farm practice.'],
+      ['Podiatry & beauty', 'Nail nippers, cutters, files, curettes and dermal instruments for chiropody, podiatry and salon supply.'],
+      ['Decontamination & repair', 'Replacement instruments and complete procedure sets for CSSD teams and instrument repair services.'],
+    ],
+    links: [
+      ['uk-product-matrix.html', 'UK product & regulatory matrix'], ['catalog-ss.html', 'Surgical scissors'], ['catalog-af.html', 'Haemostatic forceps'],
+      ['catalog-dn.html', 'Dental instruments'], ['catalog-pd.html', 'Podiatry & nail instruments'], ['sets/', 'Procedure sets'],
+    ],
+    route: [
+      {
+        market: 'Great Britain', law: 'UK MDR 2002 · MHRA',
+        holder: 'A UK Responsible Person, who registers the devices with the MHRA, and an importer or distributor who verifies the CE marking and keeps traceability records. Great Britain continues to accept CE marked devices under the MHRA’s published transition arrangements.',
+        maker: 'The EU Declaration of Conformity, technical documentation, IFU and labelling. The UK Responsible Person is appointed by Opix together with the UK partner, or the partner’s own UKRP is used.',
+      },
+      {
+        market: 'Northern Ireland', law: 'EU MDR 2017/745 · MHRA',
+        holder: 'EU MDR rules apply under the Windsor Framework: a CE marked device, MHRA registration through a UK Responsible Person, and the importer obligations of the MDR.',
+        maker: 'The same CE documentation used for the EU, assessed with the partner product by product.',
+      },
+      {
+        market: 'Ireland', law: 'EU MDR 2017/745 · HPRA',
+        holder: 'The importer registers in EUDAMED and a distributor based in Ireland registers with the HPRA; both verify that each device is CE marked with a Declaration of Conformity and keep a complaints and traceability register (MDR Articles 13 and 14).',
+        maker: 'The EU Declaration of Conformity and technical documentation, and an EU Authorised Representative named on the labelling. Reusable surgical instruments are Class Ir, where a notified body assesses the reprocessing aspects.',
+      },
+    ],
+    routeNote: 'Confirm the route for your product list with a regulatory adviser before ordering. Our UK product & regulatory matrix shows, reference by reference, what is in CE scope for supply into Great Britain.',
+    steps: [
+      ['Send your list', 'Your company, the market (Great Britain, Northern Ireland or Ireland), the specialties and approximate volumes. Catalogue numbers or your current supplier’s codes both work.'],
+      ['Quotation and documents', 'A formal quotation within one working day, with ISO 13485 and CE certificates, the UK product matrix and specifications.'],
+      ['Samples', 'Samples by air courier against the references you care about, so your team and your customers can judge them in the hand.'],
+      ['Regulatory set-up', 'UK Responsible Person and MHRA registration for Great Britain; for Ireland, EUDAMED importer registration and HPRA distributor registration — agreed with you before the first order.'],
+      ['First order', 'Production, inspection and dispatch by air or sea, with full shipping documentation for your customs broker.'],
+    ],
+    faq: [
+      ['Do you supply surgical instruments to UK distributors?', 'Yes. We manufacture in Sialkot and supply UK distributors, wholesalers and private-label brands directly, quoted FOB Karachi or CIF a UK port.'],
+      ['Are your instruments accepted in Great Britain with a CE mark?', 'Great Britain continues to accept CE marked medical devices under the MHRA’s transition arrangements. Supply also needs a UK Responsible Person and MHRA device registration, which we arrange with our UK partner.'],
+      ['Can you make instruments under our own brand?', 'Yes. Your brand and part numbers are laser-marked on the instrument and your artwork goes on the packaging, for a single product line or across the range.'],
+      ['Can you help us bid NHS or HSE tenders?', 'We supply the documentation a distributor needs for a tender — certificates, specifications, material certificates and reprocessing instructions. The tender itself is bid by the UK or Irish distributor.'],
+      ['What does an Irish importer need?', 'Ireland follows the EU MDR: the importer registers in EUDAMED, distributors based in Ireland register with the HPRA, and both check the CE marking and Declaration of Conformity and keep complaints and traceability records. The HPRA is the competent authority.'],
+      ['What is the minimum order?', 'Most catalogue references start at 10 pieces. Stocked items ship in 2–4 weeks; procedure sets and private-label runs in 6–10 weeks.'],
+      ['How do we get a quotation?', `Send your list of catalogue numbers and quantities through the contact page or to ${SITE.email}. We reply with a formal quotation within one working day.`],
+    ],
+  },
 ];
 
 function page(m) {
