@@ -126,6 +126,59 @@ const MARKET_PAGES = [
       ['How do we get a quotation?', `Send your list of catalogue numbers and quantities through the contact page or to ${SITE.email}. We reply with a formal quotation within one working day.`],
     ],
   },
+  {
+    file: 'usa-canada.html',
+    name: 'USA & Canada',
+    countries: ['United States', 'Canada'],
+    title: 'Surgical Instruments Manufacturer — USA & Canada Supply | Opix',
+    desc: 'FDA-registered ISO 13485 maker of surgical, dental, veterinary and podiatry instruments for US and Canadian distributors and private-label brands.',
+    h1: 'FDA-registered surgical instrument manufacturer for the USA & Canada',
+    intro: [
+      `Opix Instruments manufactures ${TOTAL_ITEMS.toLocaleString('en-US')} German-pattern surgical, dental and orthopedic instruments in Sialkot, Pakistan, under an ISO 13485 quality system — FDA establishment registered and CE marked. We supply US and Canadian distributors, private-label brands, kit assemblers and repair companies directly from the factory.`,
+      'Every instrument can carry a GS1 UDI on its label for GUDID, and private-label buyers get their own brand and part numbers laser-marked. Samples travel by air courier; stock orders by air freight or by sea to New York / New Jersey, Savannah, Houston, Los Angeles / Long Beach, Vancouver and Montréal, quoted FOB Karachi or CIF your port.',
+    ],
+    buyers: [
+      ['Private-label instrument brands', 'Your brand and catalogue numbers laser-marked on German-pattern instruments, packed in your artwork with a UDI on every label.'],
+      ['Medical distributors & wholesalers', 'The full catalogue for hospitals, ambulatory surgery centers, physician offices and long-term care, with the documentation your GPO and VA submissions need.'],
+      ['Dental supply companies', 'Extraction forceps, elevators, scalers, periodontal, restorative and orthodontic instruments, under our name or yours.'],
+      ['Veterinary suppliers', 'Surgical, orthopedic and dental patterns used in small-animal, equine and large-animal practice.'],
+      ['Podiatry, dermatology & aesthetics', 'Nail nippers, cutters, curettes, comedone extractors, dermal punches and aesthetic instruments.'],
+      ['Repair, kits & CSSD supply', 'Replacement instruments for repair and reprocessing companies, and procedure sets built line by line for kit assemblers.'],
+    ],
+    links: [
+      ['catalog-ss.html', 'Surgical scissors'], ['catalog-af.html', 'Haemostatic forceps'], ['catalog-or.html', 'Orthopedic instruments'],
+      ['catalog-dn.html', 'Dental instruments'], ['catalog-pd.html', 'Podiatry & nail instruments'], ['sets/', 'Procedure sets'],
+    ],
+    route: [
+      {
+        market: 'United States', law: 'FDA · 21 CFR 807 · 21 CFR 820',
+        holder: 'An importer of record with a customs broker able to file FDA entry lines; distributors and private labelers that relabel take on their own FDA obligations.',
+        maker: 'FDA establishment registration and device listing, renewed every year, with a US Agent. Most hand-held reusable instruments are Class I and 510(k)-exempt. UDI labels and GUDID data from our GS1 system.',
+      },
+      {
+        market: 'Canada', law: 'Health Canada · SOR/98-282',
+        holder: 'A Medical Device Establishment Licence (MDEL) held by the importer or distributor.',
+        maker: 'No device licence is needed for Class I devices. Labelling in English and French, complaint handling and recall support from our quality system.',
+      },
+    ],
+    routeNote: 'Confirm the route for your product list with your regulatory adviser or customs broker before ordering. The summary above is where that conversation starts.',
+    steps: [
+      ['Send your list', 'Your company, market (USA, Canada or both), specialties and approximate volumes. Catalogue numbers or your current supplier’s codes both work.'],
+      ['Quotation and documents', 'A formal quotation within one working day, with our FDA registration details, ISO 13485 and CE certificates and specifications.'],
+      ['Samples', 'Samples by air courier against the references you care about, so your team can compare them with your current supplier.'],
+      ['Labels and registration', 'Your brand, part numbers and UDI agreed; device listing updated with FDA, or MDEL import confirmed for Canada.'],
+      ['First order', 'Production, inspection and dispatch by air or sea, with commercial invoice, packing list and certificate of origin for your customs broker.'],
+    ],
+    faq: [
+      ['Is Opix FDA registered?', 'Yes. Opix Instruments is an FDA-registered establishment. Most hand-held reusable surgical, dental and orthopedic instruments are Class I devices exempt from 510(k).'],
+      ['Can you make instruments under our own brand?', 'Yes. We laser-mark your brand and catalogue numbers on the instrument, pack in your artwork and print a UDI on every label, for a single line or a full catalogue.'],
+      ['Do your labels carry a UDI?', 'Yes. Our labelling system prints GS1 UDI barcodes and keeps the device identifier data needed for GUDID.'],
+      ['What does a Canadian importer need?', 'An MDEL from Health Canada. Class I instruments need no device licence; labelling must be available in English and French.'],
+      ['What is the minimum order?', 'Most catalogue references start at 10 pieces. Stocked items ship in 2–4 weeks; procedure sets and private-label runs in 6–10 weeks.'],
+      ['Do you supply veterinary, podiatry and dental instruments?', 'Yes. Dental, podiatry and dermatology instruments have their own catalogue sections, and the surgical and orthopedic ranges are used in veterinary practice as well.'],
+      ['How do we get a quotation?', `Send your list of catalogue numbers and quantities through the contact page or to ${SITE.email}. We reply with a formal quotation within one working day.`],
+    ],
+  },
 ];
 
 function page(m) {

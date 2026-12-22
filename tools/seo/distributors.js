@@ -35,12 +35,12 @@ const MARKETS = [
     maker: 'A UK Responsible Person. Great Britain continues to accept CE marked devices under the published transition.',
   },
   {
-    market: 'United States', law: 'FDA · 21 CFR 807',
+    market: 'United States', page: '/usa-canada.html', law: 'FDA · 21 CFR 807',
     holder: 'FDA registration as Initial Importer, renewed annually, and a customs broker able to file FDA entry lines.',
     maker: 'FDA establishment registration and device listing, renewed annually, and a designated US Agent. Most hand-held instruments in this range are Class I and 510(k)-exempt.',
   },
   {
-    market: 'Canada', law: 'Health Canada · SOR/98-282',
+    market: 'Canada', page: '/usa-canada.html', law: 'Health Canada · SOR/98-282',
     holder: 'A Medical Device Establishment Licence (MDEL) held by whoever imports or distributes.',
     maker: 'No device licence is required for Class I devices; the obligation sits with the MDEL holder.',
   },

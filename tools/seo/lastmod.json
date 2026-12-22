@@ -1,42 +1,46 @@
 {
  "/": {
-  "hash": "c32911c650f39b92970a9a40b00f9b68b18e3af0",
+  "hash": "d50a5041eb026b6a9826d85a6e29e16d18e9757b",
   "date": "2026-12-22"
  },
  "/catalog.html": {
-  "hash": "e07400734f66baa51824963509ca58751bf867ba",
+  "hash": "8aec71a0ef9747a334996bf89e900b5a86ceb2ff",
   "date": "2026-12-22"
  },
  "/specialties.html": {
-  "hash": "368fa94e7ce7242e1bfedd530eab7f3ed35a2d62",
+  "hash": "e2a887bc24ca1468480d94f910056fcd3041b8c3",
   "date": "2026-12-22"
  },
  "/downloads.html": {
-  "hash": "932036fe40ae785c651da4db3ac99083a7ae1d83",
+  "hash": "57e237c0ded5982f04f4c5ff796fdb772f636171",
   "date": "2026-12-22"
  },
  "/catalog-viewer.html": {
-  "hash": "a83b51edd6f98a32169ab3984cb2718489485046",
+  "hash": "6ed430054f320f1f73cf28d43e1c293d28446f85",
   "date": "2026-12-22"
  },
  "/about.html": {
-  "hash": "c28fd1ec82920682d52ed8719f71cf388364bd6f",
+  "hash": "071868422c86f65dbb4b409bd5c20eb8567d7d89",
   "date": "2026-12-22"
  },
  "/contact.html": {
-  "hash": "33a158712b5e065cf2086143d9ed0b2ae9773a68",
+  "hash": "30b1e7c27154eaacfce6057445b799ae9515e498",
   "date": "2026-12-22"
  },
  "/distributors.html": {
-  "hash": "2eaf37ca547e933fc39cd0267454305f5fbf91bf",
+  "hash": "e11a2a1b9439dbb530a9a959e021a863f8410a16",
   "date": "2026-12-22"
  },
  "/australia-new-zealand.html": {
-  "hash": "01d8f125113b433b5dcb3810ad7d72dbcbade4cc",
+  "hash": "ad8169b253f6a04a31d35403329fe150f3062ecc",
   "date": "2026-12-22"
  },
  "/uk-ireland.html": {
-  "hash": "1f2ba91aa89451d11aacc2b3c4656d2adce84a98",
+  "hash": "ab9edb763fafb70d8bf812e8f73485c059329627",
+  "date": "2026-12-22"
+ },
+ "/usa-canada.html": {
+  "hash": "4023da5f88e40b60322db89e6b369271e3e446cb",
   "date": "2026-12-22"
  },
  "/downloads/opix-sl-scalpels-knives.pdf": {
@@ -168,1351 +172,1351 @@
   "date": "2026-09-10"
  },
  "/sets/": {
-  "hash": "c7b589ff7df43a3af7f47081d21435f5c3757255",
+  "hash": "e975aabaf8c75be76d48c8d28925720c9c5530b0",
   "date": "2026-12-22"
  },
  "/sets/set-gs-001-major-surgery-set.html": {
-  "hash": "c6b693be97ff0d826885635a839e6a9df260dd41",
+  "hash": "69cead79573c748add76142ca11652ca0614870c",
   "date": "2026-12-22"
  },
  "/sets/set-gs-002-basic-laparotomy-set.html": {
-  "hash": "2b1babcc4386e51b6ed7202c8d5b2d1af5e17794",
+  "hash": "d1920f2c8b2dc22ba98a23cd340120e6cfff37da",
   "date": "2026-12-22"
  },
  "/sets/set-gs-010-minor-surgery-set.html": {
-  "hash": "af787b8c765a8718a775d052f5340aabe4cf89d4",
+  "hash": "7da000270584d5d9b35fb7e0f83576bd1ae25917",
   "date": "2026-12-22"
  },
  "/sets/set-lg-001-cholecystectomy-set.html": {
-  "hash": "4aa8f7a3efe5ca4c72d06762557dc41260824cf7",
+  "hash": "f397f64b83ca7369395db4654dfeef845a582cd6",
   "date": "2026-12-22"
  },
  "/sets/set-ga-001-bowel-resection-set.html": {
-  "hash": "a8ef24f1e77d185e6df6e0e2f8da06702e55009a",
+  "hash": "4590858e090fc6416e4cc99b4a919832056da2c7",
   "date": "2026-12-22"
  },
  "/sets/set-ob-001-caesarean-section-set.html": {
-  "hash": "34b6eec6720b683ddcdfc345e38457295556a4be",
+  "hash": "90bd4fee5c473ae8393a38f1010a75968f02bacc",
   "date": "2026-12-22"
  },
  "/sets/set-gy-001-abdominal-hysterectomy-set.html": {
-  "hash": "09628ebb80da81e177960067fe751d52c0dc1a6a",
+  "hash": "4f0035d6bbd22fbaba9c2149da267b6f0f0edee3",
   "date": "2026-12-22"
  },
  "/sets/set-gy-010-d-c-set.html": {
-  "hash": "8269187ca77aea92df7b31aa8637710fab16ee19",
+  "hash": "190c3ce8b53fec0eae60408ceadbac8f2f98734c",
   "date": "2026-12-22"
  },
  "/sets/set-tn-001-tonsillectomy-adenoidectomy-set.html": {
-  "hash": "a0cfce01566883dbc8324ab3706f5a24196228a7",
+  "hash": "0ddb944bee62b1e390e10b91fd73708a5df937d8",
   "date": "2026-12-22"
  },
  "/sets/set-rh-001-ent-smr-set.html": {
-  "hash": "361d5f0fcfa1c161ae988135a2ad2e63980d2ee7",
+  "hash": "8db2692c8dd7ff38d9bf4bd194b7a555e9fb6a5f",
   "date": "2026-12-22"
  },
  "/sets/set-tr-001-tracheostomy-set.html": {
-  "hash": "8a8010c1337739c420fa5f91202d5ecd595fb2e3",
+  "hash": "5c54e7939f884b6013f7486cb240cd9d72dd7141",
   "date": "2026-12-22"
  },
  "/sets/set-or-001-basic-orthopedic-set.html": {
-  "hash": "53c304ce4ea899c31fcb0f2b2026a20cae49ebae",
+  "hash": "852ebf9330a83967dde3f29dbeb466111eec8218",
   "date": "2026-12-22"
  },
  "/sets/set-bs-001-amputation-set.html": {
-  "hash": "da023aebc4eb24f5cadbbfd4097e22da4f343b80",
+  "hash": "04bc8a56df7d8a5d84579211016895dc967bdd60",
   "date": "2026-12-22"
  },
  "/sets/set-cv-001-thoracotomy-set.html": {
-  "hash": "10a2e160d35dec2d2241612cc2a88794bddb2148",
+  "hash": "b0083bc8bc0a60053f15f2def2a844edef14fe72",
   "date": "2026-12-22"
  },
  "/sets/set-cv-010-vascular-set.html": {
-  "hash": "1b357d5ae832672cec9593ca131d3497460556b1",
+  "hash": "7b555a7ba4dae57fed7dccadb07b45fa1ec2ec15",
   "date": "2026-12-22"
  },
  "/sets/set-ns-001-laminectomy-set.html": {
-  "hash": "9248b860963fea99ad6d7911fd331d6d1b10b361",
+  "hash": "780e09d1afd4af73f643794f114c6dd28f83aad9",
   "date": "2026-12-22"
  },
  "/sets/set-og-001-cataract-eye-micro-set.html": {
-  "hash": "29f414e5707d70f30bdb2dbf8afc81eb20cb5740",
+  "hash": "70fe080e125899f76d2a1691cd0a13b7b1515c39",
   "date": "2026-12-22"
  },
  "/sets/set-dn-001-dental-extraction-set.html": {
-  "hash": "76514daafc244c8b08e14aa8571e76fc4d410bd4",
+  "hash": "ec97770bb32bdb2664759682a523ceb5d5ee17f7",
   "date": "2026-12-22"
  },
  "/sets/set-su-001-suture-set.html": {
-  "hash": "4680bf143314ccecac83e3f903f085b6f2c88487",
+  "hash": "cf2f57ef82f4885b708c41fbee166065e2965437",
   "date": "2026-12-22"
  },
  "/sets/set-dr-001-dressing-set.html": {
-  "hash": "1fa3aaff1df526a134d142363d444c85679f9056",
+  "hash": "86b119d338618b336b4d47a2659ce38fee879fd4",
   "date": "2026-12-22"
  },
  "/catalog-sl.html": {
-  "hash": "4e4b3490fcfec9ff6f4d0b03e38d3764f39d7a02",
+  "hash": "ca9f23fe9b15cfbb1f4988665e5d6b6dfc7a8b2c",
   "date": "2026-12-22"
  },
  "/catalog-sl-scalpel-handles.html": {
-  "hash": "4b3eac8dd883342a51ea1f6d1ac2666a80d810de",
+  "hash": "298d2d75fedf06909329a8ae60952ca16007621d",
   "date": "2026-12-22"
  },
  "/catalog-sl-scalpel-blades.html": {
-  "hash": "39413ae65660cda15190214b9edf23c578dba90f",
+  "hash": "daab824742c5f130eda20bd2ed8384bb3db5e5f1",
   "date": "2026-12-22"
  },
  "/catalog-sl-micro-scalpel.html": {
-  "hash": "406d0c431ea3f2c41be06688c23636249931c06a",
+  "hash": "9c6d2eb05e0ccba14c7e050c6ecc4781dd7156f5",
   "date": "2026-12-22"
  },
  "/catalog-sl-operating-knives.html": {
-  "hash": "6cd45550c97bdb86f712e747363e7c7ebe3a6007",
+  "hash": "ce1c529bae015e2d724fdbf3afa7bcf6bf017af6",
   "date": "2026-12-22"
  },
  "/catalog-sl-post-mortem-knives.html": {
-  "hash": "56f7ea6d20acad28fe658efd87114aa9a114589e",
+  "hash": "ac2bf0de32a3270f4f63fa1782a5b12fdd123109",
   "date": "2026-12-22"
  },
  "/catalog-sl-amputation-and-resection.html": {
-  "hash": "5c39ad1fd1f1a0d33a76468a1891eefb542c9056",
+  "hash": "87eb955296abc90be19cff57ed93e5f56ddefa5c",
   "date": "2026-12-22"
  },
  "/catalog-sl-fistula-tonsil-and-razor.html": {
-  "hash": "95826086649cbbc91d63ea2946960a0180fbceb6",
+  "hash": "5be64150ece0842eeb7d4d43a27802f8c2023056",
   "date": "2026-12-22"
  },
  "/catalog-sl-dermatomes.html": {
-  "hash": "f56f285fded48f98b1504a9f61458386a1b662ae",
+  "hash": "a61b316e5d4728a9b0760f67be5c0a26edd8bc9e",
   "date": "2026-12-22"
  },
  "/catalog-sl-blade-holders-and-punches.html": {
-  "hash": "ed7889b0ecd1178eafc66ff40d4f1e960556fa8b",
+  "hash": "1dbddeb4700bf301082eb639e0585fd59d920d77",
   "date": "2026-12-22"
  },
  "/catalog-ss.html": {
-  "hash": "3bd67231a13583b697829de981d3a2a130e94eb8",
+  "hash": "99293b627ed69a0dcd29edb901d5c987435a9a8d",
   "date": "2026-12-22"
  },
  "/catalog-ss-operating-scissors.html": {
-  "hash": "cf0bfe07377f845d391d9ed5e777b3d85393cc1c",
+  "hash": "0823b76105cf66175f300a13e77b0652a3ae121a",
   "date": "2026-12-22"
  },
  "/catalog-ss-dissecting-scissors.html": {
-  "hash": "06862da7ed69c622cf20b7f85b49c1310664e64a",
+  "hash": "6eea50be806e2adb2ea298fe283c07fb658f4923",
   "date": "2026-12-22"
  },
  "/catalog-ss-micro-scissors.html": {
-  "hash": "315ea593d18d485903d323bc7c757b515e433cc5",
+  "hash": "b3345870a32174b219fa878ab580b1919a3d94b8",
   "date": "2026-12-22"
  },
  "/catalog-ss-vascular-scissors.html": {
-  "hash": "505efb841fe5982da691acc0411a45081bf8a12a",
+  "hash": "368f656354ee741f671335819f6569e14e22d789",
   "date": "2026-12-22"
  },
  "/catalog-ss-eye-iris-and-tenotomy.html": {
-  "hash": "247e58dd652bea6250f50c7d0d911274171d9d21",
+  "hash": "2e21d069f19e068bc51f1f8839859a578638a8dd",
   "date": "2026-12-22"
  },
  "/catalog-ss-gynecology.html": {
-  "hash": "0e5ca26c471e38da40ae14054144ff164124de69",
+  "hash": "f30413bb7635de280f0489f7fd304339d9e13abb",
   "date": "2026-12-22"
  },
  "/catalog-ss-ent-gum-and-dental.html": {
-  "hash": "d5e1c867018fb9331a1624ec7f322748915af764",
+  "hash": "3649a7289eb4041963e8deaad5d87db6a4993a38",
   "date": "2026-12-22"
  },
  "/catalog-ss-bandage-and-utility.html": {
-  "hash": "0bc5713f5fc3bf7db2cbb666be244f8f4f92a79a",
+  "hash": "c0c9324e00229b60363bbf77b2596a3fdfe9492e",
   "date": "2026-12-22"
  },
  "/catalog-ss-special-purpose.html": {
-  "hash": "b0a9445f3e085e384bc2257e6254cd34ac7fda54",
+  "hash": "a3bdcba4251ecfeb1dbb707eac026d53af6e61e3",
   "date": "2026-12-22"
  },
  "/catalog-fr.html": {
-  "hash": "118ba283d8a39c75ab8b235d99b4fadc460ed78e",
+  "hash": "9037c58e074c1f203d098eeed1fbd22d9756830f",
   "date": "2026-12-22"
  },
  "/catalog-fr-dissecting-forceps.html": {
-  "hash": "e31c8ebd5b88513b1e3d9b0ef79bb6c0f57eb8b6",
+  "hash": "d9577542e237e22bf103e094e130124e029f310a",
   "date": "2026-12-22"
  },
  "/catalog-fr-tissue-forceps.html": {
-  "hash": "35588fbf47fae648b16f95b7a521116e0f9b9bc5",
+  "hash": "13d130ca6ef0de9304e29e0e3e152fee3cbbf300",
   "date": "2026-12-22"
  },
  "/catalog-fr-jeweler-type.html": {
-  "hash": "d7e4820a4c4c3e3032010aa46ffd1e600e917564",
+  "hash": "eaabd4c989be72649f3d999ac48d4be5a9c53c85",
   "date": "2026-12-22"
  },
  "/catalog-fr-splinter-forceps.html": {
-  "hash": "48fa77273cfa72cc2f861844d0f3a6504f13e6dd",
+  "hash": "d65c62fe234c5d913ddf58bae40e3f7986fe232f",
   "date": "2026-12-22"
  },
  "/catalog-fr-grasping-forceps.html": {
-  "hash": "74fc81fecdc82f00ce0fd77982ce107027fd23cc",
+  "hash": "f234cb3351983be64dff21fdbecac4268a992ed8",
   "date": "2026-12-22"
  },
  "/catalog-fr-vascular-forceps.html": {
-  "hash": "b76975c581e52d8ea858c075a3c2b9575d3bbeed",
+  "hash": "88e034fd9091516fc6cc0e344e88130097493906",
   "date": "2026-12-22"
  },
  "/catalog-fr-eye-surgery-forceps.html": {
-  "hash": "cd783d2726996e7a90520e87f0ed4e9b7e3b1711",
+  "hash": "aaeb30d294ea1d1a8a57adb086d068484b72534e",
   "date": "2026-12-22"
  },
  "/catalog-fr-micro-forceps.html": {
-  "hash": "e499d4c04fae91628e3ef9833fa47a22daea5d84",
+  "hash": "94077a0b15b3249f889b5cef782a2a948c5d1456",
   "date": "2026-12-22"
  },
  "/catalog-af.html": {
-  "hash": "e304d3d933e439822b123775e572b1a5c764bfd3",
+  "hash": "3ee9fc99fb55727ca0890a505dc991f25b711a93",
   "date": "2026-12-22"
  },
  "/catalog-af-approximators.html": {
-  "hash": "1a5ea8bb6283b7ec73309abf14c86d0adf235389",
+  "hash": "4fc565eed1e8eec861519fa46931b16b3750a583",
   "date": "2026-12-22"
  },
  "/catalog-af-mini-vessel-clips.html": {
-  "hash": "fa501fcf6a40ca23028ab5f8db23564a58b0cbb0",
+  "hash": "67836d8d8e5146519143674cca529e9104d272fb",
   "date": "2026-12-22"
  },
  "/catalog-af-bulldog-clamps.html": {
-  "hash": "f5e24f8ce81d447fdcb2aa1e056c6d7902bb4197",
+  "hash": "d796f46801a987fff727c829e97f64939ea1d744",
   "date": "2026-12-22"
  },
  "/catalog-af-haemostatic-forceps.html": {
-  "hash": "1abcd45aa1327575c728b137cf5f2a8bda88e6cc",
+  "hash": "517ad7d61871311554b196a0d117d3bcc1bed89b",
   "date": "2026-12-22"
  },
  "/catalog-af-dissecting-and-ligature-forceps.html": {
-  "hash": "e09760ba709039f2c681901dbd3147bc3c6ee612",
+  "hash": "f58c2962ba5e59f6550da36ea0f28a9b1c9eb38b",
   "date": "2026-12-22"
  },
  "/catalog-af-bile-duct-clamps.html": {
-  "hash": "1d007ad0fdb554641bddfc08ff9948fe010817ca",
+  "hash": "715e6c5a36f123903880f37b71c5881f881a505d",
   "date": "2026-12-22"
  },
  "/catalog-af-kidney-pedicle-clamps.html": {
-  "hash": "8d382c930016181e60230b502b295280952ead68",
+  "hash": "9f5096fcda8eb528feeace80c8501ee2f47ca119",
   "date": "2026-12-22"
  },
  "/catalog-af-hysterectomy-forceps.html": {
-  "hash": "4ee8414e0fbaaf6af74adf0a3fbbf3f7d46ec719",
+  "hash": "1adae44e6ad7f42293a442b3bad15502910edbe6",
   "date": "2026-12-22"
  },
  "/catalog-af-peritoneum-forceps.html": {
-  "hash": "a3ddc78962b3a7e9eb2099b84f80f982c588b77e",
+  "hash": "e12c015830fb43873a0f0186c3c643a484970204",
   "date": "2026-12-22"
  },
  "/catalog-af-towel-clamps.html": {
-  "hash": "07c8e90cd0742d64531b485499aec32815bf6424",
+  "hash": "1ab5a3f8ed06f6f06230b9bc015fd71e63126d45",
   "date": "2026-12-22"
  },
  "/catalog-af-tubing-clamps.html": {
-  "hash": "94db4fcae2034fb10788e05ebbcb0d5c0cfe4a83",
+  "hash": "a900d15e218c1ef08e20edd9b93e814205d5a8d2",
   "date": "2026-12-22"
  },
  "/catalog-cs.html": {
-  "hash": "588d8977354f0aaf587b03dfaf3e3f2d4c8fc5c9",
+  "hash": "be77df240bca4545e261cdfe91890c98f83cdabc",
   "date": "2026-12-22"
  },
  "/catalog-cs-dressing-forceps.html": {
-  "hash": "a053a543f86e7055c48de665d66e626f4ae7f267",
+  "hash": "e8d91e609fdefbb237ecd9f57b105b02b0e34521",
   "date": "2026-12-22"
  },
  "/catalog-rt.html": {
-  "hash": "095ec996cc505216d516f73e5c25709aad034d78",
+  "hash": "9d30d20869ed19bf721aec9bfe294d4e8870402f",
   "date": "2026-12-22"
  },
  "/catalog-rt-micro-hooklets.html": {
-  "hash": "d0a9c19a2ce108d6b61d47cf2fa75e6899eee308",
+  "hash": "1a9fdbfe82ecb9cb3357383f7606b6c7e2994728",
   "date": "2026-12-22"
  },
  "/catalog-rt-skin-hooks.html": {
-  "hash": "a647606d79b0527aab43754e207a997fd2a0c6ac",
+  "hash": "89fd0246bf09218d04dad362ad01580b73822da5",
   "date": "2026-12-22"
  },
  "/catalog-rt-nerve-hooks.html": {
-  "hash": "ed91e8abe781aaefc9a0e6efa03eefbcbd5d00a0",
+  "hash": "5b52aff3211ab3e554c78fd55ac36a24cddf35dd",
   "date": "2026-12-22"
  },
  "/catalog-rt-hooklets.html": {
-  "hash": "903ea5448f4f82fe447bc70587e8b6977c66b2bb",
+  "hash": "597f6b77ccf1c9ecd5c0554c4351504bde89f91c",
   "date": "2026-12-22"
  },
  "/catalog-rt-saddle-hooks.html": {
-  "hash": "4128757e69cce857e3df85a83e028c7cf69a3485",
+  "hash": "d080028efdb58ce98f8d326dd4f135a107b2223a",
   "date": "2026-12-22"
  },
  "/catalog-rt-retractors.html": {
-  "hash": "cea73df5f81c534d3fa7191826ef709c17e12436",
+  "hash": "4a198d1710e063a8994e17d314c7cea814498bee",
   "date": "2026-12-22"
  },
  "/catalog-rt-abdominal-spatulas.html": {
-  "hash": "ff6c49538b43add857629d8e9d1412788ea9100e",
+  "hash": "0d7c25d33e56c0357ca219f99d45f3befc170598",
   "date": "2026-12-22"
  },
  "/catalog-rt-wound-spreaders.html": {
-  "hash": "58e4ff768b23dc051a21f99b238dc8d20f22511c",
+  "hash": "9a0a161ae7268f9fae17ea4cbc75985376b0f306",
   "date": "2026-12-22"
  },
  "/catalog-rt-abdominal-retractors.html": {
-  "hash": "cb83751b818b0027f4a3dea014e1cdf569f092da",
+  "hash": "db71dc53c85b0dbb4e8fd874aeacdd92119df4a8",
   "date": "2026-12-22"
  },
  "/catalog-rt-laminectomy-retractors.html": {
-  "hash": "94794d4436a3ada494e9e82e18540103078e6eda",
+  "hash": "9898a6c776b142b4bbe57cfa13d86781152877cd",
   "date": "2026-12-22"
  },
  "/catalog-pb.html": {
-  "hash": "9f422b8e0dda21832fe43e1ab9d3eaf7c734cfe5",
+  "hash": "02498e768a31547765d71c15400f759a171e4d1b",
   "date": "2026-12-22"
  },
  "/catalog-pb-probes.html": {
-  "hash": "e48bc1ae48577741da765248a12af4e003e11d3b",
+  "hash": "2b1537c89e7ef3719ee518c020ccfc199e9191b9",
   "date": "2026-12-22"
  },
  "/catalog-pb-fistula-probes.html": {
-  "hash": "9f3baa7ff5f989fee1706c14a9199eb0497dcc77",
+  "hash": "44ca025f2965272c9109972a8b3c8a70c5d3433b",
   "date": "2026-12-22"
  },
  "/catalog-pb-varix-instruments.html": {
-  "hash": "615a3987c4f71af18f83661c6c592c11448f59f9",
+  "hash": "5efadaeb0fd3cd757fd8f59be051cc6ae648eadc",
   "date": "2026-12-22"
  },
  "/catalog-pb-ring-strippers.html": {
-  "hash": "9bf3ed3e8174e478a9524ab1c810b521d95c964d",
+  "hash": "19824c65bd768137df6e70a53662d625a148fb80",
   "date": "2026-12-22"
  },
  "/catalog-pb-cotton-applicators.html": {
-  "hash": "b853b176a8af5e8603b8e0b3c442ff5c4a637d97",
+  "hash": "4702a772f8f68b27a16af85c902bffe9168c25bc",
   "date": "2026-12-22"
  },
  "/catalog-dg.html": {
-  "hash": "9a4b9e72b7aed715c574a58640e6ca416331a96b",
+  "hash": "5cca17a7266c5d734b4f84dbbb2b4e7b0a045c9e",
   "date": "2026-12-22"
  },
  "/catalog-dg-percussion-hammers.html": {
-  "hash": "f2f2d70b5d2954c5a29cca6a7dfc4a8acda1059e",
+  "hash": "c2db32f786c3c8e8fcd5a997e789863a062a1dd8",
   "date": "2026-12-22"
  },
  "/catalog-dg-stethoscopes.html": {
-  "hash": "c47c6ec4660b9ad46158c42ccb61bc78ab4ac5a6",
+  "hash": "57abe10aed4e032132ef8e66412c1579cf621583",
   "date": "2026-12-22"
  },
  "/catalog-dg-diagnostic-set.html": {
-  "hash": "378e7d300b4fe8614d93242b369b75bd17d532b6",
+  "hash": "89287f4d4b7fef6f16b869e191d23ed780130266",
   "date": "2026-12-22"
  },
  "/catalog-dg-calipers.html": {
-  "hash": "a909c820cd2260ea6ad84e6a907886ac3915b4cb",
+  "hash": "2c3e5ae4bd98b0e3cdbf8ecbec9839ee100a926f",
   "date": "2026-12-22"
  },
  "/catalog-ts.html": {
-  "hash": "c3721fa77c2d27f407438ecc396fba7c3993dcf3",
+  "hash": "d84326a48ca220df1559ab2d7e9a120eb674387c",
   "date": "2026-12-22"
  },
  "/catalog-ts-trocars.html": {
-  "hash": "4f34af73844751c99f0b027f66fcdc154d39dd19",
+  "hash": "6659fc6308ceb65fd9a72de96a217a9c71e01d4c",
   "date": "2026-12-22"
  },
  "/catalog-ts-suction-cannulas.html": {
-  "hash": "dd1da915d5c1058bbe80c85c61392e2caf3157f2",
+  "hash": "6e9f5d4e522969218e127b507819bfd63e790bac",
   "date": "2026-12-22"
  },
  "/catalog-ts-suction-tubes.html": {
-  "hash": "5672b6444763cbb34732fed02d8c9b53a4db4750",
+  "hash": "c16518449b20fe0720b4e707a4b862b479d0586e",
   "date": "2026-12-22"
  },
  "/catalog-ts-special-needles.html": {
-  "hash": "4b8b72c621a044795daf0de9cdd22dd58ab612b1",
+  "hash": "d5f766542d19bd54731843256ce205d444d51e8b",
   "date": "2026-12-22"
  },
  "/catalog-ts-vessel-irrigation-cannulas.html": {
-  "hash": "6568428403b7642e2569f0c5d7d34798e0113568",
+  "hash": "5e3158d83ccbd1de175b55c802119e8a2a61bedf",
   "date": "2026-12-22"
  },
  "/catalog-ts-guide-needles.html": {
-  "hash": "1ab4f8691619142a51c288619431650d4a4422f8",
+  "hash": "9c47a5dcf8dadfff060e5d5f59df8051580f0590",
   "date": "2026-12-22"
  },
  "/catalog-su.html": {
-  "hash": "e35b320abe568fcf56ac965be00b19b4c0305fdd",
+  "hash": "d0e10f8f09be214dd4185f8c2e9eae6b4c89cfd9",
   "date": "2026-12-22"
  },
  "/catalog-su-needle-holders.html": {
-  "hash": "2969348bfffb19d05975d846ff43b83e2395a4dd",
+  "hash": "c64f3981fc0969dfecef9540553f87922e5bf47e",
   "date": "2026-12-22"
  },
  "/catalog-su-micro-needle-holders.html": {
-  "hash": "0bd477738166d44e40a5df7dcc0580c03a2133a1",
+  "hash": "f7ebaff9d827f92cfd8e328cf976667c6ab455b3",
   "date": "2026-12-22"
  },
  "/catalog-su-ligature-needles.html": {
-  "hash": "caac3a4d07633025a62f6a7a5219892951ffa37b",
+  "hash": "eecc9d205b3951fdc048ddd4660898c12ebf83a2",
   "date": "2026-12-22"
  },
  "/catalog-su-ligature-conductors.html": {
-  "hash": "af240ff62adb3d6d5e11e1014319da090bf3b61e",
+  "hash": "15788dfebb184c2a57105c01d9783905890acfd5",
   "date": "2026-12-22"
  },
  "/catalog-su-clip-applying-forceps.html": {
-  "hash": "2940d4da0873cd2c5f222de8f3926b28895d9096",
+  "hash": "018a735511eb79129ee226e15dc4285d695f1d93",
   "date": "2026-12-22"
  },
  "/catalog-dr.html": {
-  "hash": "fa326b80683a2362c260043d0daa3bbc10e7b411",
+  "hash": "f94cbef9d161914ca5dfd7a16803c9619d658684",
   "date": "2026-12-22"
  },
  "/catalog-dr-plaster-shears.html": {
-  "hash": "0c14902ba93527cd358ef2745bada97bc98b5309",
+  "hash": "efb36c26b8d48345e7a646fe1c2b713bf78e4e3a",
   "date": "2026-12-22"
  },
  "/catalog-dr-plaster-spreaders.html": {
-  "hash": "32cdc3f1619197ce1734bac08a9bba78551ee568",
+  "hash": "1ce5ee299ffd404720ca00043134749cd7c33e69",
   "date": "2026-12-22"
  },
  "/catalog-dr-hollowware-and-sterilization-trays.html": {
-  "hash": "937d4a51564a2855f771195bad0b5386f09d3f82",
+  "hash": "00eec5779768cc60b200476fcf1d5513ab326662",
   "date": "2026-12-22"
  },
  "/catalog-bs.html": {
-  "hash": "821513106044311c0df47910c8ec6d867413db61",
+  "hash": "c5b404edd08d8c8f567ccb391dfdd000c9a253a6",
   "date": "2026-12-22"
  },
  "/catalog-bs-amputation-saws.html": {
-  "hash": "403b600006469be04e747eff4e78ad99158a55fd",
+  "hash": "b75240a3f53d95c5a740d03d7c8f0d22ef6d89a4",
   "date": "2026-12-22"
  },
  "/catalog-bs-battery-drilling-unit.html": {
-  "hash": "b427f6ad07dfbf4e94dbe6a9273d59f4865cba1b",
+  "hash": "91387678a908132f1c533581652281b53ed11203",
   "date": "2026-12-22"
  },
  "/catalog-bs-hand-drills.html": {
-  "hash": "94a5ccb21197558587d7150a26f179446439f9dc",
+  "hash": "d31074a5d4b8b469f65763ff3d0c7aaa39b70dd0",
   "date": "2026-12-22"
  },
  "/catalog-bs-twist-drill.html": {
-  "hash": "365aaf60bbeaea87a61d4de8bbf50aab10f21072",
+  "hash": "9eda48b392850413bce9f917d19c1f42f88212bb",
   "date": "2026-12-22"
  },
  "/catalog-bs-wire-tightener.html": {
-  "hash": "7590aa1ac591f2a50e82a3bab7c2064397b17ce2",
+  "hash": "26b250b18c5b0f7420a7268411d2fba4d0a12042",
   "date": "2026-12-22"
  },
  "/catalog-bs-extension-bows.html": {
-  "hash": "823ec9dca29a1af4865ebbbbfacf02780162d0f2",
+  "hash": "9eb8f28348f838d410b1ebeac7402f222618ac4b",
   "date": "2026-12-22"
  },
  "/catalog-bs-wire-drills.html": {
-  "hash": "eea8d516dae69c91a3cf35ca48dd6f5d5c503796",
+  "hash": "0cde7d9ab0414950ed3abb5380c5798e9607e5e4",
   "date": "2026-12-22"
  },
  "/catalog-bs-wire-twisting-forceps.html": {
-  "hash": "87b2d03a6ab4c01bb9254533d2998745befd9e12",
+  "hash": "3d364f3e9556bec4e062f9a66601774894e7ccf9",
   "date": "2026-12-22"
  },
  "/catalog-bs-flat-nose-pliers.html": {
-  "hash": "3f4ce07ac9f3217065d8c9a357d9bc4624919322",
+  "hash": "bf6b83e1916e4390c33dd0fd73475c8dc7717cc4",
   "date": "2026-12-22"
  },
  "/catalog-bs-wire-cutting-pliers.html": {
-  "hash": "edd116d793de06bb9d3f73825c68f5fe2e483452",
+  "hash": "15929e1cae397a3e7d18fda7d3983d6b9cab027e",
   "date": "2026-12-22"
  },
  "/catalog-bs-autopsy-instruments.html": {
-  "hash": "7822b3d3a3143903673e37511075d714cd95c8e2",
+  "hash": "6ebf52d842720070cc92b69390bd220a64381327",
   "date": "2026-12-22"
  },
  "/catalog-bs-bone-chisels.html": {
-  "hash": "6c80f7f8cb9e838365382e4867466dd0c51f0183",
+  "hash": "86e3ccee681a2b2559181ac6a3439b13e1c65f9e",
   "date": "2026-12-22"
  },
  "/catalog-bs-osteotomes.html": {
-  "hash": "60fee18730c6a1b653f120c9e9819a1215df6517",
+  "hash": "2b0c6f282b7bd28cf2a1808c9df342ef38cdc084",
   "date": "2026-12-22"
  },
  "/catalog-bs-gouges.html": {
-  "hash": "c27469be81bfa78b440f967e5782cd35254ce7ad",
+  "hash": "40c640d4bca292471cdd4ef1ea440dc6845b9abc",
   "date": "2026-12-22"
  },
  "/catalog-bs-tampers.html": {
-  "hash": "758e9f9be178283b590d01a2564fccb0367b7c2b",
+  "hash": "e7bf0e32435d308b7da40a30eda1f53f3b4e4b89",
   "date": "2026-12-22"
  },
  "/catalog-bs-mallets.html": {
-  "hash": "b97620dbd9d2a054f99cecce553b7b73ccf83139",
+  "hash": "5f64bfa227404f58f92517d2b9a432e8426e23b7",
   "date": "2026-12-22"
  },
  "/catalog-bs-bone-curettes.html": {
-  "hash": "2bb0666fe99b7c8b2c0b7f017348c5305d3db012",
+  "hash": "bf53900d3b792beea0086ba6dcfa93cdd7820fd5",
   "date": "2026-12-22"
  },
  "/catalog-bs-periosteal-elevators.html": {
-  "hash": "a5fd306e92a2cc5696c91416aa83a87124a4e863",
+  "hash": "3656d80c1b94db29c6c93e140d7887f1a4b89f4b",
   "date": "2026-12-22"
  },
  "/catalog-bs-bone-levers.html": {
-  "hash": "b58deba6382f9b3cd3c775436bb5f8f3c05a7443",
+  "hash": "e677c8a41a62402f540a4f5295c4c24eca6a032a",
   "date": "2026-12-22"
  },
  "/catalog-bs-knee-retractors.html": {
-  "hash": "32e3e3ef43cd13188e5ede49357ceeec5eb24da0",
+  "hash": "2866e68d3f262f1474afc930b6fb31e79785aaf9",
   "date": "2026-12-22"
  },
  "/catalog-bs-meniscus-knives.html": {
-  "hash": "9c45008ac4878105c9d28fa310db78266b0f502c",
+  "hash": "2ea03bfb04fdd70fddf4b2dd5dd85cbb00c83108",
   "date": "2026-12-22"
  },
  "/catalog-bs-tendon-strippers.html": {
-  "hash": "e367d5a3686022345444840cac5c2457602f0f96",
+  "hash": "2c7f24ce53475400d20f0750f45fa8f66de4f669",
   "date": "2026-12-22"
  },
  "/catalog-bs-tendon-holding-forceps.html": {
-  "hash": "00447c65ca9e75116a68d5557e69f1442f25c34c",
+  "hash": "d23dd826dbd224b527a39088c08748a407ebd710",
   "date": "2026-12-22"
  },
  "/catalog-bs-reposition-forceps.html": {
-  "hash": "a64d166b8e4e34a9a5657ffadfe4521a6cacb0bb",
+  "hash": "6b932dd7661314eae8c28197c7c15e2bbe8f24ce",
   "date": "2026-12-22"
  },
  "/catalog-bs-bone-holding-forceps.html": {
-  "hash": "7b12cfecce7e3abf7afdd7859e9a38bac0e9277d",
+  "hash": "adf344e726450cf5f3ea7fd39cd447af13ef05f5",
   "date": "2026-12-22"
  },
  "/catalog-bs-bone-rongeurs.html": {
-  "hash": "3d9f27770320af32ecb33c9aed43138b267cb2c0",
+  "hash": "8e0fc7d2354ae141e28632c6078b8bb6164f959e",
   "date": "2026-12-22"
  },
  "/catalog-bs-bone-cutting-forceps.html": {
-  "hash": "1325d9f64779296d9c4eae26194d5b5d10148251",
+  "hash": "0657568cd9ff4a43bf7b73dad234c0a7e70077ae",
   "date": "2026-12-22"
  },
  "/catalog-bs-hand-restrainer.html": {
-  "hash": "c2845b28d70d3a8f118b693b8bd32553d24d51e3",
+  "hash": "85028ec19e6105af73230964018c3ee19981d755",
   "date": "2026-12-22"
  },
  "/catalog-bs-finger-ring-saws.html": {
-  "hash": "8dc3347db2eb789d48dad3182156eb7553c7ecab",
+  "hash": "5d5c8d83f101ef2af9cebf172fd7acf2fe196520",
   "date": "2026-12-22"
  },
  "/catalog-cv.html": {
-  "hash": "e775f43db0c2df5960263e2b07ea768c668aa5e4",
+  "hash": "8139bbe3ce89efec006ec8b020fd7f1e90a9f838",
   "date": "2026-12-22"
  },
  "/catalog-cv-rib-shears.html": {
-  "hash": "63d0ed8ca5407a2f9bd7773ecbbea535f06b392f",
+  "hash": "417597540500cd67e2011816d3f2d9ac5332e1cf",
   "date": "2026-12-22"
  },
  "/catalog-cv-rib-retractors.html": {
-  "hash": "ae983ced888a39195d9ca01d020a3f8dcaff3c18",
+  "hash": "d8364667e0a45aa8a66a8cf40ba6fe0746d0c55f",
   "date": "2026-12-22"
  },
  "/catalog-cv-rib-contractors.html": {
-  "hash": "2698c70dec59449f36e1f457312ff99345c89a8f",
+  "hash": "6559e0dc801086b3dc91814231c7dba0cb0d7b7f",
   "date": "2026-12-22"
  },
  "/catalog-cv-bronchus-clamps.html": {
-  "hash": "d9962a2a484bd43571316aa430e5eb7eff6bbfa6",
+  "hash": "00083f3381068308da173c2110e097fa42e7441f",
   "date": "2026-12-22"
  },
  "/catalog-cv-bulldog-clamps.html": {
-  "hash": "df79336b6617ff191824efb141eaea4a961f7753",
+  "hash": "4d7b9f4a70db7b923d00e94955ee452d37a344d3",
   "date": "2026-12-22"
  },
  "/catalog-cv-cardiovascular-clamps.html": {
-  "hash": "7e57dec2031a688cb1ade7fa8af80f39ba679916",
+  "hash": "2a6b2eab9e935fb7e827dfd6dd122a8dfa3fe2a3",
   "date": "2026-12-22"
  },
  "/catalog-cv-vascular-dilators.html": {
-  "hash": "a1e6d656559c6adbc937a0e15aa56dae2b481f5e",
+  "hash": "a3810302fcf9bc3e583624156763ace0b7f1dc31",
   "date": "2026-12-22"
  },
  "/catalog-cv-tunneling-set.html": {
-  "hash": "fdcdcb53194188a8dbc4034e99420a64bde1c1a2",
+  "hash": "d616736f301a8cd380bd490717f82e353b98a179",
   "date": "2026-12-22"
  },
  "/catalog-cv-intima-spatulas.html": {
-  "hash": "0f84b7897c8a1797373f15df9c292d8efed5604f",
+  "hash": "ac66c1027a6231f06fc303f4aed1874673371ee9",
   "date": "2026-12-22"
  },
  "/catalog-ns.html": {
-  "hash": "586b0ee436eccdfd71993c193ca47d337b563c12",
+  "hash": "b417a1d66feb0f1b9f758394c20bb563215efa98",
   "date": "2026-12-22"
  },
  "/catalog-ns-self-retaining-brain-retractor.html": {
-  "hash": "877ea8a371de1d9ea16433679ea25be36a6edbc1",
+  "hash": "f9c1418ffaeb1d258086fb80518c74028d6a0dc9",
   "date": "2026-12-22"
  },
  "/catalog-ns-vertebral-distractor.html": {
-  "hash": "9243c4cf17d05d967f223ec6c3be567fd1af750e",
+  "hash": "101d7666b45a804bbeb6ad31f54acdaf72d3dbaf",
   "date": "2026-12-22"
  },
  "/catalog-ns-wire-saws.html": {
-  "hash": "3b050bf42e2bf89ad561cee277d5fb8e760012b1",
+  "hash": "aa8577fd6d84bc302dbf89d53de4e731c5d53db1",
   "date": "2026-12-22"
  },
  "/catalog-ns-skull-traction-tongs.html": {
-  "hash": "0a1e4ce00b9b959789d7a766b06ea02390ef0e20",
+  "hash": "312fd83914657e5ab61e3049bfe347882ee21ece",
   "date": "2026-12-22"
  },
  "/catalog-ns-dura-dissectors.html": {
-  "hash": "2c837ef3bb25cd774d5449833d34fdc74f323328",
+  "hash": "f829995734dbe8096f007d646e06915396f49986",
   "date": "2026-12-22"
  },
  "/catalog-ns-nerve-root-retractors.html": {
-  "hash": "34c23702de08a9d08245fd34373a9cc22987869a",
+  "hash": "3069f2d242b15c484a055990b60a68c1597da5ec",
   "date": "2026-12-22"
  },
  "/catalog-ns-brain-spatulas.html": {
-  "hash": "e4145e16c3c0659597fde4c10f674662257c4ef1",
+  "hash": "7f08eb350a0b6e0642e87d6ed74cec0570883b32",
   "date": "2026-12-22"
  },
  "/catalog-ns-nerve-hooks.html": {
-  "hash": "a8a3ed7c082c981c7045f1373c180cca6bcb8c6e",
+  "hash": "816c8fe799f46e00f2c06d6fc4768d876b4840ab",
   "date": "2026-12-22"
  },
  "/catalog-ns-dura-knives.html": {
-  "hash": "7df8168ce5b39c2cee5e607dfcbb2150cd820900",
+  "hash": "abb6f3aff5130ca3bb3860f6a2c78fdf457dbba5",
   "date": "2026-12-22"
  },
  "/catalog-ns-laminectomy-punches.html": {
-  "hash": "25c740ce4179dd66c76e11681102520c612d5b90",
+  "hash": "7c9ce0cef4ca4b0361c78fc22f2374381a7d2073",
   "date": "2026-12-22"
  },
  "/catalog-ns-micro-neuro-instruments.html": {
-  "hash": "78f3aef9441ec314f43c01ac17ed50eabbb04b19",
+  "hash": "7793db8e8b66405e1897be230b569a0685091d94",
   "date": "2026-12-22"
  },
  "/catalog-og.html": {
-  "hash": "649895605cb076944346619bead551185de828f8",
+  "hash": "3bd00f2916d1fb04e149ef9746437574588b779b",
   "date": "2026-12-22"
  },
  "/catalog-og-eye-speculum.html": {
-  "hash": "7f3e4604668e365c3d9b2f461d05d76b91c63c72",
+  "hash": "c8ddc86848d98e88ecfe0995a5edf138c9886169",
   "date": "2026-12-22"
  },
  "/catalog-og-scleral-fixation-ring.html": {
-  "hash": "e33af5e1b43f1e22b9ab4fdde3e3e30198002f84",
+  "hash": "e9535d3717d4d5fa470423bbf24b0d87db90d112",
   "date": "2026-12-22"
  },
  "/catalog-og-eyelid-retractors.html": {
-  "hash": "ab76ec6485cb351e31c9b94ad261cdb1970c6da8",
+  "hash": "545d6ccb022305d97efb65ec288ced7ffac1843e",
   "date": "2026-12-22"
  },
  "/catalog-og-keratome.html": {
-  "hash": "d1c7dfd993b063db2aa076ba4fb5a57eb532f79e",
+  "hash": "e3b35a967615457f5238ed7f676378c5d1a190bd",
   "date": "2026-12-22"
  },
  "/catalog-og-corneal-knives.html": {
-  "hash": "4140a906295b618c3f342a1c253a077743eb77be",
+  "hash": "f37ee4c94daf15a2d752331cd2c3ab7f5b6594fd",
   "date": "2026-12-22"
  },
  "/catalog-og-diamond-knives.html": {
-  "hash": "d70dabc19a99141cb21c7edf64e4b732ee17dfe3",
+  "hash": "49e3d83c2c1748a57222db124e1df82995491e9b",
   "date": "2026-12-22"
  },
  "/catalog-og-trephines.html": {
-  "hash": "5a80f037ba4b81425d68da08d87d9e6e6a2f07d9",
+  "hash": "1ae1832d32823ba7a2d986998cfc49622e8b6d2f",
   "date": "2026-12-22"
  },
  "/catalog-og-cannulas.html": {
-  "hash": "96cb846a002057c25ded5e9fc2346eccce5ac471",
+  "hash": "2a8767e0e6cd99b19f739318cbfcf0c83202c928",
   "date": "2026-12-22"
  },
  "/catalog-og-opthalmology-instruments.html": {
-  "hash": "ad4e5f8d177cf0f3706cbf093537876aef2f1e60",
+  "hash": "504405724a4a23d98009d56a0b7fe6c354f07515",
   "date": "2026-12-22"
  },
  "/catalog-tr.html": {
-  "hash": "ffa7f433c3a413b75117e07cf516213e4db51d8a",
+  "hash": "298066563909b34136cfd94682e0821fd079c195",
   "date": "2026-12-22"
  },
  "/catalog-tr-tracheal-dilators.html": {
-  "hash": "9924879a25fd7df5b2a9783af240e0b7d2db3830",
+  "hash": "d75b21745f0e2d75e6c8f78a6997f18e92568ad0",
   "date": "2026-12-22"
  },
  "/catalog-tr-tracheal-hooks.html": {
-  "hash": "2189a53ef66f93031f3dc455409fe880a8fa4986",
+  "hash": "62d21b5373e1673b8ac582c656eed15a8d27c929",
   "date": "2026-12-22"
  },
  "/catalog-tr-goitre-grasping-forceps.html": {
-  "hash": "54781d053f115c1a847f79dda94e3fbd9a19aa64",
+  "hash": "00c3cf7f6f6e8549860677c504435cf43e1d5130",
   "date": "2026-12-22"
  },
  "/catalog-dm.html": {
-  "hash": "268b47bd71a2eb22fc2a7619a3067e3f1db4e552",
+  "hash": "b3bac0ca805a19427d4788fa21b3a742380a83c8",
   "date": "2026-12-22"
  },
  "/catalog-dm-milium-knife.html": {
-  "hash": "bb7a0ef27610eb768f9877d165666305b145a593",
+  "hash": "775029e1eddea30a9dd535ba7e7d1c8c0fa13ffe",
   "date": "2026-12-22"
  },
  "/catalog-dm-dermal-punches.html": {
-  "hash": "cbb0b90a6070d0d8d4b5247a121ddcbeef73b1e7",
+  "hash": "c03de41c0b7776c5a89bef2ab64246c49eeab442",
   "date": "2026-12-22"
  },
  "/catalog-dm-comedone-extractors.html": {
-  "hash": "c48cf8390b2cb28c8a045bec3f466a3ed0181afb",
+  "hash": "acf9a3c2882a8c79ca90777a6f5011c95cd14223",
   "date": "2026-12-22"
  },
  "/catalog-ga.html": {
-  "hash": "262e5beb398c7159e94389102d3b9ab37d9a1437",
+  "hash": "453a41e6a6609b489bd0bacd1d65fd0218bc651d",
   "date": "2026-12-22"
  },
  "/catalog-ga-intestinal-and-tissue-grasping-forceps.html": {
-  "hash": "a73c6fc3824a0369e723416ccab5f2341c596cba",
+  "hash": "7946804ee19ef827498589f79de1b741e97c28d0",
   "date": "2026-12-22"
  },
  "/catalog-ga-intestinal-clamps.html": {
-  "hash": "4ffb58faf972c46e29d67de0b6a8b58c8babea38",
+  "hash": "8cb15e86b144100ecac6eb77fd5caab0f2019317",
   "date": "2026-12-22"
  },
  "/catalog-ga-rectal-specula.html": {
-  "hash": "37e1d6c96182ab59e227c58d1abcd6dd1ba9bf23",
+  "hash": "421dea66f8cb0c1bfb7d7a253d7e2e678fa1568e",
   "date": "2026-12-22"
  },
  "/catalog-ga-anuscope.html": {
-  "hash": "6d4c61bad03b93c9498db90451cf76d7d072bc46",
+  "hash": "5b87e50c805572d8492148433ae4f74dcdd36132",
   "date": "2026-12-22"
  },
  "/catalog-ga-proctoscopes.html": {
-  "hash": "0dc40553e83d59f4986bce323b30e28658a088bb",
+  "hash": "7b5a5fa3723a9bd9579b70b01a8b80aa31015026",
   "date": "2026-12-22"
  },
  "/catalog-ga-sphincteroscopes.html": {
-  "hash": "16053ea5ea18902903fff20a125f153fb177acbe",
+  "hash": "7f4a464bf06a1097b6d83c178459d2b1ddf06bd3",
   "date": "2026-12-22"
  },
  "/catalog-ga-hemorrhoidal-ligator.html": {
-  "hash": "401a878805656890b72f8424cc4a9ac4876e6b03",
+  "hash": "f13b7dff04a2f4964848197055031b4cc220c0c7",
   "date": "2026-12-22"
  },
  "/catalog-ga-rectal-biopsy-forceps.html": {
-  "hash": "f8abdb0c7b1561fdafb4e284ab8c5cde07c77029",
+  "hash": "9763fd7cb02ddc8f438690694ce8bf448fe03717",
   "date": "2026-12-22"
  },
  "/catalog-lg.html": {
-  "hash": "3e5ff464b05966fbe193079f08a59060e5982238",
+  "hash": "242da3782403c631486fab92dfd86bcb78acdbd6",
   "date": "2026-12-22"
  },
  "/catalog-lg-kidney-stone-forceps.html": {
-  "hash": "e5f9dbec2d163289d38ddf27fa6aeeae9f8780d5",
+  "hash": "2c7cf8bf6530232bb2facd6b4690e6fafe47d073",
   "date": "2026-12-22"
  },
  "/catalog-lg-gall-duct-dilators.html": {
-  "hash": "1504807dd08ac43362b8594af5af486c2c3d822b",
+  "hash": "98a18c9b1694f1dad00a5f4505993f3e3b1282ca",
   "date": "2026-12-22"
  },
  "/catalog-lg-gall-stone-forceps.html": {
-  "hash": "ebfac798b5787fc2b1307d33561408ec5562da85",
+  "hash": "3c05fa3f146b6786378c21d92fb4802cfa032e15",
   "date": "2026-12-22"
  },
  "/catalog-lg-prostatic-retractors.html": {
-  "hash": "1788c1efe2c5f70538b8427a445fa76156731132",
+  "hash": "1ee4dd48cd65b56fd3b1dd8cd1645d58090388b6",
   "date": "2026-12-22"
  },
  "/catalog-lg-urethral-sounds.html": {
-  "hash": "fd2dcfe6ab86390e3ded0910fad2b553f637ced2",
+  "hash": "537b0556fc05ba524c33fb46ac261013f3efdb68",
   "date": "2026-12-22"
  },
  "/catalog-lg-urethrotome.html": {
-  "hash": "6aa11a76fe1e747227e0033134c6fe46105810f4",
+  "hash": "8241162795c3d7b0e17136dd68daa648162794d7",
   "date": "2026-12-22"
  },
  "/catalog-lg-circumcision-instruments.html": {
-  "hash": "6d4883d3a24b4ae7dd47253b569b01f6f6824baf",
+  "hash": "2addf7016071ac3758e1a6e43b4cbd86e70a3159",
   "date": "2026-12-22"
  },
  "/catalog-gy.html": {
-  "hash": "420313815a6bf2eae8a9c42a7295c84b341769c7",
+  "hash": "ee123da7ebc2a08b94a09b7b9db995954632ebc3",
   "date": "2026-12-22"
  },
  "/catalog-gy-vaginal-specula.html": {
-  "hash": "65edcb7373eae490246af02d9d2c4f8d8ba62853",
+  "hash": "6cece797f19d1898616944d04a99c7c5c6c1cd8d",
   "date": "2026-12-22"
  },
  "/catalog-gy-uterine-dilators.html": {
-  "hash": "cd964a4aa85bbd0d3e3f1e8a3cab87e1e8902b02",
+  "hash": "969024151e45ea4d34478e2f812bae0a49a380fc",
   "date": "2026-12-22"
  },
  "/catalog-gy-uterine-tenaculum-forceps.html": {
-  "hash": "55721c3d6c92aafcbf67b8f18442cf8d7bafea82",
+  "hash": "ba3324280b911e2f78f3bc64e67d4dd331af53f9",
   "date": "2026-12-22"
  },
  "/catalog-gy-uterine-polypus-forceps.html": {
-  "hash": "9bbe40b949a68cdec7abd252db0eb5f39c23060e",
+  "hash": "17887bcf4523565dbb0b369658cbf38e8cf25d4f",
   "date": "2026-12-22"
  },
  "/catalog-gy-uterine-seizing-forceps.html": {
-  "hash": "3d76b5e285726314b1e52054a633e626522a4015",
+  "hash": "70da75fe0ded0fa22983fe47990a0401aac2906e",
   "date": "2026-12-22"
  },
  "/catalog-gy-fistula-hooks.html": {
-  "hash": "3713f92a4b4bf316f35fcb370a8fd46931cfaa9b",
+  "hash": "6a9ae42315920039d7af467b8a78a41962c46614",
   "date": "2026-12-22"
  },
  "/catalog-gy-suction-curettes.html": {
-  "hash": "c9fc49edf1afda682d2c478a5d79b336cbaca8b5",
+  "hash": "1ca31d79e580e0df7c64a16fad8c37179d06ff12",
   "date": "2026-12-22"
  },
  "/catalog-gy-uterine-curettes.html": {
-  "hash": "e30c6623e61a8a756aa747b40b8bb298bc12aee8",
+  "hash": "969c3ef7be684ec6e802f57b797f1cf5ad73b261",
   "date": "2026-12-22"
  },
  "/catalog-gy-uterine-biopsy-forceps.html": {
-  "hash": "781016023abb9dd6c6b957c7f3d8dcb7c344e845",
+  "hash": "5e4552ce5a0e740d87e3a231afc5169ed6a5a7e9",
   "date": "2026-12-22"
  },
  "/catalog-ob.html": {
-  "hash": "e9fdb07fd5946bf154ac83256280d80864795ec6",
+  "hash": "2960693709b593f7672dd31f39da862e1632fa1d",
   "date": "2026-12-22"
  },
  "/catalog-ob-obstetrical-forceps.html": {
-  "hash": "8c30eaad3356f807d5ce8b34e661439b2e0573aa",
+  "hash": "93b0f41233c88387d11914de293f01ff6ea59a5b",
   "date": "2026-12-22"
  },
  "/catalog-ob-placenta-and-ovum-forceps.html": {
-  "hash": "7daac06e34e4ec1721b4c4878a33de1c024c6967",
+  "hash": "fd3e3c7ec4687fc19abc93e5d28eb446019b897c",
   "date": "2026-12-22"
  },
  "/catalog-ob-placenta-scoops.html": {
-  "hash": "83ce4ee843326bc35b6da69cb2ab12ba2ba04b0f",
+  "hash": "e522a668dea35678541326dc7c45b49d6703fab7",
   "date": "2026-12-22"
  },
  "/catalog-ot.html": {
-  "hash": "75eb855498f35e243dae200b14ec456225ef7a48",
+  "hash": "a1d44de3c5e02cdde0c08afeb9dfa3d2e110edc9",
   "date": "2026-12-22"
  },
  "/catalog-ot-ear-specula.html": {
-  "hash": "973e192520423a9bbf0e434a709d074980960476",
+  "hash": "ff85ce9cea4e7f70d87848305da00974aa181022",
   "date": "2026-12-22"
  },
  "/catalog-ot-tuning-forks.html": {
-  "hash": "fd0b562ffda90995a7fdef89aa6f8e2d2971bf34",
+  "hash": "208858bc2650f3dd7d04e6b7f06f58b37cd42ee2",
   "date": "2026-12-22"
  },
  "/catalog-ot-ear-catheters.html": {
-  "hash": "a90e724491f2617421c34ed704145251f39bec93",
+  "hash": "fe6478bb19424532dfa548b47905a628167d22e1",
   "date": "2026-12-22"
  },
  "/catalog-ot-ear-forceps.html": {
-  "hash": "2bedc3633fa5b1c57c6b140d743f75d6b4cce995",
+  "hash": "21a8068eb827f587132ac19280d9e4aeafd8a401",
   "date": "2026-12-22"
  },
  "/catalog-ot-micro-ear-forceps.html": {
-  "hash": "34612cf06acfdabb2541795f7b571dcd5d37bf9b",
+  "hash": "5486c28a92a16ec6db71907ac8053826319a3e03",
   "date": "2026-12-22"
  },
  "/catalog-ot-micro-ear-scissors.html": {
-  "hash": "9c6813fdd4f40ee89d444dc8b1973877032c4208",
+  "hash": "46e8270822117f6caabe740dc5261b409b0dc150",
   "date": "2026-12-22"
  },
  "/catalog-ot-micro-ear-knives.html": {
-  "hash": "e2efca1c3b89b4252dcb721a62969632f15744bd",
+  "hash": "7aa1fcc222bd0b3da84dcf542a76c63cfb212071",
   "date": "2026-12-22"
  },
  "/catalog-ot-gum-scissors.html": {
-  "hash": "d02f69c4d7ab100d22e908862db9d3626519912f",
+  "hash": "eff1a83fe0da96c5cba89ea2b09488afd0a08865",
   "date": "2026-12-22"
  },
  "/catalog-ot-micro-ear-hooks.html": {
-  "hash": "5407cd542f3c506fffded7ce818d2d23b202fd0b",
+  "hash": "84d0037c3d88da17e644f4c5c59742750da531cf",
   "date": "2026-12-22"
  },
  "/catalog-ot-micro-curettes.html": {
-  "hash": "4ca9cac102a8f2c3cebd7233a0703511bb040ad5",
+  "hash": "0e3fd6bf9c8645e31f0a41b6e76a5fab038f9681",
   "date": "2026-12-22"
  },
  "/catalog-ot-micro-dissectors.html": {
-  "hash": "324f28a20119296ad87f762fb99b083e949d39fe",
+  "hash": "ba04909c50d401499b12e018f5cab44d2a9a3c38",
   "date": "2026-12-22"
  },
  "/catalog-ot-ear-curettes.html": {
-  "hash": "3cf09f9ee445c8aa167f743f8edabe4ff4ffb7a3",
+  "hash": "45738da01f76d1a4d2c0a645d1e8c1cb006a1eb0",
   "date": "2026-12-22"
  },
  "/catalog-ot-foreign-body-instruments.html": {
-  "hash": "8e1a49563fe112f735c43c47a494fba0b76a6a58",
+  "hash": "f68f8dde30c3e7ad7e2a18e2f410d484365d7c74",
   "date": "2026-12-22"
  },
  "/catalog-ot-tympanum-needles.html": {
-  "hash": "ce9e366293ac585a8c484557df5d9b1d82a4d09e",
+  "hash": "623a9781944f0410d65df1e0e62379f795d3eafd",
   "date": "2026-12-22"
  },
  "/catalog-ot-ear-periosteal-elevators.html": {
-  "hash": "6abcb1b5a66ec90f2a282ec8979e52601e47530a",
+  "hash": "a7b08e128e71769ea77b25f3e4bbd0b1854f6f43",
   "date": "2026-12-22"
  },
  "/catalog-rh.html": {
-  "hash": "fbb7871e2595f28ab4b462f0e570c703f0ffd19b",
+  "hash": "5f5d9f45fe4798c9f8bf1f27b211c6a32a33e400",
   "date": "2026-12-22"
  },
  "/catalog-rh-nasal-specula.html": {
-  "hash": "dd17ab908d611c61faa9a9a9fbb89469866ab0c8",
+  "hash": "c2d6dc1acb0907fdd75c28c1d56611340e96385d",
   "date": "2026-12-22"
  },
  "/catalog-rh-nasal-tampon-forceps.html": {
-  "hash": "b310cab4260123c8899116e5aaa0ffcfc4f814d9",
+  "hash": "ad110e5cc8f16b2eaaa4ce9f3d3b0d63f8320723",
   "date": "2026-12-22"
  },
  "/catalog-rh-septum-forceps.html": {
-  "hash": "f5f387bf5c3d1e834b29942c4302607a2df4a04f",
+  "hash": "3f0c98a60f12a86cc5ce9f06116c11bb4b611637",
   "date": "2026-12-22"
  },
  "/catalog-rh-ethmoid-bone-forceps.html": {
-  "hash": "bd30bc713fdb51ade9c70afdd2532378bf022786",
+  "hash": "d2782e1b3a0b7c56b572536777b49774c858afc7",
   "date": "2026-12-22"
  },
  "/catalog-rh-nasal-cutting-forceps.html": {
-  "hash": "ef7a98304ca6eed348895f2a9743551e4fe95e6e",
+  "hash": "7de9d9ba54b90b9981faa3d6e49561048fbe0ab1",
   "date": "2026-12-22"
  },
  "/catalog-rh-sphenoid-bone-punches.html": {
-  "hash": "c1cc00d6c0fd01293e11db6ac81421a4894ee3a0",
+  "hash": "b022aea4da24174c77495cb1947760acee0aaf65",
   "date": "2026-12-22"
  },
  "/catalog-rh-rhinoplastic-knives.html": {
-  "hash": "74c3c85f9bc17cc50b8681e226d70ecccf754398",
+  "hash": "c1288e463617b0c5663c713492368d3e60abe3e7",
   "date": "2026-12-22"
  },
  "/catalog-rh-septum-knives.html": {
-  "hash": "e31e3fa9a257577d27ac4058453a298946d92080",
+  "hash": "1ce7c278ff261496facb42eb14bbb969b7324b44",
   "date": "2026-12-22"
  },
  "/catalog-rh-septum-elevators.html": {
-  "hash": "9a3dc1925651193b188d897a3104a412cb58f541",
+  "hash": "117f30760a0a17dc21dd036e2b0096f28ce2e5d3",
   "date": "2026-12-22"
  },
  "/catalog-rh-periosteal-elevators.html": {
-  "hash": "35b3bd0bc3332c48036740d7b7a3b758fb66ba40",
+  "hash": "75ad5dda49b99b8e135dfbfaaf9a39247ce27990",
   "date": "2026-12-22"
  },
  "/catalog-rh-septum-chisels.html": {
-  "hash": "62c965c65255f43a0cfd84eae99e6fcadc119f3f",
+  "hash": "0ace9667008956798fa5d8aff175e52fcecc2714",
   "date": "2026-12-22"
  },
  "/catalog-rh-osteotomes.html": {
-  "hash": "6d4d918f8c0840b847355bcd0bdfb355ce3b6d3a",
+  "hash": "d64c723fbbbdf297dc0a89d5838f4be9f0cc79fb",
   "date": "2026-12-22"
  },
  "/catalog-rh-rhinoplastic-chisels.html": {
-  "hash": "f2f3bace1b6e17dee88204c4613aab0b859b6415",
+  "hash": "eab0446c9f45b1f613c061bc8c8e81687bd7bd6e",
   "date": "2026-12-22"
  },
  "/catalog-rh-cartilage-crusher.html": {
-  "hash": "6cb701a268d5d4fa91b9f1d93181e90b912cd8e9",
+  "hash": "a3da32c14f4f4e86a3a4ec1bbb8c7c6291bd7730",
   "date": "2026-12-22"
  },
  "/catalog-rh-nasal-rasps.html": {
-  "hash": "99bbe76e7ff8e291893eccc75eb270e13bbabfc0",
+  "hash": "b84a393cb772b7205117ad19ebcd52e6190a4264",
   "date": "2026-12-22"
  },
  "/catalog-rh-alar-hooklets.html": {
-  "hash": "02052e89604b2994793a0f4268433ec9738f1108",
+  "hash": "ba71771c4bcff9bc387628c042330e87e211e4b3",
   "date": "2026-12-22"
  },
  "/catalog-rh-antrum-curettes.html": {
-  "hash": "b3f01872b4d1fe707e04904e2c0da2b1c88d02dc",
+  "hash": "0ae10c03fae1e672ec428cefa3cb1cde793d8228",
   "date": "2026-12-22"
  },
  "/catalog-rh-adenoid-curettes.html": {
-  "hash": "c519b6f8e6ccb387f74917b45180a5d46d73a83a",
+  "hash": "230b4206bc90f148717971e85dfd7d83b4cb3e7f",
   "date": "2026-12-22"
  },
  "/catalog-om.html": {
-  "hash": "ab1fc7bc247ea33b29f10c8517ab9ba2b1bf109d",
+  "hash": "1bbf931787ba6fbb08339f5166496bebfd91a011",
   "date": "2026-12-22"
  },
  "/catalog-om-mouth-gag.html": {
-  "hash": "f05697c7196d0500a9d02bf4c7c4641789918c84",
+  "hash": "fda8e1fb73953f502843df9023d9e24facf05cf8",
   "date": "2026-12-22"
  },
  "/catalog-om-lip-and-cheek-retractors.html": {
-  "hash": "870c09abddeb53bb956ab6802e026a15a022a28f",
+  "hash": "8d8a8ed1faa78936e7793f5c968da6bb20396687",
   "date": "2026-12-22"
  },
  "/catalog-om-tongue-depressors.html": {
-  "hash": "5257cc329015f26a011ef13b2bd50df1caa39350",
+  "hash": "5d916d37cc0432cb4643df64229e42198ab34dcb",
   "date": "2026-12-22"
  },
  "/catalog-om-oral-retractors.html": {
-  "hash": "7e2d780c02cbe7089711caa2406aa778394679c6",
+  "hash": "f180b02af352cdc1177a49bcc0508ccc3ec8036a",
   "date": "2026-12-22"
  },
  "/catalog-om-soft-tissue-retractors.html": {
-  "hash": "4fff44884638de17ef422acb244088ec7d7e0575",
+  "hash": "a4b3e3011e9f03a322af92b5689a9e9e84bbdef8",
   "date": "2026-12-22"
  },
  "/catalog-om-periosteal-elevator.html": {
-  "hash": "9bba1fc6dc54acd3f14a34ff7ed9c1938ba9e9b4",
+  "hash": "a6ad72f884fdbb4cd1261b224a14b8f3d591c8ae",
   "date": "2026-12-22"
  },
  "/catalog-om-sinus-lift-curettes.html": {
-  "hash": "eca07fb745b71f1c1df22063420cc6233445a463",
+  "hash": "78f7b67d215e0ead68a74d65aeb728b07e1b737e",
   "date": "2026-12-22"
  },
  "/catalog-om-retractors.html": {
-  "hash": "562e35a61f6a3f56c26966170faf96a7cb85cb8b",
+  "hash": "9b3f3109671a3c77730339432b03348346e6985f",
   "date": "2026-12-22"
  },
  "/catalog-tn.html": {
-  "hash": "8add04285e0d8a55af8197f294352e7bdfeca916",
+  "hash": "aab9940a03b4a180dfa2d842533d22f437113899",
   "date": "2026-12-22"
  },
  "/catalog-tn-tonsil-elevator-retractors.html": {
-  "hash": "bb0cf0f2f6c337fb4cf61e5010a14b9d5f370090",
+  "hash": "c203cdf887c3694ca9ae96f1a2ffa2f37c7998d0",
   "date": "2026-12-22"
  },
  "/catalog-tn-tonsil-instruments.html": {
-  "hash": "cef4dd5f7203f887bbbf3b51c050db93de4fdb88",
+  "hash": "292fa44ca8ab5805a2335a9f705181f55baccea7",
   "date": "2026-12-22"
  },
  "/catalog-pd.html": {
-  "hash": "d5293ea738db9e0de02483faacf14c8f74bd0ccd",
+  "hash": "cf6cba5892b4509c941f21c99f64ffbb79a21373",
   "date": "2026-12-22"
  },
  "/catalog-pd-nail-nippers-and-nail-cutters.html": {
-  "hash": "66983d667f953f1ef45b23754084c8d6cc3d5f37",
+  "hash": "190da83d7cb26345b0c0e1de5ececa04bd617f37",
   "date": "2026-12-22"
  },
  "/catalog-pd-nail-instruments.html": {
-  "hash": "72f7216d7c6191ed8c2ba8735a04e6e77f740088",
+  "hash": "330ba3c96fda703f8c916801dedc6303777d5f6f",
   "date": "2026-12-22"
  },
  "/catalog-dn.html": {
-  "hash": "faf5b13c27d5fd981a985689a6089cbfbe9c9ba4",
+  "hash": "5f02b0a7a0b270fef4f481dee8253367f0411683",
   "date": "2026-12-22"
  },
  "/catalog-dn-extracting-forceps.html": {
-  "hash": "14930229c40b43f09c4ff596638d1b1a6b1e8658",
+  "hash": "8232643a65d58f3c4645da6ad124f50cc7a5eff3",
   "date": "2026-12-22"
  },
  "/catalog-dn-tooth-extracting-forceps.html": {
-  "hash": "03eacddd8a40b0a17cd523588bb6af871edb5f56",
+  "hash": "66a114fde600e97bc5cc40fef8f2a05ecbee6735",
   "date": "2026-12-22"
  },
  "/catalog-dn-roots-splinter-forceps.html": {
-  "hash": "582c63579d9c539368926fff4697b7c1a9b9f927",
+  "hash": "63605fc87ad72cbf4005e89bf18d8c116a730589",
   "date": "2026-12-22"
  },
  "/catalog-dn-bone-rongeurs.html": {
-  "hash": "43f89de4bd4dcaba220977c542713abd78463e3b",
+  "hash": "9625b707c11fccf755a3a07f6d0cb3918f21c08c",
   "date": "2026-12-22"
  },
  "/catalog-dn-root-elevators.html": {
-  "hash": "1e3c4d36fd87bb85c292eb61d367289fff73fdd8",
+  "hash": "ef83cbd9abc12ddc7257d89faae6355e58ef0b62",
   "date": "2026-12-22"
  },
  "/catalog-dn-pliers-for-orthodontics-and-prosthetics.html": {
-  "hash": "933e93773e2861ea5d0349132971ce06769ce11c",
+  "hash": "8a7663e54d550f1e4b5346e15fc84c8657cb8f5c",
   "date": "2026-12-22"
  },
  "/catalog-dn-orthodontics-instruments.html": {
-  "hash": "253da9e16d47c5c65c1f04897508817b13575542",
+  "hash": "c925a7d526f5e7db47e007328067e49dd9763864",
   "date": "2026-12-22"
  },
  "/catalog-dn-gum-scissors.html": {
-  "hash": "db94393495c68b4719ef53de2bc89d5e8c7f07de",
+  "hash": "3e7f83d7bd2fd08b16d67a89bdc19bdd991eac92",
   "date": "2026-12-22"
  },
  "/catalog-dn-surgical-scissors.html": {
-  "hash": "49a15ebf9870cef01f0f31569460eee8e2703d3a",
+  "hash": "fb08902d55fec850fc0184168c5b828ba9cc35f9",
   "date": "2026-12-22"
  },
  "/catalog-dn-haemostatic-forceps.html": {
-  "hash": "9045ef70d20a2cf7f2439c65cfd824a807a3dbbd",
+  "hash": "0593ac7450339f2de17c47342a7d5971023e7039",
   "date": "2026-12-22"
  },
  "/catalog-dn-sponge-and-dressing-forceps.html": {
-  "hash": "0794a9f96926b6a5d3c8354e40767ec7f8d88311",
+  "hash": "fc9d99f7fb2a20d8b6a3fda7e241fcc293fac3a1",
   "date": "2026-12-22"
  },
  "/catalog-dn-needle-holders.html": {
-  "hash": "6dd7e656da5b32406d84aca6153da2e1dcbf90df",
+  "hash": "679acf8b6e8ce7879473d8406c94b4c45520dc5c",
   "date": "2026-12-22"
  },
  "/catalog-dn-towel-clamps-sterilizing-forceps-for-sterile-instruments.html": {
-  "hash": "1d306d911fe4c30745156e9caf4f9ea9dd741ba3",
+  "hash": "99a1140f21e7c9aa83edd80c87e55d51af588f1e",
   "date": "2026-12-22"
  },
  "/catalog-dn-skin-hook-and-retractors.html": {
-  "hash": "b3f0c9be85743b23b42975f60961d1a4acd9720f",
+  "hash": "8808aaf61472016a64febcff7d68c072c75c7d24",
   "date": "2026-12-22"
  },
  "/catalog-dn-retractors.html": {
-  "hash": "3cccae42351065f507745293261d9fdebc6b128c",
+  "hash": "15a2cce4d76c9abf840ff4261b5c0a1c75f07e3c",
   "date": "2026-12-22"
  },
  "/catalog-dn-cheek-retractors.html": {
-  "hash": "1f83caec6e2fff266ee7a9f9c430a08aa3e3ea7d",
+  "hash": "d84a570c3e52b65550c6ff979d37ca3ac9c42c3e",
   "date": "2026-12-22"
  },
  "/catalog-dn-elevators.html": {
-  "hash": "600e8af4c41f6cfc71a299b5ac09e320239e1e98",
+  "hash": "00e7f5efd1f9a130e08cce5bcb0139fdc3e60d58",
   "date": "2026-12-22"
  },
  "/catalog-dn-raspatories.html": {
-  "hash": "768511617a58e37f55f68e99233a30716e651156",
+  "hash": "489bffc2ffe8ebc3152fe97ac1590c122b0c7f1b",
   "date": "2026-12-22"
  },
  "/catalog-dn-chisels-and-gouges.html": {
-  "hash": "70089a9256dc803cbc6ada3d463c00d196dc70d4",
+  "hash": "dfc56113ead9a0cbda5dd8687a6414ae32b6d137",
   "date": "2026-12-22"
  },
  "/catalog-dn-rubber-dam-instruments.html": {
-  "hash": "da25ea04851bc078ce3db21de771e4359e9cb3e0",
+  "hash": "8d3148e9a8b54b60d7f741976d21410abaf3dbe6",
   "date": "2026-12-22"
  },
  "/catalog-dn-tissue-pliers.html": {
-  "hash": "70e5e10ba6228083ecbb5235377a2d47bf02e00a",
+  "hash": "4b97c74d457c6329fc425c63ab7f62823c0b72c7",
   "date": "2026-12-22"
  },
  "/catalog-dn-cotton-and-dressing-pliers.html": {
-  "hash": "cd23624a1ffc2c41e5ccdbf915ba5f63a0bf9f84",
+  "hash": "bc9e821d09024075f479549626e7291664727d21",
   "date": "2026-12-22"
  },
  "/catalog-dn-mouth-mirrors.html": {
-  "hash": "6745bc6c2a00e84bc3d2519a06ecfdc69f5871db",
+  "hash": "0bff58261d0c27089fafb0d4be58e3c0d66e020b",
   "date": "2026-12-22"
  },
  "/catalog-dn-scalpel-handles.html": {
-  "hash": "724db5e56eac606d5797edc66f46e69fd1779828",
+  "hash": "848479e6bc6a99d264340c4df859a5a9c95e3f51",
   "date": "2026-12-22"
  },
  "/catalog-dn-explorers.html": {
-  "hash": "d6d4e05c001d15ca3e55635590c98894adeaafd9",
+  "hash": "c2f21b97e3611062e31b9af0da804087ea260b4c",
   "date": "2026-12-22"
  },
  "/catalog-dn-periodontal-pocket-probes.html": {
-  "hash": "b501d026f86440831b8d244670b6943a5a56dc2c",
+  "hash": "5d0fd60702a1f4b603f95da2139dea375241c98e",
   "date": "2026-12-22"
  },
  "/catalog-dn-filling-instruments.html": {
-  "hash": "2624234fc6ae8d7bf728708e87ef8e1acf39837c",
+  "hash": "25662fb4d2085de10657f2611f3521fe5d1398fd",
   "date": "2026-12-22"
  },
  "/catalog-dn-plastic-filling-instruments.html": {
-  "hash": "653086c57509644d5560cd27bc16a43152d948cc",
+  "hash": "758a80e540dc8fa7fda76d68ac9ff8f709e46884",
   "date": "2026-12-22"
  },
  "/catalog-dn-amalgam-carvers.html": {
-  "hash": "0a16bf37a499ed5a1158bdf1a5564ea5a97a2d42",
+  "hash": "1aecef48501759e3a05847b2458c1154bd4ed0a6",
   "date": "2026-12-22"
  },
  "/catalog-dn-cavity-preparation-instruments.html": {
-  "hash": "c16843280a73589360de275ffd6c4944a69b13e1",
+  "hash": "e99de67ba3af63f1d17ad98c0255a818263e4648",
   "date": "2026-12-22"
  },
  "/catalog-dn-excavators.html": {
-  "hash": "ed9404d1bc2bfe35084f43bf5eade8132d30a4fe",
+  "hash": "547937e314d45c78d2bc663c5b9111777697e263",
   "date": "2026-12-22"
  },
  "/catalog-dn-periodontia-instruments.html": {
-  "hash": "0f52d357432ddc0710ae50e0e8ac4c10129e0d6c",
+  "hash": "e8583494de0b6451ee41c53b115aa7df532e287e",
   "date": "2026-12-22"
  },
  "/catalog-dn-bone-files.html": {
-  "hash": "7a7e7723631260039df90e95740b3de2f06d6093",
+  "hash": "3f0abcdfac3fb36d9ac855dde8331ba1a7674f6a",
   "date": "2026-12-22"
  },
  "/catalog-dn-bone-curettes.html": {
-  "hash": "e7ffc6066aeb72641413d3d67802e9e91d222969",
+  "hash": "4db90e8f527dd1b5232f844ceacc16911e4f5a61",
   "date": "2026-12-22"
  },
  "/catalog-dn-cement-spatulas.html": {
-  "hash": "215f18742e42848ab83fdc9e2274e0758266b789",
+  "hash": "f59e3ca63938af4e4a035eec91c10eb8c6f14010",
   "date": "2026-12-22"
  },
  "/catalog-dn-wax-and-modelling-carvers.html": {
-  "hash": "c548065d959891468aafe0cf6ed3ef433f392ce5",
+  "hash": "1befd6ac2895ac5711d42e5261b36fd26a22bfc2",
   "date": "2026-12-22"
  },
  "/catalog-dn-spatulas-for-plaster-and-alginate.html": {
-  "hash": "8e276e441dee288d401485c0d3fb37579be01c52",
+  "hash": "843337a2324cee7adc9123cd96198fbf39a415d6",
   "date": "2026-12-22"
  },
  "/catalog-dn-chip-blowers.html": {
-  "hash": "92c90ee4adc47f6baf8809b7cd221518f6837fba",
+  "hash": "54f251355f64c8a38fb37efce32d9a6a06b3a8f9",
   "date": "2026-12-22"
  },
  "/catalog-dn-matrix-retainers.html": {
-  "hash": "b4f1db13915851e1188b1ac8a2238fcd56e5c6c3",
+  "hash": "2592014db4bb6f279da80eaadff6c8072d5b1be9",
   "date": "2026-12-22"
  },
  "/catalog-dn-crown-instruments.html": {
-  "hash": "9745e0d74ffebe739ba97fa922b6fe504f996781",
+  "hash": "e81886e2605434e4d2cda87f3e3352459a6167e7",
   "date": "2026-12-22"
  },
  "/catalog-dn-stainless-steel-impression-trays.html": {
-  "hash": "c051a3ced4add0873d8db9c80f7d64a3a44099f0",
+  "hash": "8d38e7430c1ddd8d06cc9d0728a457364ee3e369",
   "date": "2026-12-22"
  },
  "/catalog-dn-stainless-steel-instrument-trays.html": {
-  "hash": "fca9499db0feaa7b4a5b53fcf5425d0bae431e59",
+  "hash": "cdfc17e4aa8e6eee050ef2f6d83ec384bc87ef23",
   "date": "2026-12-22"
  },
  "/catalog-dn-rubber-dam-clamps.html": {
-  "hash": "df3182ad63347c4acd0b7fa4561021dd4ab9d64a",
+  "hash": "cccbfd1160c394230f883692995b3935a8c11a64",
   "date": "2026-12-22"
  },
  "/catalog-dn-orthodontic-pliers.html": {
-  "hash": "a1110b5fa434c458cf46077e89f837d16c7eaa81",
+  "hash": "2798775c0453abb45a24552c3b88ff55512b7f05",
   "date": "2026-12-22"
  },
  "/catalog-dn-articulators.html": {
-  "hash": "1052fe9239fb3a28e1372f718374e165f1e627aa",
+  "hash": "6a07f5ccc02a42eab7e0914f7cd51f2e36615b53",
   "date": "2026-12-22"
  },
  "/catalog-dn-mallets-plaster-shears-saws-and-blades.html": {
-  "hash": "3b427586c074f796167e411d3553a5b0f8c79b72",
+  "hash": "8adfb312c46a28616b628f4b20ce35f19e191467",
   "date": "2026-12-22"
  },
  "/catalog-dn-tongue-holding-forceps.html": {
-  "hash": "05be48ed8a1fc0a3d8a17be274a37702e66a2e0a",
+  "hash": "4a4bf20b11ecb663af15e3c0cbb55f84b12e2f84",
   "date": "2026-12-22"
  },
  "/catalog-dn-miscellaneous-products.html": {
-  "hash": "9bc79bdd4a7e5134577ac80d80b67decbf293c6a",
+  "hash": "5a472acc38c68e41c6ca94036fa5ce62aed7c713",
   "date": "2026-12-22"
  },
  "/catalog-dn-calipers-and-measuring-gauges.html": {
-  "hash": "b362b63719534b43789e1bb3d73b33ce815d8e2e",
+  "hash": "68636e188405f9747b3d087749280a11368a3bc3",
   "date": "2026-12-22"
  },
  "/catalog-dn-implantology.html": {
-  "hash": "79b5d827fbe60422cba60091ce645cec0f46c9e2",
+  "hash": "d21ee0b2580afe33098144dfe9d26fc3d7be4702",
   "date": "2026-12-22"
  },
  "/catalog-dn-sterile-wash-tray-system.html": {
-  "hash": "257a5e81f9f86eea203adfcd0148b09ecff4f383",
+  "hash": "37dae494e7a191ffa76afe3762f84c008d202bb7",
   "date": "2026-12-22"
  },
  "/catalog-dn-key-rings.html": {
-  "hash": "1ab3d683e0817a5477a0311fabebdd77e09e9a38",
+  "hash": "1e137379179b26c2e04ccffb81eed69e45d9aa50",
   "date": "2026-12-22"
  },
  "/catalog-or.html": {
-  "hash": "fce7124e1f28bca7332bbc5d5121ff4d724560ed",
+  "hash": "48822aede3a5247eaef45228168c5fd1087295c0",
   "date": "2026-12-22"
  },
  "/catalog-or-orthopedic-dressing-plaster-instruments.html": {
-  "hash": "c9a1a8df050112835845897229795a06ed5be36e",
+  "hash": "768d13ea19453cc8512bc50da77a0dcedb5171ff",
   "date": "2026-12-22"
  },
  "/catalog-or-amputation-saw-gigli-saw.html": {
-  "hash": "037ec4794f5d08a9dd6582b09e5a15d1b54f9073",
+  "hash": "b09875d0b6a15922435ee166faa878ec81483595",
   "date": "2026-12-22"
  },
  "/catalog-or-reamers.html": {
-  "hash": "bc8ebde8fe01e2496e0169cb628226657e0a9315",
+  "hash": "25b5bfd0ba3ca72131047ef1c0dcaa0a1e0d3c1c",
   "date": "2026-12-22"
  },
  "/catalog-or-orthopedic-hand-bone-drills-acc.html": {
-  "hash": "219401d00dc16b54f110333b7a03224cf34135cb",
+  "hash": "5759ff2e762ca6ca0663a4c4f73ae073d763057a",
   "date": "2026-12-22"
  },
  "/catalog-or-orthopedic-drill-bits-burs.html": {
-  "hash": "4deee957a3b192112577b79edb24b6343271fd67",
+  "hash": "7f347bf193db0619287b4f3e20b0922983b7e514",
   "date": "2026-12-22"
  },
  "/catalog-or-vise-grips-nose-pliers-slap-hammers-all-made-of-stainless.html": {
-  "hash": "6d5d8e00450d3fe17aaefd7022ac7fcd32fe8843",
+  "hash": "38096da302cca2f28671aef0bdcef78c7160cc5c",
   "date": "2026-12-22"
  },
  "/catalog-or-nose-pliers-pulling-forceps-wire-cutters.html": {
-  "hash": "6a35568f0e1214da87e498810ca768c7cb63caa8",
+  "hash": "2f08dea1279b9d7908cd4482e52298ca2f37c0b9",
   "date": "2026-12-22"
  },
  "/catalog-or-pliers-benders-rod-insruments.html": {
-  "hash": "64ec6b1e3e512facc08aef96ad79e37b9aeb71ca",
+  "hash": "3efcb841c21e846773806a2e1b2622068f35e1f7",
   "date": "2026-12-22"
  },
  "/catalog-or-wire-instruments-extension-bows.html": {
-  "hash": "1bfe18272ebfdf451f4d36e1234d643c7e75e289",
+  "hash": "11d5fd813df76a1c1dd8a06295ef429b4651d948",
   "date": "2026-12-22"
  },
  "/catalog-or-ring-cutters-lead-hands-biopsy-tools.html": {
-  "hash": "ee090a3a53f96af00a42796a992601a169f0be0d",
+  "hash": "7df98df1afb471771839792c5381d5c2988211d0",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-tampers-impactors.html": {
-  "hash": "be95cf8c1973388eeb9f06e830e692a5d6feca47",
+  "hash": "a1b3c68f59a872dcfc744e88a35dfc02b876c15a",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-rasps.html": {
-  "hash": "bf041b724b9922824d5f3ebfffe6a97e3904636a",
+  "hash": "998897082f63fae5a73cc276aa2c6385637df2d7",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-levers.html": {
-  "hash": "1f1f7b0efbc407476e5161b505b5da9fcbd96c39",
+  "hash": "353395f9dd55fd030e67253408acff66b56f2933",
   "date": "2026-12-22"
  },
  "/catalog-or-chisels.html": {
-  "hash": "cfa233e45de58a73df0d092c6759b3bfd66791cd",
+  "hash": "58dc3f20e63408f8d851d34856b4b2ccf4bffc52",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-curettes.html": {
-  "hash": "6478c69a747f6543b6f7192e5f746d13ffc44b5a",
+  "hash": "e93b08682e01d7144c7a6c03804ca85bac1b6a94",
   "date": "2026-12-22"
  },
  "/catalog-or-periosteal-elevators.html": {
-  "hash": "9c03841718deda5af0e3aafce799dd5311148f49",
+  "hash": "aaa636178e9370c2866018b878cb260d18bbe63f",
   "date": "2026-12-22"
  },
  "/catalog-or-elevators-spinal-s.html": {
-  "hash": "114130bb736c870bc3eea289a758b9e1ca1de6f1",
+  "hash": "f218edb0ab4bea76bb2d42ff9ecccd19ff34e8ad",
   "date": "2026-12-22"
  },
  "/catalog-or-orthopedic-mallets-s.html": {
-  "hash": "191791d509d7068c6a18f8284345c8b0d5fe9b94",
+  "hash": "eefecd0772759ada27f7759f6e3b89308644f55a",
   "date": "2026-12-22"
  },
  "/catalog-or-meniscus-tendon-cartilage-instruments.html": {
-  "hash": "00171d307e49e9a9a122594549b7a9f96d2a992e",
+  "hash": "9b193684c8dfde696d1ac4a972eaacf2886bb7a9",
   "date": "2026-12-22"
  },
  "/catalog-or-tendon-instruments.html": {
-  "hash": "e0abed6e9532a62bde3dd425ab95a9ed2c9141cd",
+  "hash": "8bdf9f0b60a9e8bea8da0bd4f0628b063221de59",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-holding-forceps.html": {
-  "hash": "d6479efb64b1f383ddebe1a428c1b439389c170c",
+  "hash": "d429db3c731dcc7f21b0db03b73828f749832fde",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-cutting-forceps.html": {
-  "hash": "31074d3ef2c485a6e70bab096fdfee14cbad90a1",
+  "hash": "ac8604776d148fa5e27f9581af79b5104212c07c",
   "date": "2026-12-22"
  },
  "/catalog-or-bone-rongeurs.html": {
-  "hash": "1f4f21b9a27bc38418999862420017350c070ed0",
+  "hash": "38b8139e39d2398fcb0af8489f6029e3eb77983d",
   "date": "2026-12-22"
  },
  "/catalog-or-rib-shears.html": {
-  "hash": "5fb9070cb994e9248521a07b30a21c337620c4f6",
+  "hash": "1b2089e8b78ec16a0f00d092b0caee4bbdeaf060",
   "date": "2026-12-22"
  },
  "/catalog-or-compressors.html": {
-  "hash": "5afa7268014dd90f13cac33e7dced949716e02d4",
+  "hash": "d88dfe4ca6dd13d8a0bf319500abbdc1cb4c0c8c",
   "date": "2026-12-22"
  },
  "/catalog-or-carbide-inserted-wire-pin-cutting-pliers.html": {
-  "hash": "fed1c0d40b6730c0013d6de302e46ed4cd3eaefe",
+  "hash": "a76f958e804eab2d2057129f76b9e2cfedc15703",
   "date": "2026-12-22"
  },
  "/catalog-or-carbide-inserted-surgical-scissors.html": {
-  "hash": "47468f2503976fae09ced078049cb279380ad4cb",
+  "hash": "451433b9f7fa97601120de3826bd924a6ea9a325",
   "date": "2026-12-22"
  },
  "/catalog-or-instruments-for-traumatology.html": {
-  "hash": "1f04c948ca387e05c78488f9fdfe7f4a4d2e36d0",
+  "hash": "38f9228d9c81baac7db49022a556e1dd4010bde2",
   "date": "2026-12-22"
  },
  "/catalog-or-orthopedic-instruments.html": {
-  "hash": "80c3650bb3adc83bbdf4b53d2b36e8328109313e",
+  "hash": "b20894103200146dc49c0204d648bdb1b602fcdf",
   "date": "2026-12-22"
  },
  "/ru/": {
