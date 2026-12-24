@@ -381,3 +381,54 @@ rebuilt with `node tools/regen.js`; audit, verify, idempotency, render and
   "Hemostatic".
 - **The 11 removed category URLs** now 404. If they matter, redirect each to
   its section page (nginx or Cloudflare); not done here.
+
+## 24 Dec 2026 — Product photo audit (every photo)
+
+Every product photo (9,936 products) was checked. Many were wrong: 744
+were crops of the grey side tab, not the instrument (e.g. TR-05-114 Suction
+Tube). Others were cut off at both ends or zoomed into one detail. About
+2,600 still had the grey OPIX watermark, and some carried catalogue text,
+size tables or pieces of the next instrument. Some showed a different item.
+
+Cause: the old cropper assumed every page had the side tab on the right.
+The catalogues alternate like a book: odd pages have the tab on the right,
+even pages a millimetre ruler on the left. It also mistook long straight
+instruments for the lines between tables.
+
+Fix (tools/photo_fix.py, tools/wm_template.py):
+- The page layout is read from the separator lines, so each page side is
+  handled correctly. Long instruments are no longer cut.
+- The watermark is removed exactly. All catalogues print it in the same
+  place, so the median of ~330 pages is a "bare page" (data/wm/). Any pixel
+  that matches it is whitened; steel lying over the watermark is kept.
+- Dental pages (grid layout) find every picture on the page and give each
+  catalogue number the picture next to its caption.
+
+Every new crop was checked by eye against the product name, on contact
+sheets. So was every old photo that would otherwise stay. Outcome per
+product: data/photo-audit-2026-12.csv.
+- 7,883 clean re-crops from the PDF; 49 re-crops the reviewer wasn't sure
+  were complete.
+- 580 existing photos kept (checked good); 73 kept though possibly
+  incomplete.
+- 65 use the photo of the same instrument (same name and description) in
+  another size.
+- 923 are the right instrument with watermark letters or catalogue text
+  still over it (228 re-crops, 695 old photos). Re-photograph when
+  convenient.
+- 429 have no usable picture in the catalogue or on the site. They now show
+  the "no photo" tile instead of a wrong or partial picture (DN 147, the
+  11-xx orthopaedic range 187, others 95).
+
+Changed photos get ?v=2 on their URL (imgdims.json third value, via
+L.imgUrl). Photos are cached for a year (immutable), so without this,
+browsers and Google would keep the old picture. site.js v12 adds the same
+to search thumbnails.
+
+data/photo-section-tab-crops.txt (Nov audit list) is superseded and removed.
+
+### Needs your decision
+- 429 products without a photo, and 923 with marks over the photo: they
+  need new photographs (white background, whole instrument). The CSV lists
+  them, filterable by section. No AI-generated pictures were used: a
+  product photo must show the real instrument.

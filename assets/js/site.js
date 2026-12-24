@@ -484,7 +484,7 @@
     var html = SX.hits.slice(0, SX.shown).map(function (h) {
       var p = d.items[h[1]], s = d.secs[p[4]], c = s.c[p[5]], url = LP + (c ? c[1] : s.u) + "#" + encodeURIComponent(p[0]), inC = !!cart[p[0]];
       return '<div class="gsrow">'
-        + '<a class="gsimg" href="' + url + '">' + (p[6] ? '<img src="/assets/img/products/' + esc(p[0]) + '.jpg" alt="" loading="lazy" decoding="async">' : '') + '</a>'
+        + '<a class="gsimg" href="' + url + '">' + (p[6] ? '<img src="/assets/img/products/' + esc(p[0]) + '.jpg' + (p[6] > 1 ? '?v=' + p[6] : '') + '" alt="" loading="lazy" decoding="async">' : '') + '</a>'
         + '<a class="gsmain" href="' + url + '"><span class="gsl1"><span class="seccode sm">' + esc(p[4]) + '</span><b>' + esc(p[1]) + '</b></span>'
         + '<span class="gsl2">' + esc([p[2], p[3]].filter(function (x) { return x && x !== "N/A"; }).join(" · ")) + '</span>'
         + '<span class="gsl3"><span class="gsref">' + esc(p[0]) + '</span> · ' + esc(s.t) + (c ? ' › ' + esc(c[0]) : '') + '</span></a>'

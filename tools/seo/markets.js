@@ -266,7 +266,7 @@ ${m.faq.map(([q, a]) => `    <details><summary>${L.esc(q)}</summary><p>${L.esc(a
 ${overlays(false)}
 ${sectionIndex()}
 ${footer()}
-<script src="/assets/js/site.js?v=11" defer></script>
+<script src="/assets/js/site.js?v=12" defer></script>
 </body>
 </html>
 `;

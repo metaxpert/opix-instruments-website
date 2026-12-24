@@ -55,6 +55,11 @@ function dims() {
   return DIMS;
 }
 function hasImage(sku) { return Object.prototype.hasOwnProperty.call(dims(), sku); }
+/* imgdims.json holds [w, h] or [w, h, v]. v counts photo replacements; it goes
+   on the URL so a corrected photo reaches browsers and Google despite the
+   one-year immutable cache on /assets/img/products/. */
+function imgVer(sku) { const d = dims()[sku]; return (d && d[2]) || 0; }
+function imgUrl(sku) { const v = imgVer(sku); return '/assets/img/products/' + sku + '.jpg' + (v ? '?v=' + v : ''); }
 
 /* Every generated page: the root, plus the /sets/ subtree.
 
@@ -229,7 +234,7 @@ function productListSchema(items, pageUrl, category, cap = 50) {
       "category": category,
       "url": abs(pageUrl) + "#" + sku
     };
-    if (hasImage(sku)) prod.image = abs('/assets/img/products/' + sku + '.jpg');
+    if (hasImage(sku)) prod.image = abs(imgUrl(sku));
     return { "@type": "ListItem", "position": i + 1, "item": prod };
   });
   return {
@@ -368,7 +373,7 @@ function cardHTML(p, sectionTitle, i = Infinity, lang = 'en') {
       ? 'loading="eager" decoding="async"' + (i === 0 ? ' fetchpriority="high"' : '')
       : 'loading="lazy" decoding="async"';
     const g = (gallery()[sku] || []).length;
-    thumb = `<div class="thumb"><img src="/assets/img/products/${sku}.jpg" alt="${attr(alt)}"`
+    thumb = `<div class="thumb"><img src="${imgUrl(sku)}" alt="${attr(alt)}"`
           + ` width="${w}" height="${h}" ${load} data-z="${sku}"${g ? ` data-g="${g}"` : ''}>`
           + (g ? `<span class="gcount" aria-label="${attr(T('photos_n', { n: g + 1 }))}">+${g}</span>` : '') + `</div>`;
   } else {
@@ -414,7 +419,7 @@ function hasRegion(html, name) {
 
 module.exports = {
   orgRef, siteRef,
-  ROOT, esc, attr, slug, abs, clampDesc, dims, hasImage, gallery, listPages,
+  ROOT, esc, attr, slug, abs, clampDesc, dims, hasImage, imgVer, imgUrl, gallery, listPages,
   jsonld, ORG_ID, SITE_ID, orgSchema, websiteSchema, breadcrumbSchema,
   collectionSchema, productListSchema, faqSchema,
   buildHead, cardHTML, replaceRegion, hasRegion, pdfIndex,

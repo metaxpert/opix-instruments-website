@@ -27,7 +27,7 @@ ${C.overlays(zoom, lang)}
 ${C.langBar(lang, file)}
 ${C.sectionIndex(lang)}
 ${C.footer(lang)}
-${I.jsStrings(lang)}<script src="/assets/js/site.js?v=11" defer></script>
+${I.jsStrings(lang)}<script src="/assets/js/site.js?v=12" defer></script>
 </body>
 </html>
 `;
@@ -38,7 +38,7 @@ function thumb(code, title) {
   const p = SECTIONS[code].items.find(x => L.hasImage(x[0]));
   if (!p) return '';
   const [w, h] = L.dims()[p[0]];
-  return `<img src="/assets/img/products/${p[0]}.jpg" alt="${L.attr(title)} — Opix Instruments" width="${w}" height="${h}" decoding="async" loading="lazy">`;
+  return `<img src="${L.imgUrl(p[0])}" alt="${L.attr(title)} — Opix Instruments" width="${w}" height="${h}" decoding="async" loading="lazy">`;
 }
 
 function home(lang) {

@@ -2,7 +2,7 @@
    page so internal linking is identical sitewide and stays in one place. */
 const path = require('path');
 const { SITE, SECTION_SEO, CATEGORY_MIN_ITEMS } = require('./config.js');
-const { esc, attr, slug, hasImage } = require('./lib.js');
+const { esc, attr, slug, hasImage, imgVer } = require('./lib.js');
 const I = require('./i18n.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -27,7 +27,7 @@ function searchIndex() {
     for (const [k, label] of Object.entries(sec.cats || {}))
       cats[k] = [label, (n[k] || 0) >= CATEGORY_MIN_ITEMS ? `/catalog-${low}-${slug(label)}.html` : `/catalog-${low}.html`];
     secs[m.code] = { t: sec.title, u: `/catalog-${low}.html`, c: cats };
-    for (const p of sec.items) items.push([p[0], p[1], p[2] || '', p[3] || '', m.code, p[4] || '', hasImage(p[0]) ? 1 : 0]);
+    for (const p of sec.items) items.push([p[0], p[1], p[2] || '', p[3] || '', m.code, p[4] || '', hasImage(p[0]) ? (imgVer(p[0]) || 1) : 0]);
   }
   const json = JSON.stringify({ secs, items });
   const ver = require('crypto').createHash('sha1').update(json).digest('hex').slice(0, 10);

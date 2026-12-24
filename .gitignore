@@ -30,3 +30,4 @@ cert.pem
 # with: git show <commit before OCR>:downloads/<file>.pdf > data/ocr/<CODE>/_source.pdf
 data/ocr/*/_source.pdf
 data/ocr/*/_source-before-*.pdf
+__pycache__/
