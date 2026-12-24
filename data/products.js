@@ -2785,6 +2785,7 @@ const SECTIONS = {
 ["RT-02-656","Inge Lamina Spreader","","16 cm (6 ¼\")","retractors"],
 ["RT-02-657","Inge Lamina Spreader","","25.5 cm (10\")","retractors"],
 ["RT-02-658","Amputation Retractor","3-Tail, Cloth","N/A","retractors"],
+["RT-02-659","Gelpi Self Retaining Retractor","","20 cm (8\")","wound_spreaders"]
     ]
   },
   "PB": {
@@ -3018,9 +3019,9 @@ const SECTIONS = {
 ["TR-05-146","Wullstein Micro Suction Handle","","4.5 cm (1 ¾\"), Ø 0.4 mm","suction_cannulas"],
 ["TR-05-147","Wullstein Micro Suction Handle","","4.5 cm (1 ¾\"), Ø 0.6 mm","suction_cannulas"],
 ["TR-05-148","Wullstein Micro Suction Handle","","4.5 cm (1 ¾\"), Ø 0.8 mm","suction_cannulas"],
-["TR-05-149","Baron-Schuknecht Suction Handle","With Finger Cut Off","Ø 75 mm, 1.0 mm","suction_cannulas"],
-["TR-05-150","Baron-Schuknecht Suction Handle","With Finger Cut Off","Ø 75 mm, 1.5 mm","suction_cannulas"],
-["TR-05-151","Baron-Schuknecht Suction Handle","With Finger Cut Off","Ø 75 mm, 2.0 mm","suction_cannulas"],
+["TR-05-149","Baron-Schuknecht Suction Handle","With Finger Cut Off","7.5 cm (3\") Working Length, Ø 1.0 mm","suction_cannulas"],
+["TR-05-150","Baron-Schuknecht Suction Handle","With Finger Cut Off","7.5 cm (3\") Working Length, Ø 1.5 mm","suction_cannulas"],
+["TR-05-151","Baron-Schuknecht Suction Handle","With Finger Cut Off","7.5 cm (3\") Working Length, Ø 2.0 mm","suction_cannulas"],
 ["TR-05-152","House Suction Adapter","With Finger Cut Off","N/A","suction_cannulas"],
 ["TR-05-153","Verhoeven Suction Cannula","With Luer Cone","Ø 0.5 mm","suction_cannulas"],
 ["TR-05-154","Verhoeven Suction Cannula","With Luer Cone","Ø 0.7 mm","suction_cannulas"],
@@ -3163,6 +3164,18 @@ const SECTIONS = {
 ["TR-05-291","Redon Guide Needle","Lancet Tip","19.5 cm (7 ¾\"), 5.3 mm - 16 Charr.","guide_needles"],
 ["TR-05-292","Redon Guide Needle","Lancet Tip","19.5 cm (7 ¾\"), 6 mm - 18 Charr.","guide_needles"],
 ["TR-05-293","Lothrop Tonsil Suction Tube","","25 cm (9 ¾\")","suction_tubes"],
+["TR-05-294","Frazier Suction Tube","With Distance Markings 5-9 cm, Finger Cut-off and Stylet","10 cm (4\") Working Length, Ø 3.0 mm - 9 Fr.","suction_cannulas"],
+["TR-05-295","Baron Suction Tube","Angular, With Grip Plate, Finger Cut-off and Stylet","7.5 cm (3\") Working Length, Ø 1.7 mm - 5 Fr.","suction_cannulas"],
+["TR-05-296","Baron Suction Tube","Angular, With Grip Plate, Finger Cut-off and Stylet","7.5 cm (3\") Working Length, Ø 2.3 mm - 7 Fr.","suction_cannulas"],
+["TR-05-297","Fisch Suction Handle","With Finger Cut-off, For Fisch Suction Tubes","5.5 cm (2 ¼\")","suction_cannulas"],
+["TR-05-298","Fisch Suction Tube","Angular, For Fisch Suction Handle","Ø 0.7 mm","suction_cannulas"],
+["TR-05-299","Fisch Suction Tube","Angular, For Fisch Suction Handle","Ø 1.0 mm","suction_cannulas"],
+["TR-05-300","Fisch Suction Tube","Angular, For Fisch Suction Handle","Ø 1.3 mm","suction_cannulas"],
+["TR-05-301","Verhoeven Suction Cannula","With Luer Lock","7 cm (2 ¾\"), Ø 0.6 mm","suction_cannulas"],
+["TR-05-302","Verhoeven Suction Cannula","With Luer Lock","7 cm (2 ¾\"), Ø 1.0 mm","suction_cannulas"],
+["TR-05-303","Verhoeven Suction Cannula","With Luer Lock","7 cm (2 ¾\"), Ø 1.2 mm","suction_cannulas"],
+["TR-05-304","Verhoeven Suction Cannula","With Luer Lock","7 cm (2 ¾\"), Ø 1.5 mm","suction_cannulas"],
+["TR-05-305","Verhoeven Suction Cannula","With Luer Lock","7 cm (2 ¾\"), Ø 2.0 mm","suction_cannulas"]
     ]
   },
   "SU": {
@@ -7020,6 +7033,7 @@ const SECTIONS = {
 ["OT-18-446","Ear Syringe Complete","With Protection Disk and 2 Tips","100 ml","ear_periosteal_elevators"],
 ["OT-18-447","Aural Probe and Hook","Double Ended","16 cm (6 ¼\")","ear_hooklet"],
 ["OT-18-448","Jobson-Horne Probe","With Ring Curette","17 cm (6 ¾\")","ear_curettes"],
+["OT-18-449","Sheehy Ossicle Holding Clamp","Jaws 1.5 x 4.0 mm","12 cm (4 ¾\")","micro_ear_forceps"]
     ]
   },
   "RH": {
@@ -7042,7 +7056,8 @@ const SECTIONS = {
       nasal_rasps:"Nasal Rasps",
       alar_hooklets:"Alar Hooklets",
       antrum_curettes:"Antrum Curettes",
-      adenoid_curettes:"Adenoid Curettes"
+      adenoid_curettes:"Adenoid Curettes",
+      endoscopic_sinus_instruments:"Endoscopic Sinus Instruments"
     },
     items: [
 ["RH-19-100","Thudichum Nasal Specula","Set of 3","N/A","nasal_specula"],
@@ -7386,6 +7401,19 @@ const SECTIONS = {
 ["RH-19-438","Walsham Septum Forceps","Right","21 cm (8 ¼\")","septum_forceps"],
 ["RH-19-439","Walsham Septum Forceps","Left","21 cm (8 ¼\")","septum_forceps"],
 ["RH-19-440","Tilley Nasal Dressing Forceps","Angled","16 cm (6 ¼\")","nasal_tampon_forceps"],
+["RH-19-441","Heuwieser Antrum Grasping Forceps","Fixed Jaw Curved 90°, Movable Jaw Opening Backwards 120°","10 cm (4\") Working Length","endoscopic_sinus_instruments"],
+["RH-19-442","Stammberger Antrum Punch","Left, Downward and Forward Cutting","10 cm (4\") Working Length","endoscopic_sinus_instruments"],
+["RH-19-443","Stammberger Antrum Punch","Right, Downward and Forward Cutting","10 cm (4\") Working Length","endoscopic_sinus_instruments"],
+["RH-19-444","Stammberger Antrum Punch","Backward Cutting, 360° Rotating, With Fixation Screw, Detachable","10 cm (4\") Working Length","endoscopic_sinus_instruments"],
+["RH-19-445","Stammberger Antrum Punch, Paediatric","Small Slender Model, Backward Cutting, 360° Rotating, Detachable","10 cm (4\") Working Length","endoscopic_sinus_instruments"],
+["RH-19-446","Kuhn-Bolger Frontal Sinus Giraffe Forceps","Double Spoon, Upturned 55°, Vertical Opening, With Cleaning Connector","13 cm (5\") Working Length, 2.0 mm","endoscopic_sinus_instruments"],
+["RH-19-447","Stammberger Circular Cutting Punch","Upturned 65°, With Cleaning Connector","17 cm (6 ¾\") Working Length, Ø 3.5 mm","endoscopic_sinus_instruments"],
+["RH-19-448","Stammberger Circular Cutting Punch","Straight, With Cleaning Connector","18 cm (7\"), Ø 3.5 mm","endoscopic_sinus_instruments"],
+["RH-19-449","Grünwald-Henke Through-Cutting Nasal Forceps","Blakesley Shape, Straight, Size 0, With Cleaning Connector","13 cm (5\") Working Length, 3.0 mm","endoscopic_sinus_instruments"],
+["RH-19-450","Grünwald-Henke Through-Cutting Nasal Forceps","Blakesley Shape, Upturned 45°, Size 0, With Cleaning Connector","13 cm (5\") Working Length, 3.0 mm","endoscopic_sinus_instruments"],
+["RH-19-451","Eicken-Castelnuovo Antrum Cannula","S-Shaped, Malleable","12.5 cm (5\"), Ø 2.5 mm","endoscopic_sinus_instruments"],
+["RH-19-452","Eicken-Castelnuovo Antrum Cannula","S-Shaped, Strongly Curved, Malleable","12.5 cm (5\"), Ø 2.5 mm","endoscopic_sinus_instruments"],
+["RH-19-453","Beckmann Nasal Speculum","For Adults, Curved Sideways","15 cm (6\")","nasal_specula"]
     ]
   },
   "OM": {
@@ -10419,7 +10447,7 @@ const SECTIONS = {
 ["11-01-0935","DCP Drill Guide 4.5","For neutral and load position, drill bit 3.2mm dia.","N/A","instruments_for_truamatology"],
 ["11-01-0936","LC-DCP Drill Guide 3.5","For neutral a load position, drill bit 2.5mm dia.","N/A","instruments_for_truamatology"],
 ["11-01-0937","LC-DCP Drill Guide 4.5","For neutral and load position, drill bit 3.2mm dia.","N/A","instruments_for_truamatology"],
-["11-01-0938","DCP Hip Drill Guide 4.5","for neutral and load position, for 4.5mm screws with DHS and angled blade plates, sleeve length 60mm, drill bit 3.2mm dia.","N/A","instruments_for_truamatology"],
+["11-01-0938","Universal Drill Guide 4.5","for neutral and load position, for 4.5mm screws with DHS and angled blade plates, sleeve length 60mm, drill bit 3.2mm dia.","N/A","instruments_for_truamatology"],
 ["11-01-0939","Triple Drill Sleeve 2.0","with 3 holes, opposite side 1 hole","N/A","instruments_for_truamatology"],
 ["11-01-0940","DCP Mandible Drill Guide 2.7 short","drill bit 2.0mm dia.","N/A","instruments_for_truamatology"],
 ["11-01-0941","DCP Mandible Drill Guide 2.7 long","drill bit 2.0mm dia.","N/A","instruments_for_truamatology"],
