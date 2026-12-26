@@ -52,6 +52,10 @@ const LANG_META = {
     region: 'Türkiye · Orta Asya',
     slogan: 'Sialkot’tan cerrahi hassasiyet, Türkiye’deki hastaneler için.',
     sug: 'Web sitemiz Türkçe olarak da mevcut.', go: 'Türkçe görüntüle' },
+  /* Polish is not a site language (no pl.json, not in ORDER): this entry only
+     serves the Polish OEM page's <html lang>, hreflang and og:locale. */
+  pl: { hreflang: 'pl', locale: 'pl_PL', dir: 'ltr', name: 'Polski',
+    region: 'Polska', slogan: '', sug: '', go: '' },
 };
 const ORDER = ['en', 'ru', 'ar', 'es', 'pt', 'de', 'fr', 'tr'];
 

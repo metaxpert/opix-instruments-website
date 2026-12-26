@@ -14,6 +14,7 @@ const sets = require('./sets.js');
 const distributors = require('./distributors.js');
 const markets = require('./markets.js');
 const xrefpage = require('./xrefpage.js');
+const oem = require('./oem.js');
 const I = require('./i18n.js');
 const langpages = require('./langpages.js');
 
@@ -184,7 +185,7 @@ function indexSections() {
   <h2>Four kinds of buyer, one manufacturing floor</h2>
   <div class="related"><div class="rlist" style="margin-top:4px">
     <a href="/contact.html"><b>Importers &amp; distributors</b>Container and part-container orders across the full ${TOTAL.toLocaleString()}-instrument range, quoted FOB Karachi or CIF to your port, with consolidated documentation.</a>
-    <a href="/about.html#oem"><b>OEM &amp; private label</b>Your brand laser-marked on the instrument, your artwork on the packaging, your reference numbers applied across the catalogue.</a>
+    <a href="/oem-private-label.html"><b>OEM &amp; private label</b>Your brand laser-marked on the instrument, your artwork on the packaging, your reference numbers applied across the catalogue.</a>
     <a href="/specialties.html"><b>Hospitals &amp; surgical centres</b>Procedure sets assembled to your own list — general surgery, ENT, orthopedic, dental and specialty trays, kitted and labelled.</a>
     <a href="/downloads.html"><b>Medical device resellers</b>Full PDF catalogues with photography and catalogue numbers you can drop straight into your own price list.</a>
   </div></div>
@@ -454,6 +455,7 @@ function main() {
   distributors.generate(write);
   const marketPages = markets.generate(write);
   xrefpage.generate(write);
+  const oemPages = oem.generate(write);
 
   buildStatic('specialties.html', 'specialties', {
     url: '/specialties.html',
@@ -628,6 +630,8 @@ function main() {
   push('/distributors.html', '0.8', 'yearly', 'core');
   for (const u of marketPages) push(u, '0.8', 'monthly', 'core');
   push('/cross-reference.html', '0.7', 'monthly', 'core');
+  // OEM page: English and Polish in core, German and French with their language.
+  for (const u of oemPages) push(u, '0.8', 'monthly', /^\/(de|fr)\//.test(u) ? 'lang-' + u.split('/')[1] : 'core');
 
   // The PDFs themselves. Google indexes PDFs and ranks them for the
   // "<specialty> instrument catalogue pdf" queries a buyer actually types;
